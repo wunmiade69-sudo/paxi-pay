@@ -1,0 +1,3 @@
+-- Production migration applied to the connected Supabase project.
+-- Full function definition is recorded in the deployment change history.
+-- Purpose: notify customers after manual KYC approve/reject/resubmit decisions.

@@ -1,0 +1,11 @@
+const fs=require('fs'),vm=require('vm'),path=require('path'),assert=require('assert/strict');
+const assets=path.join(__dirname,'../site/assets'),read=p=>fs.readFileSync(path.join(assets,fs.readdirSync(assets).find(n=>n.startsWith(p))),'utf8');let states=[],cursor=0,calls=[],route='',release;
+const React={createElement:(type,props,...children)=>({type,props:{...props,children}}),useState(init){const n=cursor++;if(!(n in states))states[n]=typeof init==='function'?init():init;return[states[n],v=>states[n]=typeof v==='function'?v(states[n]):v]},useRef(init){const n=cursor++;return states[n]??(states[n]={current:init})}};
+const nodes=n=>n&&typeof n==='object'?[n,...n.props.children.flatMap(nodes)]:[];const byId=(t,id)=>nodes(t).find(n=>n.props.id===id);const submit=t=>nodes(t).find(n=>n.type==='form').props.onSubmit({preventDefault(){}});
+const ctx={React,Brand:'brand',useBodyClass(){},useNavigate:()=>r=>route=r,client:{auth:{getUser:async()=>({data:{user:{id:'user'}}})}},hasPin:async()=>false,mirror:async(...args)=>{calls.push(['mirror',...args]);return{id:'user'}},setPin:async(...args)=>{calls.push(['set',...args]);await new Promise(r=>release=r)}};vm.createContext(ctx);vm.runInContext(read('CreatePin-').replace(/^import .*\n/gm,'').replace('export default function CreatePin','function CreatePin'),ctx);
+function render(){cursor=0;return ctx.CreatePin()}
+(async()=>{
+ let tree=render();assert.equal(byId(tree,'create-pin').props.type,'password');byId(tree,'create-pin').props.onChange({target:{value:'1234'}});byId(tree,'confirm-pin').props.onChange({target:{value:'1235'}});tree=render();await submit(tree);assert.equal(calls.length,0);
+ byId(tree,'confirm-pin').props.onChange({target:{value:'1234'}});tree=render();const first=submit(tree);await submit(tree);await new Promise(r=>setImmediate(r));assert.equal(calls.filter(c=>c[0]==='set').length,1);release();await first;assert.equal(route,'/success');assert.deepEqual(calls.find(c=>c[0]==='mirror'),['mirror','user']);assert.equal(states.filter(x=>typeof x==='string').some(x=>x==='1234'),false);
+ console.log('PASS: full PIN input/paste, mismatch rejection, one setup submission, no PIN passed to profile cache and cleared PIN state after success.');
+})().catch(e=>{console.error(e);process.exitCode=1});

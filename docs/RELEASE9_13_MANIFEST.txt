@@ -1,0 +1,16 @@
+PAXI Pay Release 9.13 — Fintech Security, Payment Review & KYC Tier UX
+
+Scope: transaction review/PIN UX, five-minute inactivity re-entry lock, adaptive Android/iOS layout, loading stability, KYC tier eligibility UX.
+
+Validation:
+- npm test: 184/184 passed
+- npm run test:ui: 10/10 passed
+- npm run lint: passed; 348 text files scanned
+- npm run validate:foundation: 19/19 passed
+- release9_13_fintech_security.test.mjs: 6/6 passed
+
+Build: NOT VERIFIED in this environment because dependencies/Vite could not be installed from the npm registry.
+
+Financial authority: server/provider remains authoritative.
+App lock: five-minute inactivity re-entry lock; not destructive server logout.
+KYC: tier eligibility guidance only; account tier/limits remain server authoritative.

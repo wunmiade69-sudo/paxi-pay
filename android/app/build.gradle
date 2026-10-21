@@ -1,0 +1,15 @@
+plugins { id 'com.android.application' }
+android {
+ namespace 'com.paxi.pay'
+ compileSdk 35
+ defaultConfig { applicationId 'com.paxi.pay'; minSdk 23; targetSdk 35; versionCode 11; versionName '1.9.0' }
+ compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+ signingConfigs { release {
+  if (System.getenv('PAXI_KEYSTORE_PATH')) {
+   storeFile file(System.getenv('PAXI_KEYSTORE_PATH')); storePassword System.getenv('PAXI_STORE_PASSWORD')
+   keyAlias System.getenv('PAXI_KEY_ALIAS'); keyPassword System.getenv('PAXI_KEY_PASSWORD')
+  }
+ } }
+ buildTypes { release { minifyEnabled false; signingConfig signingConfigs.release } }
+}
+dependencies { implementation 'androidx.webkit:webkit:1.14.0' }

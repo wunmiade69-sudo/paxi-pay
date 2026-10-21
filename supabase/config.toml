@@ -1,0 +1,137 @@
+project_id = "xbhfducgxdzpertcjdpy"
+
+[functions.paystack-initialize]
+verify_jwt = true
+entrypoint = "./functions/paystack-initialize/index.ts"
+
+[functions.paystack-webhook]
+verify_jwt = false
+entrypoint = "./functions/paystack-webhook/index.ts"
+
+[functions.paystack-status]
+verify_jwt = true
+entrypoint = "./functions/paystack-status/index.ts"
+
+[functions.admin-gateway]
+verify_jwt = true
+entrypoint = "./functions/admin-gateway/index.ts"
+
+[functions.paystack-bank-directory]
+verify_jwt = true
+entrypoint = "./functions/paystack-bank-directory/index.ts"
+
+[functions.paystack-account-resolve]
+verify_jwt = true
+entrypoint = "./functions/paystack-account-resolve/index.ts"
+
+[functions.paystack-bank-transfer-status]
+verify_jwt = true
+entrypoint = "./functions/paystack-bank-transfer-status/index.ts"
+
+[functions.paystack-bank-transfer-initiate]
+verify_jwt = true
+entrypoint = "./functions/paystack-bank-transfer-initiate/index.ts"
+
+[functions.utilities-directory]
+verify_jwt = true
+entrypoint = "./functions/utilities-directory/user_fn_xbhfducgxdzpertcjdpy_4f66e837-1d7f-41fc-b06e-2a0c3b8876e1_53/source/index.ts"
+
+[functions.utilities-validate]
+verify_jwt = true
+entrypoint = "./functions/utilities-validate/user_fn_xbhfducgxdzpertcjdpy_a3f73191-1ca9-4b76-ab56-f299c8a6fcc3_47/source/index.ts"
+
+[functions.utilities-purchase]
+verify_jwt = true
+entrypoint = "./functions/utilities-purchase/source/index.ts"
+
+[functions.utilities-status]
+verify_jwt = false
+entrypoint = "./functions/utilities-status/source/index.ts"
+
+[functions.paxi-evidence]
+verify_jwt = true
+entrypoint = "./functions/paxi-evidence/index.ts"
+
+[functions.data-export]
+verify_jwt = true
+entrypoint = "./functions/data-export/index.ts"
+
+[functions.kyc-submit]
+verify_jwt = true
+entrypoint = "./functions/kyc-submit/index.ts"
+
+[functions.verify-kyc]
+verify_jwt = true
+entrypoint = "./functions/verify-kyc/index.ts"
+
+[functions.paystack-bank-reconciliation]
+verify_jwt = false
+entrypoint = "./functions/paystack-bank-reconciliation/index.ts"
+
+[functions.recurring-worker]
+verify_jwt = false
+entrypoint = "./functions/recurring-worker/index.ts"
+
+[functions.savings-interest-worker]
+verify_jwt = false
+entrypoint = "./functions/savings-interest-worker/index.ts"
+
+[functions.paystack-dedicated-account]
+verify_jwt = true
+entrypoint = "./functions/paystack-dedicated-account/index.ts"
+
+[functions.card-api]
+verify_jwt = true
+entrypoint = "./functions/card-api/index.ts"
+
+[functions.rizpay-webhook]
+verify_jwt = false
+entrypoint = "./functions/rizpay-webhook/user_fn_xbhfducgxdzpertcjdpy_c706e7be-cace-4e5e-be13-4071b6d38859_36/source/index.ts"
+
+[functions.flutterwave-bank-directory]
+verify_jwt = true
+entrypoint = "./functions/flutterwave-bank-directory/index.ts"
+
+[functions.flutterwave-bank-transfer-status]
+verify_jwt = true
+entrypoint = "./functions/flutterwave-bank-transfer-status/user_fn_xbhfducgxdzpertcjdpy_e0c07882-7bde-45e0-b2ca-f1945df78fd0_34/source/index.ts"
+
+[functions.flutterwave-account-resolve]
+verify_jwt = true
+entrypoint = "./functions/flutterwave-account-resolve/index.ts"
+
+[functions.ninja-kyc]
+verify_jwt = true
+entrypoint = "./functions/ninja-kyc/index.ts"
+
+[functions.ninja-webhook]
+verify_jwt = false
+entrypoint = "./functions/ninja-webhook/index.ts"
+
+[functions.flutterwave-bank-transfer-initiate]
+verify_jwt = true
+entrypoint = "./functions/flutterwave-bank-transfer-initiate/source/index.ts"
+
+[functions.flutterwave-webhook]
+verify_jwt = false
+entrypoint = "./functions/flutterwave-webhook/index.ts"
+
+[functions.flutterwave-virtual-account]
+verify_jwt = true
+entrypoint = "./functions/flutterwave-virtual-account/index.ts"
+
+[functions.utilities-proxy]
+verify_jwt = true
+entrypoint = "./functions/utilities-proxy/index.ts"
+
+[functions.paxi-receipt-pdf]
+verify_jwt = true
+entrypoint = "./functions/paxi-receipt-pdf/index.ts"
+
+[functions.kyc-tier-submit]
+verify_jwt = true
+entrypoint = "./functions/kyc-tier-submit/index.ts"
+
+[functions.paxi-daily-reconciliation]
+verify_jwt = false
+entrypoint = "./functions/paxi-daily-reconciliation/index.ts"

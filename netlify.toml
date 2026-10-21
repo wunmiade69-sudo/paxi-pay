@@ -1,0 +1,15 @@
+[build]
+  command = "echo 'PAXI prebuilt static release - no application build required'"
+  publish = "site"
+
+[[redirects]]
+  from = "/api/admin-gateway"
+  to = "https://xbhfducgxdzpertcjdpy.supabase.co/functions/v1/admin-gateway"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+  force = false

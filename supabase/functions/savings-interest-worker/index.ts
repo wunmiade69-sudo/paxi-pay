@@ -1,0 +1,4 @@
+import "jsr:@supabase/functions-js/edge-runtime.d.ts";
+import { createClient } from "npm:@supabase/supabase-js@2";
+const json=(b:Record<string,unknown>,s=200)=>new Response(JSON.stringify(b),{status:s,headers:{"Content-Type":"application/json","Cache-Control":"no-store"}});
+Deno.serve(async req=>{if(req.method!=="POST")return json({error:"Method not allowed"},405);const url=Deno.env.get("SUPABASE_URL")||"",key=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")||"",secret=Deno.env.get("PAXI_WORKER_SECRET")||"";if(!url||!key||!secret||req.headers.get("x-paxi-worker-secret")!==secret)return json({error:"Unauthorized"},401);const sb=createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false}});const{data,error}=await sb.rpc("paxi_accrue_savings_interest",{p_as_of:new Date().toISOString().slice(0,10),p_limit:500});if(error)return json({error:"Could not accrue savings interest"},500);return json(data||{ok:true});});

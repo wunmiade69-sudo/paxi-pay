@@ -1,0 +1,14 @@
+# Isolated preview deployment for web testing.
+# Deploy with: netlify deploy --build --config netlify.preview.toml
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[context.deploy-preview.environment]
+  VITE_PAXI_APP_SURFACE = "customer"
