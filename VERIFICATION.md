@@ -2,15 +2,11 @@
 
 Checked on 21 October 2026 (Nigeria time) against connected project `xbhfducgxdzpertcjdpy`.
 
-## Current 1.9.0 review
+## Current 1.9.0 deployed review
 
-Android version 1.9.0 / versionCode 11 compiled successfully. The final APK contains exactly 101 reviewed web files byte for byte, with no old release chunks. Lint: zero errors, one intentional JavaScript warning. This verifies compilation and packaged assets, not native-phone acceptance or live KYC deployment.
+See KYC_PHOTOS_RELEASE_REVIEW.md and MANUAL_SETUP_CHECKLIST.md. Migration 20261021084711 and KYC submit v54, admin gateway v90 and virtual-account v33 are deployed with JWT checks. Retrieved files match reviewed source. Actual-schema KYC/photo/retry/checklist/approval tests passed before and after deployment using fully rolled-back synthetic fixtures. Private-bucket restrictions, RLS and denied customer access were checked. No real provider action or photo upload was initiated as a test. No fixture records remain.
 
-**NOT READY FOR PUBLIC LAUNCH.** See KYC_PHOTOS_RELEASE_REVIEW.md. The KYC photo implementation is local and its new backend is not deployed. A connected Supabase inspection was rejected; no later attempt was made to bypass that rejection. This review does not refresh the live schema, balances, provider state or permissions.
-
-The current client has 78 `.r190.js` modules and 101 reviewed web files, with Android versionCode 11. Auth, payment, MFA/PIN, savings, admin, provider, rewards/chat and receipt regressions were rerun. New checks cover bounded uploads, distinct images, owner paths, consent, idempotent retry, stale UI work, signed-link expiry, admin MFA/permissions and the approval checklist. Proposed SQL passed an isolated Postgres test with an existing-KYC-function stub. This is not a live integration or a complete clean database replay.
-
-Older sections below describe prior releases and their historical evidence, not newly confirmed production state. No actual customer identity photo was used, uploaded or saved during testing.
+The APK remains versionCode 11 with 101 matching web files, zero lint errors and one intentional JavaScript warning. Hosted frontend publication, native-phone and authenticated HTTP end-to-end acceptance, SMTP, signing, retention and provider/remaining security checks are not launch-cleared. Earlier pending-deployment statements are superseded by this section and the current release review.
 
 ## Previous 1.8.0 review
 

@@ -1,0 +1,268 @@
+[
+  {
+    "name": "Access Bank Nigeria",
+    "aliases": [
+      "Access Bank Nigeria"
+    ],
+    "code": "000014",
+    "scCode": "044",
+    "logo": "/brand/banks/accessbanknigeria.png"
+  },
+  {
+    "name": "First Bank of Nigeria",
+    "aliases": [
+      "FBN"
+    ],
+    "code": "000016",
+    "scCode": "011",
+    "logo": "/brand/banks/firstbankofnigeria.png"
+  },
+  {
+    "name": "Zenith Bank Plc",
+    "aliases": [
+      "Zenith Bank Plc"
+    ],
+    "code": "000015",
+    "scCode": "057",
+    "logo": "/brand/banks/zenithbankplc.png"
+  },
+  {
+    "name": "United Bank for Africa",
+    "aliases": [
+      "UBA"
+    ],
+    "code": "000004",
+    "scCode": "033",
+    "logo": "/brand/banks/unitedbankforafrica.png"
+  },
+  {
+    "name": "Fidelity Bank",
+    "aliases": [
+      "Fidelity Bank"
+    ],
+    "code": "000007",
+    "scCode": "070",
+    "logo": "/brand/banks/fidelitybank.png"
+  },
+  {
+    "name": "First City Monument Bank",
+    "aliases": [
+      "FCMB"
+    ],
+    "code": "000003",
+    "scCode": "214",
+    "logo": "/brand/banks/firstcitymonumentbank.png"
+  },
+  {
+    "name": "Stanbic IBTC @ease",
+    "aliases": [
+      "Stanbic IBTC @ease"
+    ],
+    "code": "921",
+    "scCode": "921",
+    "logo": "/brand/banks/stanbicibtcease.png"
+  },
+  {
+    "name": "Sterling Bank",
+    "aliases": [
+      "Sterling Bank"
+    ],
+    "code": "000001",
+    "scCode": "232",
+    "logo": "/brand/banks/sterlingbank.png"
+  },
+  {
+    "name": "Wema Bank",
+    "aliases": [
+      "Wema Bank"
+    ],
+    "code": "000017",
+    "scCode": "035",
+    "logo": "/brand/banks/wemabank.png"
+  },
+  {
+    "name": "Union Bank",
+    "aliases": [
+      "Union Bank"
+    ],
+    "code": "000018",
+    "scCode": "032",
+    "logo": "/brand/banks/unionbank.png"
+  },
+  {
+    "name": "Unity Bank",
+    "aliases": [
+      "Unity Bank"
+    ],
+    "code": "000011",
+    "scCode": "215",
+    "logo": "/brand/banks/unitybank.png"
+  },
+  {
+    "name": "Ecobank",
+    "aliases": [
+      "Ecobank Nigeria"
+    ],
+    "code": "000010",
+    "scCode": "050",
+    "logo": "/brand/banks/ecobank.png"
+  },
+  {
+    "name": "Polaris Bank",
+    "aliases": [
+      "Skye Bank"
+    ],
+    "code": "000008",
+    "scCode": "076",
+    "logo": "/brand/banks/polarisbank.png"
+  },
+  {
+    "name": "Keystone Bank",
+    "aliases": [
+      "Keystone Bank"
+    ],
+    "code": "000002",
+    "scCode": "082",
+    "logo": "/brand/banks/keystonebank.png"
+  },
+  {
+    "name": "Providus Bank",
+    "aliases": [
+      "Providus Bank"
+    ],
+    "code": "000023",
+    "scCode": "101",
+    "logo": "/brand/banks/providusbank.png"
+  },
+  {
+    "name": "Standard Chartered Bank",
+    "aliases": [
+      "Standard Chartered Bank"
+    ],
+    "code": "000021",
+    "scCode": "068",
+    "logo": "/brand/banks/standardcharteredbank.png"
+  },
+  {
+    "name": "Citibank",
+    "aliases": [
+      "Citibank Nigeria"
+    ],
+    "code": "000009",
+    "scCode": "023",
+    "logo": "/brand/banks/citibank.png"
+  },
+  {
+    "name": "Jaiz Bank",
+    "aliases": [
+      "Jaiz Bank"
+    ],
+    "code": "000006",
+    "scCode": "301",
+    "logo": "/brand/banks/jaizbank.png"
+  },
+  {
+    "name": "TAJ Bank",
+    "aliases": [
+      "TAJ Bank"
+    ],
+    "code": "000026",
+    "scCode": "302",
+    "logo": "/brand/banks/tajbank.png"
+  },
+  {
+    "name": "Kuda",
+    "aliases": [
+      "Kuda MFB",
+      "Kuda Microfinance Bank"
+    ],
+    "code": "090267",
+    "scCode": "50211",
+    "logo": "/brand/banks/kuda.png"
+  },
+  {
+    "name": "OPay Digital Services Limited",
+    "aliases": [
+      "OPay Digital Services Limited",
+      "PAYCOM (Opay)",
+      "Paycom",
+      "305"
+    ],
+    "code": "100004",
+    "scCode": "999992",
+    "logo": "/brand/banks/opaydigitalserviceslimited.png"
+  },
+  {
+    "name": "Palmpay",
+    "aliases": [
+      "PALMPAY"
+    ],
+    "code": "100033",
+    "scCode": "999991",
+    "logo": "/brand/banks/palmpay.png"
+  },
+  {
+    "name": "Moniepoint",
+    "aliases": [
+      "TeamApt",
+      "Moniepoint MFB"
+    ],
+    "code": "090405",
+    "scCode": "50515",
+    "logo": "/brand/banks/moniepoint.png"
+  },
+  {
+    "name": "VFD Microfinance Bank Limited",
+    "aliases": [
+      "VFD MFB"
+    ],
+    "code": "090110",
+    "scCode": "566",
+    "logo": "/brand/banks/vfdmicrofinancebanklimited.png"
+  },
+  {
+    "name": "Optimus Bank Limited",
+    "aliases": [
+      "Optimus Bank Limited"
+    ],
+    "code": "000036",
+    "scCode": "107",
+    "logo": "/brand/banks/optimusbanklimited.png"
+  },
+  {
+    "name": "Globus Bank",
+    "aliases": [
+      "Globus Bank"
+    ],
+    "code": "000027",
+    "scCode": "103",
+    "logo": "/brand/banks/globusbank.png"
+  },
+  {
+    "name": "Titan Trust Bank",
+    "aliases": [
+      "Titan Trust Bank"
+    ],
+    "code": "000025",
+    "scCode": "102",
+    "logo": "/brand/banks/titantrustbank.png"
+  },
+  {
+    "name": "PremiumTrust Bank",
+    "aliases": [
+      "PremiumTrust Bank"
+    ],
+    "code": "000031",
+    "scCode": "105",
+    "logo": "/brand/banks/premiumtrustbank.png"
+  },
+  {
+    "name": "Lotus Bank",
+    "aliases": [
+      "Lotus Bank"
+    ],
+    "code": "000029",
+    "scCode": "303",
+    "logo": "/brand/banks/lotusbank.png"
+  }
+]

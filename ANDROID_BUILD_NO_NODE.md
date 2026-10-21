@@ -1,3 +1,9 @@
+# PAXI Pay 1.9.1 Android build
+
+Follow TERMUX_PUSH.md for the existing repository and Actions APK download. Build version 1.9.1 / code 12; no newly compiled APK accompanies this source update. Both workflows configure Android SDK platform-tools explicitly. Read MOBILE_1_9_1_REVIEW.md for acceptance limits.
+
+## Earlier build guidance (historical)
+
 # PAXI Pay Android build
 
 The supplied `PAXI-Pay-1.9.0-test.apk` is a **debug-signed test build** connected to your existing PAXI backend. It is not a signed production/store release. Real actions can use real money; use a dedicated tester and approved small amounts.

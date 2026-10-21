@@ -1,5 +1,5 @@
 /* ===== style.css ===== */
-@import url('https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap');
+/* System font stack keeps app text available offline. */
 
 :root{
 --brand:#1652F0;

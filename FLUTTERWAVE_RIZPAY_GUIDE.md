@@ -4,9 +4,9 @@ Updated 21 October 2026.
 
 Paystack is disabled by owner instruction, including its checkout, transfers, dedicated accounts, webhook processing and reconciliation endpoints. Ninja KYC and automated KYC stay retired. Manual KYC submission and admin review remain in use. No Paystack/Ninja keys need to be configured or enabled.
 
-## Pending 1.9.0 KYC-photo rollout
+## Deployed 1.9.0 KYC-photo update
 
-This package adds private portrait/NIN front/NIN back evidence and an encryption-context field for atomic identity/evidence submission. Its proposed SQL and updated functions are NOT deployed. Apply and validate the database change in staging before deploying the matching virtual-account function; it preserves the legacy encryption context for existing records. Version 32 remains the last confirmed live virtual-account deployment. See KYC_PHOTOS_RELEASE_REVIEW.md.
+The private portrait/NIN front/NIN back evidence database update and matching functions are deployed. Virtual-account version 33 reads the new encryption context while preserving legacy fallback. KYC submit v54 and admin gateway v90 are active. Actual-schema rollback tests and deployed-file matching passed. This does not certify a new provider account, fund location or settlement destination. No provider preference, cashout or real payment was changed/tested by this deployment. See MANUAL_SETUP_CHECKLIST.md and KYC_PHOTOS_RELEASE_REVIEW.md.
 
 ## Previous account check and the cashout you reported
 

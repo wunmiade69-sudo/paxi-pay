@@ -1,0 +1,5 @@
+export function adminPermissions(values){return new Set(Array.isArray(values)?values:[])}
+const requirements={overview:['view_financial','view_audit','manage_cases','review_kyc','manage_reconciliation'],customers:['view_financial'],care:['manage_cases'],disputes:['manage_cases'],kyc:['review_kyc'],compliance:['review_kyc'],wallets:['view_financial'],transactions:['view_financial'],virtual_accounts:['view_financial'],refunds:['view_financial'],services:['view_financial'],coupons:['manage_rewards'],reconciliation:['manage_reconciliation'],webhooks:['view_audit'],notifications:['view_audit'],provider_health:['view_audit'],team:['manage_staff'],settings:['manage_staff'],audit:['view_audit']};
+export function canOpenAdminModule(module,values){const permissions=adminPermissions(values);return (requirements[module]||[]).some(permission=>permissions.has(permission))}
+
+export function safeAdminServices(values){return (Array.isArray(values)?values:[]).filter(service=>!/paystack|ninja/i.test(String(service.component)+' '+String(service.display_name)))}

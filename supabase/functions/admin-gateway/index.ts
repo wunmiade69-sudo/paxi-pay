@@ -14,6 +14,9 @@ const Z = {
     "set_account_status",
     "review_kyc",
     "admin_context",
+    "admin_kyc_tier_queue",
+    "admin_kyc_tier_detail",
+    "review_kyc_tier",
     "admin_kyc_queue",
     "admin_kyc_detail",
     "admin_support_inbox",
@@ -463,6 +466,9 @@ Deno.serve(async (s)=>{
     ].includes(i) ? "manage_rewards" : ["reconciliation_snapshot","reconciliation_list"].includes(i) ? "manage_reconciliation" : ["risk_list_cases","risk_transition_case"].includes(i) ? "manage_risk" : i === "refund_request" ? "manage_cases" : i === "refund_execute" ? "reverse_transaction" : i === "refund_list" ? "view_financial" : i === "set_account_status" ? "freeze_account" : [
         "admin_context"
     ].includes(i) ? "view_admin_context" : [
+        "admin_kyc_tier_queue",
+        "admin_kyc_tier_detail",
+        "review_kyc_tier",
         "admin_kyc_queue",
         "admin_kyc_detail"
     ].includes(i) ? "review_kyc" : [
@@ -767,6 +773,41 @@ Deno.serve(async (s)=>{
             });
             if (r) throw r;
             u = t;
+        } else if (i === "admin_kyc_tier_queue") {
+            const rows=await c.from("kyc_tier_submissions").select("id,user_id,target_tier,id_type,id_number_last4,status,rejection_reason,created_at").eq("status","pending").order("created_at").limit(100);
+            if(rows.error)throw rows.error;
+            u={items:rows.data??[]};
+        } else if (i === "admin_kyc_tier_detail" || i === "review_kyc_tier") {
+            const id=f(e.submission_id);
+            if(!id)return m({error:"Invalid tier submission",correlation_id:d},400,_);
+            const row=await c.from("kyc_tier_submissions").select("id,user_id,target_tier,id_type,id_number_last4,documents,address_document_type,source_of_funds,status,rejection_reason,created_at").eq("id",id).maybeSingle();
+            if(row.error)throw row.error;if(!row.data)return m({error:"Tier submission not found",correlation_id:d},404,_);
+            const record=row.data;
+            const kinds=record.target_tier===2?["selfie"]:["id_front","proof_of_address"];
+            const documents=[];
+            for(const kind of kinds){
+                const path=String(record.documents?.[kind]||"");
+                if(!path.startsWith(`${record.user_id}/tier${record.target_tier}/`)||path.includes(".."))throw new Error("Invalid tier document reference");
+                const file=await c.storage.from("paxi-kyc-documents").download(path);
+                if(file.error||!file.data||file.data.size<512||file.data.size>5242880)throw new Error("Tier document unavailable");
+                if(i==="admin_kyc_tier_detail"){
+                    const signed=await c.storage.from("paxi-kyc-documents").createSignedUrl(path,180);
+                    if(signed.error||!signed.data?.signedUrl)throw new Error("Tier document unavailable");
+                    documents.push({kind,url:signed.data.signedUrl});
+                }
+            }
+            N=record.user_id;
+            if(i==="admin_kyc_tier_detail"){
+                const {documents:privatePaths,...summary}=record;
+                u={...summary,documents,expires_at:new Date(Date.now()+170000).toISOString()};
+            }else{
+                const decision=String(e.decision||"").trim().toLowerCase();
+                const reason=typeof e.reason==="string"?e.reason.trim().slice(0,240):"";
+                if(!["approve","reject","resubmit"].includes(decision)||((decision!=="approve")&&reason.length<5))return m({error:"Choose a decision and provide a reason",correlation_id:d},400,_);
+                if(decision==="approve"&&(!e.checks||e.checks.identity_matches!==true||e.checks.documents_readable!==true||e.checks.requirements_met!==true))return m({error:"Complete every tier review check before approval",correlation_id:d},409,_);
+                const result=await c.rpc("paxi_admin_decide_kyc_tier",{p_admin_user_id:l.user.id,p_submission_id:id,p_decision:decision,p_reason:reason||"Approved after manual tier review",p_correlation_id:d});
+                if(result.error)throw result.error;u=result.data;
+            }
         } else if (i === "admin_kyc_queue") {
             const t = typeof e.limit === "number" && Number.isSafeInteger(e.limit) ? Math.max(1, Math.min(200, e.limit)) : 100, { data: r, error: a } = await c.rpc("paxi_admin_list_kyc_queue", {
                 p_admin_user_id: l.user.id,

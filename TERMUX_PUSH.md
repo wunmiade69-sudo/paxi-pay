@@ -49,9 +49,9 @@ This creates a review branch and preserves repository history. Do not force-push
 
 The `PAXI Android (no Node.js)` workflow runs on the push. In your repository's **Actions** page, open that run and download **paxi-pay-test-apk**. From the clone, you can also run `gh run list` and `gh run download RUN_ID --name paxi-pay-test-apk` with the actual successful run ID. GitHub may require enabling Actions first.
 
-## Backend rollout required
+## Backend deployment completed
 
-This 1.9.0 client expects the pending photo-evidence database change and updated `kyc-submit`, `admin-gateway` and `flutterwave-virtual-account` functions. They have NOT been deployed. Pushing this branch builds an APK; it does not apply SQL or deploy Supabase functions. Complete the ordered staging rollout in KYC_PHOTOS_RELEASE_REVIEW.md before distributing this build.
+The KYC-photo migration and matching `kyc-submit` v54, `admin-gateway` v90 and `flutterwave-virtual-account` v33 are deployed and verified. Do not replay them against the same project. Publishing the matching hosted frontend and running real-phone/end-to-end acceptance remain separate. Read MANUAL_SETUP_CHECKLIST.md for all owner tasks. Pushing this branch does not deploy the website or certify public launch.
 
 ## Public launch
 

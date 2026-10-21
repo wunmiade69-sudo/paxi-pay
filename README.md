@@ -10,4 +10,4 @@ Start with START_HERE.md. This package contains the maintained prebuilt web app,
 - SMTP setup (deferred): AUTH_SETUP_NOTES.md
 - Provider/settlement guidance: FLUTTERWAVE_RIZPAY_GUIDE.md
 
-Paystack and Ninja KYC stay off; KYC stays manual. Earlier backend fixes were applied to the connected project. The new 1.9.0 KYC-photo SQL and function changes are NOT deployed, and the website has not been published by this review. The APK is debug-signed for acceptance testing. Production signing, real-device/authenticator/inbox/provider acceptance and remaining launch gates are required before public distribution.
+Paystack and Ninja KYC stay off; KYC stays manual. Earlier backend fixes were applied to the connected project. The new 1.9.0 KYC-photo SQL and function changes are deployed and verified. The website has not been published by this review. See MANUAL_SETUP_CHECKLIST.md. The APK is debug-signed for acceptance testing. Production signing, real-device/authenticator/inbox/provider acceptance and remaining launch gates are required before public distribution.

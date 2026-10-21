@@ -1,6 +1,6 @@
 # PAXI Pay 1.9.0 — start here
 
-**Status: NOT READY FOR PUBLIC LAUNCH.** KYC photo uploads and review are implemented in this test package, but their new database/Edge Function changes are NOT deployed. Read KYC_PHOTOS_RELEASE_REVIEW.md before publishing or testing KYC submission. The previous release is the last confirmed backend state; no new backend deployment was made in this review.
+**Status: KYC-photo backend DEPLOYED; public launch NOT CLEARED.** Migration and functions are applied and verified. Read KYC_PHOTOS_RELEASE_REVIEW.md and MANUAL_SETUP_CHECKLIST.md. The hosted frontend still needs publishing; the 1.9.0 test APK already contains the matching screens.
 
 Read TABS_VIRTUAL_ACCOUNTS_REVIEW.md for the current tab cleanup, receiving account safeguards and manual KYC mapping.
 

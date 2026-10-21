@@ -43,6 +43,19 @@ Deno.serve(async (req) => {
   } else return corsJson(req, { error: "Unsupported tier" }, 400, "POST, OPTIONS");
 
   const svc = createClient(url, secret, { auth: { persistSession: false, autoRefreshToken: false } });
+  for (const path of Object.values(documents)) {
+    const uploaded = await svc.storage.from("paxi-kyc-documents").download(path);
+    if (uploaded.error || !uploaded.data || uploaded.data.size < 512 || uploaded.data.size > 5 * 1024 * 1024) {
+      return corsJson(req, { error: "A required document is unavailable. Upload it again." }, 400, "POST, OPTIONS");
+    }
+    const header = new Uint8Array(await uploaded.data.slice(0, 8).arrayBuffer());
+    const jpeg = header[0] === 255 && header[1] === 216 && header[2] === 255;
+    const png = header[0] === 137 && header[1] === 80 && header[2] === 78 && header[3] === 71;
+    const pdf = header[0] === 37 && header[1] === 80 && header[2] === 68 && header[3] === 70;
+    const webp = header[0] === 82 && header[1] === 73 && header[2] === 70 && header[3] === 70 && uploaded.data.type === "image/webp";
+    if (!jpeg && !png && !pdf && !webp) return corsJson(req, { error: "Use a readable photo or PDF document." }, 400, "POST, OPTIONS");
+    if (tier === 2 && pdf) return corsJson(req, { error: "Upload a portrait photo, not a PDF." }, 400, "POST, OPTIONS");
+  }
   const key = await svc.rpc("paxi_get_kyc_encryption_key");
   const encKey = String(key.data || "").trim();
   if (key.error || !encKey) return corsJson(req, { error: "KYC provisioning security is not configured" }, 503, "POST, OPTIONS");

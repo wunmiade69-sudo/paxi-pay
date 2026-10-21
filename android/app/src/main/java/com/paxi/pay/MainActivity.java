@@ -31,9 +31,11 @@ public final class MainActivity extends Activity {
    android.graphics.Insets bars=insets.getInsets(android.view.WindowInsets.Type.systemBars()|android.view.WindowInsets.Type.ime());
    view.setPadding(bars.left,bars.top,bars.right,bars.bottom);return insets;
   });else root.setFitsSystemWindows(true);
-  ProgressBar progress=new ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal);
-  root.addView(progress,new LinearLayout.LayoutParams(-1,6));
+  root.setBackgroundColor(android.graphics.Color.rgb(245,247,251));
   web=new WebView(this);root.addView(web,new LinearLayout.LayoutParams(-1,0,1));setContentView(root);
+  web.setBackgroundColor(android.graphics.Color.rgb(245,247,251));
+  web.setOverScrollMode(android.view.View.OVER_SCROLL_NEVER);
+  root.requestApplyInsets();
   WebSettings settings=web.getSettings();settings.setJavaScriptEnabled(true);settings.setDomStorageEnabled(true);
   settings.setAllowFileAccess(false);settings.setAllowContentAccess(true);settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
   settings.setJavaScriptCanOpenWindowsAutomatically(false);settings.setSupportMultipleWindows(false);
@@ -68,7 +70,6 @@ public final class MainActivity extends Activity {
    }
   });
   web.setWebChromeClient(new WebChromeClient(){
-   @Override public void onProgressChanged(WebView view,int value){progress.setProgress(value);progress.setVisibility(value==100?android.view.View.GONE:android.view.View.VISIBLE);}
    @Override public boolean onShowFileChooser(WebView view,ValueCallback<Uri[]> callback,FileChooserParams params){
     if(chooser!=null)chooser.onReceiveValue(null);chooser=callback;
     Intent pick=new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*");
