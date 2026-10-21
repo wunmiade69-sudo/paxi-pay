@@ -19,6 +19,8 @@ jobs:
           python3 scripts/check_push_safety.py
           python3 scripts/prepare_android.py
           python3 scripts/check_release.py
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
       - name: Install Android SDK packages
         run: |
           yes | sdkmanager --licenses >/dev/null || true
