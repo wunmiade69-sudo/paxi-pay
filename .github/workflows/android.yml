@@ -21,6 +21,9 @@ jobs:
           python3 scripts/check_release.py
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools'
+          log-accepted-android-sdk-licenses: 'false'
       - name: Install Android SDK packages
         run: |
           yes | sdkmanager --licenses >/dev/null || true
