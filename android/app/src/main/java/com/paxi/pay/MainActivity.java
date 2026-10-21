@@ -34,9 +34,13 @@ public final class MainActivity extends Activity {
   root.setBackgroundColor(android.graphics.Color.rgb(245,247,251));
   web=new WebView(this);root.addView(web,new LinearLayout.LayoutParams(-1,0,1));setContentView(root);
   web.setBackgroundColor(android.graphics.Color.rgb(245,247,251));
-  web.setOverScrollMode(android.view.View.OVER_SCROLL_NEVER);
+  web.setOverScrollMode(android.view.View.OVER_SCROLL_IF_CONTENT_SCROLLS);
+  web.setVerticalScrollBarEnabled(true);
+  web.setHorizontalScrollBarEnabled(false);
+  web.setNestedScrollingEnabled(true);
   root.requestApplyInsets();
   WebSettings settings=web.getSettings();settings.setJavaScriptEnabled(true);settings.setDomStorageEnabled(true);
+  settings.setUseWideViewPort(true);settings.setLoadWithOverviewMode(true);
   settings.setAllowFileAccess(false);settings.setAllowContentAccess(true);settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
   settings.setJavaScriptCanOpenWindowsAutomatically(false);settings.setSupportMultipleWindows(false);
   CookieManager.getInstance().setAcceptThirdPartyCookies(web,false);

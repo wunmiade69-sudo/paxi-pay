@@ -1,3 +1,9 @@
+# PAXI Pay 1.9.2 — start here
+
+Read SCROLL_1_9_2_REVIEW.md and TERMUX_PUSH.md. This update changes scroll containment, dialog locks, compact bottom navigation and Android viewport settings. Android versionCode 13. Build and test the new APK on your phone. No backend deployment or SQL replay is required.
+
+## Earlier release notes
+
 # PAXI Pay 1.9.0 — start here
 
 **Status: KYC-photo backend DEPLOYED; public launch NOT CLEARED.** Migration and functions are applied and verified. Read KYC_PHOTOS_RELEASE_REVIEW.md and MANUAL_SETUP_CHECKLIST.md. The hosted frontend still needs publishing; the 1.9.0 test APK already contains the matching screens.

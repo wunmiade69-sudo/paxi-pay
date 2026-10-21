@@ -1,3 +1,7 @@
+# Current release: 1.9.2
+
+See SCROLL_1_9_2_REVIEW.md for direct touch-scroll regression evidence and limitations.
+
 # Verification — PAXI Pay 1.9.0 test release
 
 Checked on 21 October 2026 (Nigeria time) against connected project `xbhfducgxdzpertcjdpy`.

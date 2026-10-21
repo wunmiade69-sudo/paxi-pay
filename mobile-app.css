@@ -2,7 +2,7 @@
 :root{--app-surface:#fff;--app-background:#f5f7fb;--app-text:#14243b;--app-muted:#65748b;--app-line:#e3e9f1;--font-body:Inter,Roboto,system-ui,-apple-system,'Segoe UI',sans-serif;--font-display:var(--font-body)}
 body.theme-dark{--app-surface:#111e32;--app-background:#091321;--app-text:#f1f5fc;--app-muted:#a9b8cd;--app-line:#293b54}
 html{height:100%;background:var(--app-background);text-size-adjust:100%;-webkit-text-size-adjust:100%;scroll-padding-bottom:100px}
-body{margin:0!important;min-width:0!important;min-height:100dvh;background:var(--app-background)!important;color:var(--app-text);animation:none!important;transform:none!important;font-family:var(--font-body)!important;-webkit-font-smoothing:antialiased;overscroll-behavior-y:none}
+body{margin:0!important;min-width:0!important;min-height:100dvh;background:var(--app-background)!important;color:var(--app-text);animation:none!important;transform:none!important;font-family:var(--font-body)!important;-webkit-font-smoothing:antialiased;overscroll-behavior-y:auto}
 body,input,button,select,textarea{font-family:var(--font-body)!important;letter-spacing:normal}
 h1,h2,h3,h4{font-family:var(--font-body)!important;font-weight:700;overflow-wrap:break-word}
 button,a,input,select,textarea{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
@@ -111,3 +111,18 @@ body.theme-dark #root .bottom-nav .paxi-primary-link.active{background:#193766!i
 body #root .tier-consent input[type=checkbox]{min-height:20px!important;width:20px!important;height:20px!important;padding:0!important;box-shadow:none!important}
 
 .paxi-launch{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:18px;background:#0b1f3b;color:#fff;z-index:2000}.paxi-launch img{padding:10px;background:#fff;border-radius:20px;box-shadow:0 12px 32px #0002}.paxi-launch strong{font-size:23px;letter-spacing:-.5px}.paxi-launch-dots{display:flex;gap:7px;margin-top:12px}.paxi-launch-dots i{width:6px;height:6px;border-radius:50%;background:#a9c5ff;animation:paxi-launch-pulse 1.1s ease-in-out infinite}.paxi-launch-dots i:nth-child(2){animation-delay:.15s}.paxi-launch-dots i:nth-child(3){animation-delay:.3s}@keyframes paxi-launch-pulse{0%,80%,100%{opacity:.35;transform:scale(.8)}40%{opacity:1;transform:scale(1.2)}}@media(prefers-reduced-motion:reduce){.paxi-launch-dots i{animation:none}}
+/* 1.9.2: keep one document scroller, allow vertical gesture chaining,
+   and avoid body overflow/overscroll conflicts across Android WebView versions. */
+html{height:auto!important;min-height:100%;overflow-x:clip!important;overflow-y:auto!important;overscroll-behavior-y:auto!important;touch-action:auto}
+body{height:auto!important;overflow-x:clip!important;overflow-y:visible;overscroll-behavior:auto!important;touch-action:auto}
+#root{height:auto!important;overflow:visible!important;touch-action:auto}
+@supports not (overflow:clip){html,body{overflow-x:visible!important}}
+@media(max-width:959px){
+ body #root .bottom-nav.paxi-primary-nav{min-height:56px!important;padding:4px 8px max(4px,env(safe-area-inset-bottom))!important;border-radius:16px 16px 0 0!important}
+ body #root .bottom-nav .paxi-primary-link{min-height:44px!important;padding:4px 2px!important;gap:3px!important;border-radius:10px!important}
+ body #root .bottom-nav .paxi-primary-link i{font-size:18px!important}
+ body #root .bottom-nav .paxi-primary-link span{font-size:10px!important;line-height:1.2!important}
+ body #root .page-wrap{padding-bottom:84px!important}
+}
+
+html.paxi-modal-scroll-lock{overflow:hidden!important}

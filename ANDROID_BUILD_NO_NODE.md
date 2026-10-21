@@ -1,3 +1,7 @@
+# Android 1.9.2 / versionCode 13
+
+Use TERMUX_PUSH.md. This release restores normal native scrolling behavior and updates viewport settings. Build/lint in GitHub Actions and verify on the affected phone.
+
 # PAXI Pay 1.9.1 Android build
 
 Follow TERMUX_PUSH.md for the existing repository and Actions APK download. Build version 1.9.1 / code 12; no newly compiled APK accompanies this source update. Both workflows configure Android SDK platform-tools explicitly. Read MOBILE_1_9_1_REVIEW.md for acceptance limits.

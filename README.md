@@ -1,3 +1,7 @@
+# PAXI Pay 1.9.2
+
+Android scrolling and compact navigation hotfix. Read SCROLL_1_9_2_REVIEW.md and TERMUX_PUSH.md. Includes all maintained 1.9.1 features and backend sources.
+
 # PAXI Pay 1.9.0
 
 Start with START_HERE.md. This package contains the maintained prebuilt web app, a Java/WebView Android host, recovered Supabase functions/migrations and targeted checks. The original frontend source project and a complete clean-database bootstrap were not supplied. Android is the maintained native target; historical iOS files are not a certified release.

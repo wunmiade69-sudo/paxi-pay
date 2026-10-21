@@ -46,3 +46,30 @@ __pycache__/
 # Local review output
 review/
 *.log
+
+# PAXI release rules
+node_modules
+dist
+.env
+.env.*
+!.env.example
+.DS_Store
+
+# Android machine-local outputs and private signing material
+.gradle/
+**/.gradle/
+**/build/
+local.properties
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+*.apk
+*.aab
+__pycache__/
+
+# Local review output
+review/
+*.log
