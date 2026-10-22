@@ -49,7 +49,8 @@ Deno.serve(async (request) => {
     }
     const hashSecret = (Deno.env.get("PAXI_BANK_ACCOUNT_HASH_SECRET") ?? "").trim();
     const accountHash = await hmacHex(hashSecret, accountNumber);
-    const recipientCode = `flw-direct-${userData.user.id.replace(/-/g, "")}-${accountHash.slice(0, 20)}`.slice(0, 100);
+    const recipientIdentity = `${userData.user.id}:${bank.id}:${accountHash}:${flutterwaveMode()}`;
+    const recipientCode = `flw-direct-${await hmacHex(hashSecret, recipientIdentity)}`;
     const record = await svc.rpc("paxi_record_flutterwave_bank_recipient", {
       p_user_id: userData.user.id,
       p_bank_id: bank.id,
@@ -62,13 +63,13 @@ Deno.serve(async (request) => {
       p_provider_domain: flutterwaveMode(),
       p_provider_metadata: { provider: "flutterwave", mode: flutterwaveMode(), verification_status: "verified", verified_at: new Date().toISOString(), transfer_flow: "direct_transfers", provider_bank_id: bank.metadata?.flutterwave_bank_id ?? null },
     });
-    if (record.error || !record.data) return corsJson(request, { error: "Verified recipient could not be saved; no transfer was created" }, 503, "POST, OPTIONS");
+    if (record.error || !record.data) return corsJson(request, { code: "RECIPIENT_SAVE_FAILED", error: "The account was verified, but could not be saved. Try again. No transfer was made." }, 503, "POST, OPTIONS");
 
     const encryptionKey = (Deno.env.get("PAXI_BANK_ACCOUNT_ENCRYPTION_KEY") ?? "").trim();
-    if (!encryptionKey) return corsJson(request, { error: "Bank transfer security is not fully configured" }, 503, "POST, OPTIONS");
+    if (!encryptionKey) return corsJson(request, { code: "BANK_SECURITY_UNAVAILABLE", error: "Bank transfers are temporarily unavailable. Contact support if this continues." }, 503, "POST, OPTIONS");
     const encrypted = await encryptText(accountNumber, encryptionKey, `paxi-bank-recipient:${record.data}`);
     const secretWrite = await svc.from("paxi_bank_recipient_secrets").upsert({ recipient_id: record.data, user_id: userData.user.id, ciphertext: encrypted.ciphertext, iv: encrypted.iv, key_version: "v1", updated_at: new Date().toISOString() }, { onConflict: "recipient_id" });
-    if (secretWrite.error) return corsJson(request, { error: "Verified recipient security record could not be saved; no transfer was created" }, 503, "POST, OPTIONS");
+    if (secretWrite.error) return corsJson(request, { code: "RECIPIENT_SECURITY_FAILED", error: "The verified account could not be saved securely. Try again. No transfer was made." }, 503, "POST, OPTIONS");
 
     return corsJson(request, { ok: true, verified: true, provider: "flutterwave", recipient_id: record.data, bank_id: bank.id, bank_code: String(bank.code), bank_name: String(bank.name), account_name: accountName, account_number_last4: accountNumber.slice(-4), provider_domain: flutterwaveMode() }, 200, "POST, OPTIONS");
   } catch (error) {

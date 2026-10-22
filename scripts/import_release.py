@@ -19,6 +19,13 @@ for name in ['assets','site','netlify-preview','dist','android/app/src/main/asse
  dest=target/name
  if dest.is_symlink():raise SystemExit('Generated destination is a symlink: '+name)
  if dest.is_dir():shutil.rmtree(dest)
+# Canonical source bundles keep web entry files in site/ only.
+# Remove obsolete root mirrors only when the incoming release omits them.
+for canonical in (source/'site').iterdir():
+ if canonical.is_file() and not (source/canonical.name).exists():
+  obsolete=target/canonical.name
+  if obsolete.is_symlink():raise SystemExit('Generated root destination is a symlink: '+canonical.name)
+  if obsolete.is_file():obsolete.unlink()
 old_ignore=(target/'.gitignore').read_text() if (target/'.gitignore').is_file() else ''
 skip={'.git','.gradle','build','node_modules','__pycache__'}
 count=0

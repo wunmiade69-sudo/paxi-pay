@@ -135,3 +135,7 @@ entrypoint = "./functions/kyc-tier-submit/index.ts"
 [functions.paxi-daily-reconciliation]
 verify_jwt = false
 entrypoint = "./functions/paxi-daily-reconciliation/index.ts"
+
+[functions.customer-notifications]
+verify_jwt = true
+entrypoint = "./functions/customer-notifications/index.ts"

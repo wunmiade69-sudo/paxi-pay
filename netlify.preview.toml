@@ -1,14 +1,9 @@
-# Isolated preview deployment for web testing.
-# Deploy with: netlify deploy --build --config netlify.preview.toml
-
+# Preview the same maintained frontend as the Android build.
 [build]
-  command = "npm run build"
-  publish = "dist"
+  command = "python3 scripts/check_release.py"
+  publish = "site"
 
 [[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200
-
-[context.deploy-preview.environment]
-  VITE_PAXI_APP_SURFACE = "customer"

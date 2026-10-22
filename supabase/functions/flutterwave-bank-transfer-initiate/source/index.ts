@@ -121,6 +121,13 @@ Deno.serve(async (request) => {
       return json(request, { ...(applied.data as Record<string, unknown>), ok: true, provider: "flutterwave", provider_transfer_id: code, mode: flutterwaveMode() });
     }
 
+    // A successful HTTP response with an incomplete or mismatched transfer cannot
+    // establish rejection. Keep the hold until status reconciliation verifies it.
+    if (provider.response.ok || provider.body?.status === "success") {
+      await serviceClient.rpc("paxi_mark_bank_transfer_submission_unknown", { p_transfer_id: transferId, p_reason: "provider_transfer_response_mismatch", p_provider_metadata: { provider: "flutterwave", mode: flutterwaveMode(), http_status: provider.response.status } });
+      return json(request, { ok: true, status: "submission_unknown", transfer_id: transferId, paxi_reference: transfer.paxi_reference, reconciliation_required: true, resubmit_allowed: false }, 202);
+    }
+
     // A reference conflict can represent an already-created provider transfer, so it is
     // deliberately treated as uncertain. We do not send a second provider POST here.
     if (provider.response.status === 409 || provider.response.status === 408 || provider.response.status === 429 || provider.response.status >= 500) {

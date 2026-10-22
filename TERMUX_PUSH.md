@@ -1,62 +1,60 @@
-# PAXI 1.9.0 — push from Termux and build the APK
+# PAXI Pay 1.9.5 — Termux import, push and APK build
 
-Download `PAXI-Pay-1.9.0-updated-project.zip` into your Android Downloads folder. The ZIP contains the project files directly, without an outer project folder. Use Termux for Git and preparation; GitHub Actions compiles the Android app with Java/Gradle/Python. The Android build does not require Node, npm, pnpm or Capacitor.
+Download `PAXI-Pay-1.9.5-complete-project.zip` to your Android Downloads folder. The ZIP contains project files directly. These instructions use a fresh clone to preserve existing work in `~/paxi-pay`.
 
-## Prepare Termux and authenticate GitHub
+## Prepare and import
+
+Your GitHub login and private repository already exist. Install any missing tools:
 
 ```sh
-pkg update
 pkg install git gh python unzip
 termux-setup-storage
-gh auth login --hostname github.com --git-protocol https --web
 gh auth setup-git
-```
-
-Complete GitHub's own browser/device sign-in. Never paste a token into this chat or put it in a remote URL. If your Termux repository does not offer `gh`, check `pkg search gh` and the official GitHub CLI installation instructions for your supported Termux distribution.
-
-## Extract the release and clone your repository
-
-```sh
-mkdir -p "$HOME/paxi-release-1.9.0"
-unzip "$HOME/storage/downloads/PAXI-Pay-1.9.0-updated-project.zip" -d "$HOME/paxi-release-1.9.0"
-read -r -p 'Paste your PAXI GitHub repository HTTPS URL: ' PAXI_REPO_URL
-git clone "$PAXI_REPO_URL" "$HOME/paxi-github-1.9.0"
-cd "$HOME/paxi-github-1.9.0"
-git switch -c paxi/kyc-photos-1.9.0
-python "$HOME/paxi-release-1.9.0/scripts/import_release.py" "$HOME/paxi-release-1.9.0" "$HOME/paxi-github-1.9.0"
+mkdir -p "$HOME/paxi-release-1.9.5"
+unzip "$HOME/storage/downloads/PAXI-Pay-1.9.5-complete-project.zip" -d "$HOME/paxi-release-1.9.5"
+git clone https://github.com/wunmiade69-sudo/paxi-pay.git "$HOME/paxi-github-1.9.5"
+cd "$HOME/paxi-github-1.9.5"
+git switch -c paxi/update-1.9.5
+python "$HOME/paxi-release-1.9.5/scripts/import_release.py" "$HOME/paxi-release-1.9.5" "$HOME/paxi-github-1.9.5"
 python scripts/check_push_safety.py
 python scripts/prepare_android.py
 python scripts/check_release.py
 git status --short
-git diff --stat
+git --no-pager diff --stat
 ```
 
-Use the exact downloaded filename if Android renamed it. The import script requires a clean clone, preserves `.git` and existing ignore rules, refuses an unrelated project, and replaces the known generated web/native asset folders so removed chunks do not linger. It does not commit or push. Existing unrelated repository files stay in place. Review the changes before committing. Run only one release import into a clean clone; retain any unfinished changes elsewhere first.
+Use the actual downloaded filename if Android renames it. If either destination folder already contains another attempt, choose new folder names in every command. The importer requires a clean clone and replaces generated asset trees so old screens do not remain. It preserves Git history and does not push. If any check fails, stop and share the error, without credentials.
 
 ## Commit and push
 
-If Git asks for your identity, set your own author name and GitHub-verified or GitHub-provided noreply email using repository-local `git config user.name` and `git config user.email`.
+If Git asks for an author, set your own repository-local `git config user.name` and `git config user.email` (your GitHub verified or noreply email).
 
 ```sh
 git add -A
-git diff --cached --stat
+git --no-pager diff --cached --stat
 python scripts/check_push_safety.py
-git commit -m "Add private KYC photo evidence and manual review safeguards"
-git push -u origin paxi/kyc-photos-1.9.0
+git commit -m "Fix payment confirmation, own-number entry and source packaging"
+git push -u origin paxi/update-1.9.5
 ```
 
-This creates a review branch and preserves repository history. Do not force-push or replace the main branch's history. Open a pull request from this branch to your repository's default branch after reviewing the changes.
+Open a pull request from `paxi/update-1.9.5` to `main` after reviewing the changes. No force push is needed. Commands run at the `$` prompt; if a pager shows `(END)`, press `q` first. The `--no-pager` commands above avoid that screen.
 
-The `PAXI Android (no Node.js)` workflow runs on the push. In your repository's **Actions** page, open that run and download **paxi-pay-test-apk**. From the clone, you can also run `gh run list` and `gh run download RUN_ID --name paxi-pay-test-apk` with the actual successful run ID. GitHub may require enabling Actions first.
+## Download and install the test APK
 
-## Backend deployment completed
+On GitHub open your repository → Actions → **PAXI Android (no Node.js)** → the successful run for this commit → **paxi-pay-test-apk**. Download and extract the artifact ZIP, then open `app-debug.apk` on your phone. Allow installation from your file manager if Android asks. Phone preparation uses Python; APK compilation runs in GitHub Actions using Java/Gradle and the Android SDK, without Node/npm/Capacitor.
 
-The KYC-photo migration and matching `kyc-submit` v54, `admin-gateway` v90 and `flutterwave-virtual-account` v33 are deployed and verified. Do not replay them against the same project. Publishing the matching hosted frontend and running real-phone/end-to-end acceptance remain separate. Read MANUAL_SETUP_CHECKLIST.md for all owner tasks. Pushing this branch does not deploy the website or certify public launch.
+Install an update over the current app only if Android accepts the signing identity. If it reports a conflicting signature, use the same signing key as your existing installation. Back up any needed local data before considering uninstalling. The test build is debug-signed; use your existing production signing key and the signed-release workflow for public distribution.
 
-## Public launch
+To inspect a failed run without guessing a run ID:
 
-The test APK is debug-signed. Use **PAXI signed Android release** only after configuring your own production signing secrets as described in ANDROID_BUILD_NO_NODE.md. Reuse your existing production signing identity for updates. No private signing key is included or was generated by this review.
+```sh
+gh run view "$(gh run list --status failure --limit 1 --json databaseId --jq '.[0].databaseId')" --log-failed
+```
 
-Run the enrolled-authenticator and real-phone acceptance checklist in SECURITY_RELEASE_REVIEW.md. SMTP is still deferred, so signup/recovery inbox delivery is not launch-cleared. Publish `site/` to your existing web host separately. The source ZIP does not publish the website or push itself to GitHub.
+The SDK workflow sets `packages: platform-tools`, avoiding the removed SDK `tools` package. The error must come from the run for this new commit; rerunning an old commit retains its old workflow.
 
-References: https://cli.github.com/manual/gh_auth_login and https://cli.github.com/manual/gh_auth_setup-git .
+## After installing
+
+Confirm the app version is 1.9.5 (Android versionCode 16). Test signup/login scrolling, each tab, bank search/account verification, logout Cancel/Confirm and the notification bell → inbox → unread/mark read → details. Test the account with normal permissions, and admin flows separately. Real provider and SMTP acceptance are still required before public launch.
+
+The current Supabase migrations and function updates are already deployed; do not replay all SQL. Publishing `site/` to your existing web host is separate from GitHub push or APK build. No new APK, GitHub push or website publish was performed by this code update.

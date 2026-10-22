@@ -74,6 +74,12 @@ public final class MainActivity extends Activity {
    }
   });
   web.setWebChromeClient(new WebChromeClient(){
+   @Override public boolean onJsConfirm(WebView view,String url,String message,JsResult result){
+    new AlertDialog.Builder(MainActivity.this).setTitle("PAXI Pay").setMessage(message).setNegativeButton("Cancel",(d,w)->result.cancel()).setPositiveButton("Confirm",(d,w)->result.confirm()).setOnCancelListener(d->result.cancel()).show();return true;
+   }
+   @Override public boolean onJsAlert(WebView view,String url,String message,JsResult result){
+    new AlertDialog.Builder(MainActivity.this).setTitle("PAXI Pay").setMessage(message).setPositiveButton("OK",(d,w)->result.confirm()).setOnCancelListener(d->result.confirm()).show();return true;
+   }
    @Override public boolean onShowFileChooser(WebView view,ValueCallback<Uri[]> callback,FileChooserParams params){
     if(chooser!=null)chooser.onReceiveValue(null);chooser=callback;
     Intent pick=new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*");

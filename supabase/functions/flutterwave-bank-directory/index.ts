@@ -32,8 +32,10 @@ Deno.serve(async (request) => {
     .order("name", { ascending: true }).limit(1000);
   if (cachedError) return corsJson(request, { error: "Bank directory is unavailable" }, 503);
   const newest = (cached ?? []).reduce((v, row) => Math.max(v, Date.parse(String(row.synced_at ?? "")) || 0), 0);
-  if ((cached?.length ?? 0) > 0 && newest > Date.now() - 10 * 60 * 1000) console.info("[flutterwave-bank-directory] success", { status: 200, source: "cache", bank_count: cached.length });
+  if ((cached?.length ?? 0) > 0 && newest > Date.now() - 10 * 60 * 1000) {
+    console.info("[flutterwave-bank-directory] success", { status: 200, source: "cache", bank_count: cached.length });
     return corsJson(request, { ok: true, source: "cache", provider: "flutterwave", banks: cached });
+  }
 
   const rl = await svc.rpc("paxi_rate_limit_consume", { p_subject_user_id: actor.user.id, p_operation: "flutterwave_bank_directory_sync", p_limit: 6, p_window_seconds: 3600 });
   if (rl.error || rl.data !== true) return corsJson(request, { error: "Bank directory rate limit exceeded" }, 429);

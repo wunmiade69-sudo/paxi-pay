@@ -1,3 +1,9 @@
+# Current release: PAXI Pay 1.9.5
+
+Use REMAINING_FIXES_1_9_5.md for the current remaining tasks, and TERMUX_PUSH.md for current filenames/branches. The checklist below is historical; its 1.9.0 APK and bundle filenames are superseded.
+
+## Historical checklist
+
 # PAXI Pay — owner checklist after KYC deployment
 
 21 October 2026. Backend deployment is complete: migration 20261021084711; KYC submit v54; admin gateway v90; Flutterwave virtual account v33. The 1.9.0 APK is still a test build. Paystack and Ninja KYC remain OFF. Nothing below requires enabling either provider.

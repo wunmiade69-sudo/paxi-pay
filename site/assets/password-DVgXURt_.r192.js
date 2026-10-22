@@ -1,1 +1,0 @@
-function t(s){const e=String(s||""),a={length:e.length>=10,upper:/[A-Z]/.test(e),lower:/[a-z]/.test(e),number:/\d/.test(e),special:/[^A-Za-z0-9]/.test(e)};return{valid:Object.values(a).every(Boolean),checks:a}}function r(){return"Password must be at least 10 characters and include uppercase, lowercase, a number, and a special character"}export{r as p,t as v};

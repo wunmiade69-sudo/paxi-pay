@@ -1,3 +1,21 @@
+# PAXI Pay 1.9.5
+
+Read REMAINING_FIXES_1_9_5.md and TERMUX_PUSH.md first. Includes bank-response handling, payment submission guards, phone-format fixes and a rebuilt source archive. Android versionCode 16. Run scripts/prepare_android.py before Gradle; workflows do so automatically. Current source is site/ plus supabase/ and android/.
+
+## Earlier release notes
+
+# PAXI Pay 1.9.4
+
+Read PAYMENT_MOTION_1_9_4_REVIEW.md and TERMUX_PUSH.md. Includes animated utility screens and the deployed bank-transfer response safety fix. Android versionCode 15. Bank success still requires a live acceptance test; this source bundle is not an APK. The confirmed Paystack test balance cleanup is complete.
+
+## Earlier release notes
+
+# PAXI Pay 1.9.3 — start here
+
+Read ACCOUNT_INBOX_1_9_3_REVIEW.md and TERMUX_PUSH.md first. Android versionCode 14. The current backend updates are deployed. Build a new APK to receive the UI fixes. Balance corrections require the exact account emails; no balances were reset.
+
+## Earlier release notes
+
 # PAXI Pay 1.9.2 — start here
 
 Read SCROLL_1_9_2_REVIEW.md and TERMUX_PUSH.md. This update changes scroll containment, dialog locks, compact bottom navigation and Android viewport settings. Android versionCode 13. Build and test the new APK on your phone. No backend deployment or SQL replay is required.
