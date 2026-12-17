@@ -1,0 +1,161 @@
+/* PAXI Pay 1.9.6 — shared visual consistency layer.
+   Presentation only: no route, auth, balance, ledger or provider behavior changes. */
+:root {
+  --paxi-visual-ink: #10243a;
+  --paxi-visual-muted: #64748b;
+  --paxi-visual-line: #e3eaf2;
+  --paxi-visual-surface: #ffffff;
+  --paxi-visual-canvas: #f5f8fc;
+  --paxi-visual-blue: #1652f0;
+  --paxi-visual-blue-soft: #edf3ff;
+  --paxi-visual-radius: 18px;
+  --paxi-visual-shadow: 0 8px 24px rgba(16,36,58,.055);
+}
+body.theme-dark {
+  --paxi-visual-ink: #eef4ff;
+  --paxi-visual-muted: #a9b8cd;
+  --paxi-visual-line: #293b54;
+  --paxi-visual-surface: #111e32;
+  --paxi-visual-canvas: #091321;
+  --paxi-visual-blue-soft: #17294c;
+}
+#root {
+  color: var(--paxi-visual-ink);
+  background: var(--paxi-visual-canvas);
+}
+#root :is(.page-wrap,.savings-page,.rewards-page,.support-page,.support-conversation-page,
+  .kyc-page,.bank-transfer-page,.notifications-page,.operations-page,.payment-motion-page,
+  .data-page,.bills-page,.receive-page) {
+  color: var(--paxi-visual-ink);
+  min-width: 0;
+}
+#root :is(.page-header,.page-intro,.tab-intro,.section-page-header,.paxi-page-header) {
+  margin-bottom: 20px;
+}
+#root :is(.page-header h1,.page-intro h1,.tab-intro h1,.section-page-header h1) {
+  color: var(--paxi-visual-ink);
+  font-weight: 800;
+  letter-spacing: -.7px;
+  line-height: 1.16;
+  overflow-wrap: anywhere;
+}
+#root :is(.page-header p,.page-intro p,.tab-intro p,.section-caption,.tab-caption) {
+  color: var(--paxi-visual-muted);
+  line-height: 1.65;
+}
+#root :is(.section-heading-row,.home-section-heading,.settings-section-heading,
+  .kyc-card-heading,.tab-section-title) {
+  color: var(--paxi-visual-ink);
+  letter-spacing: -.25px;
+}
+#root :is(.card,.transactions,.settings-card,.settings-action-card,.me-list,
+  .savings-total-card,.savings-metric-card,.savings-goal-card,.savings-activity-card,
+  .reward-panel,.support-chat-card,.support-topic-card,.notification-card,
+  .kyc-form-card,.kyc-status-card,.kyc-review-card,.utility-form-card,
+  .airtime-form-card,.airtime-summary-card,.grow-goal-list,.me-account-card) {
+  min-width: 0;
+  border: 1px solid var(--paxi-visual-line);
+  border-radius: var(--paxi-visual-radius);
+  background: var(--paxi-visual-surface);
+  box-shadow: var(--paxi-visual-shadow);
+}
+#root :is(.settings-row,.me-list-row,.savings-activity-row,.notification-open,
+  .home-action,.pay-option-card,.grow-goal-link) {
+  transition: background-color .16s ease, border-color .16s ease, transform .16s ease;
+}
+#root :is(.settings-row,.me-list-row,.savings-activity-row,.notification-open):focus-visible,
+#root :is(.home-action,.pay-option-card,.grow-goal-link):focus-visible {
+  outline: 3px solid #86aaff;
+  outline-offset: 3px;
+}
+#root :is(.main-btn,.frontdoor-actions .main-btn,.kyc-primary-action,
+  .utility-review-btn,.airtime-review-btn) {
+  min-height: 48px;
+  border-radius: 14px;
+  font-weight: 750;
+  letter-spacing: -.1px;
+}
+#root :is(.ghost-btn,.outline-btn) {
+  min-height: 46px;
+  border-radius: 14px;
+  font-weight: 700;
+}
+#root :is(.icon-btn,.paxi-more-trigger) {
+  border-radius: 13px;
+}
+#root :is(.input-group input,.input-group select,.input-group textarea,
+  .bank-search-field,.support-form input,.support-form textarea,
+  .promo-code-field input,.savings-form input,.savings-form select) {
+  border-radius: 13px;
+}
+#root :is(.input-group input,.input-group select,.input-group textarea,
+  .bank-search-field,.support-form input,.support-form textarea,
+  .promo-code-field input,.savings-form input,.savings-form select):focus-visible {
+  outline: 3px solid rgba(22,82,240,.18);
+  outline-offset: 1px;
+  border-color: var(--paxi-visual-blue);
+}
+#root :is(.status-pill,.receipt-state,.rewards-status,.receiving-state) {
+  border-radius: 999px;
+  font-weight: 700;
+}
+#root :is(.empty-state,.empty-state-icon,.notification-empty,.rewards-empty) {
+  color: var(--paxi-visual-muted);
+}
+#root :is(.paxi-sheet,.bank-picker-panel,.app-dialog,.paxi-modal,
+  .savings-modal-panel,.paxi-secondary-panel) {
+  border: 1px solid var(--paxi-visual-line);
+  border-radius: 22px;
+  background: var(--paxi-visual-surface);
+  color: var(--paxi-visual-ink);
+  box-shadow: 0 18px 54px rgba(11,31,59,.16);
+}
+#root :is(.paxi-sheet-overlay,.bank-picker-backdrop,.app-dialog-backdrop,
+  .paxi-modal-backdrop) {
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+#root :is(.paxi-receipt,.receiving-details,.savings-detail-hero,
+  .grow-summary-card,.rewards-hero,.utility-hero) {
+  border-radius: 22px;
+  overflow: hidden;
+}
+#root :is(.paxi-primary-nav,.bottom-nav.paxi-primary-nav) {
+  border: 1px solid rgba(15,35,75,.10);
+  box-shadow: 0 12px 32px rgba(11,31,59,.12);
+}
+#root .paxi-primary-link.active {
+  background: var(--paxi-visual-blue-soft);
+  color: var(--paxi-visual-blue);
+}
+#root :is(.notification-card,.notification-summary,.notification-toolbar,
+  .notification-list,.support-chat-messages,.support-chat-compose) {
+  min-width: 0;
+}
+#root :is(.notification-item-copy,.support-bubble,.tx-details,.settings-row-copy) {
+  overflow-wrap: anywhere;
+}
+#root :is(.tx-amount,.home-total-balance,.grow-summary-amount,
+  .savings-detail-balance,.receipt-total-row,.receiving-number) {
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 639px) {
+  #root :is(.page-wrap,.savings-page,.rewards-page,.support-page,.support-conversation-page,
+    .kyc-page,.bank-transfer-page,.notifications-page,.payment-motion-page,.data-page,.bills-page) {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  #root :is(.card,.transactions,.settings-card,.settings-action-card,
+    .savings-total-card,.savings-goal-card,.reward-panel,.support-chat-card,
+    .notification-card,.kyc-form-card,.kyc-status-card) {
+    border-radius: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #root *, #root *::before, #root *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
