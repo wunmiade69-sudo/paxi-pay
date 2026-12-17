@@ -1,0 +1,510 @@
+/* PAXI 1.22.0 — Airtime and Data purchase experience.
+   Presentation only: network catalog, validation, promo/reward, balance, fees,
+   purchase preparation, PIN confirmation and status reconciliation stay unchanged. */
+:root {
+  --paxi-topup-ink: #152944;
+  --paxi-topup-muted: #718198;
+  --paxi-topup-line: #e1e9f3;
+  --paxi-topup-surface: #fff;
+  --paxi-topup-soft: #f5f8fc;
+  --paxi-topup-blue: #245bd2;
+  --paxi-topup-green: #16845b;
+  --paxi-topup-shadow: 0 16px 42px rgba(16, 39, 72, .09);
+}
+body.theme-dark {
+  --paxi-topup-ink: #edf4ff;
+  --paxi-topup-muted: #a8b8ce;
+  --paxi-topup-line: #2b405c;
+  --paxi-topup-surface: #12243b;
+  --paxi-topup-soft: #0d1c30;
+  --paxi-topup-blue: #a7c1ff;
+  --paxi-topup-green: #76d9b0;
+  --paxi-topup-shadow: 0 18px 44px rgba(0, 0, 0, .25);
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.airtime-form-card),
+body.paxi-fintech-upgrade #root .page-wrap:has(.data-hero) {
+  width: min(100% - 30px, 590px);
+  max-width: 590px;
+  margin-inline: auto;
+  padding-bottom: calc(108px + env(safe-area-inset-bottom));
+  color: var(--paxi-topup-ink);
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.airtime-form-card) .page-header,
+body.paxi-fintech-upgrade #root .page-wrap:has(.data-hero) .page-header {
+  min-height: 48px;
+  margin-bottom: 13px;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.airtime-form-card) .page-header h2,
+body.paxi-fintech-upgrade #root .page-wrap:has(.data-hero) .page-header h2 {
+  color: var(--paxi-topup-ink);
+  font-size: 19px;
+  font-weight: 850;
+  letter-spacing: -.035em;
+}
+body.paxi-fintech-upgrade #root .page-wrap .airtime-intro-card,
+body.paxi-fintech-upgrade #root .page-wrap .data-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-height: 106px;
+  margin: 3px 0 16px;
+  padding: 19px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--paxi-topup-blue) 18%, var(--paxi-topup-line));
+  border-radius: 23px;
+  background: linear-gradient(120deg, #eaf1ff 0%, #f4f8ff 56%, #e9f8f1 100%);
+  color: #152944;
+  box-shadow: 0 12px 30px rgba(26, 69, 139, .07);
+}
+body.paxi-fintech-upgrade #root .page-wrap .airtime-intro-card::after,
+body.paxi-fintech-upgrade #root .page-wrap .data-hero::after {
+  position: absolute;
+  right: -34px;
+  bottom: -70px;
+  width: 180px;
+  height: 150px;
+  border: 1px solid rgba(36, 91, 210, .10);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+body.paxi-fintech-upgrade #root .page-wrap .airtime-intro-icon,
+body.paxi-fintech-upgrade #root .page-wrap .utility-hero-icon {
+  z-index: 1;
+  display: grid;
+  flex: 0 0 52px;
+  width: 52px;
+  height: 52px;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.4);
+  border-radius: 17px;
+  background: linear-gradient(145deg, #2867e8, #1745ad);
+  color: #fff;
+  font-size: 21px;
+  box-shadow: 0 9px 20px rgba(25, 78, 190, .22);
+}
+body.paxi-fintech-upgrade #root .page-wrap .airtime-intro-card > div:last-child,
+body.paxi-fintech-upgrade #root .page-wrap .data-hero > div:last-child {
+  z-index: 1;
+  min-width: 0;
+}
+body.paxi-fintech-upgrade #root .page-wrap .airtime-intro-card strong,
+body.paxi-fintech-upgrade #root .page-wrap .data-hero h2 {
+  display: block;
+  margin: 0;
+  color: #152944;
+  font-size: 18px;
+  font-weight: 850;
+  letter-spacing: -.03em;
+}
+body.paxi-fintech-upgrade #root .page-wrap .airtime-intro-card span,
+body.paxi-fintech-upgrade #root .page-wrap .data-hero p {
+  display: block;
+  margin: 5px 0 0;
+  color: #586c87;
+  font-size: 12px;
+  line-height: 1.5;
+}
+body.paxi-fintech-upgrade #root .page-wrap .data-hero .utility-hero-kicker {
+  margin: 0 0 4px;
+  color: #315db1;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .16em;
+}
+body.theme-dark.paxi-fintech-upgrade #root .page-wrap .airtime-intro-card,
+body.theme-dark.paxi-fintech-upgrade #root .page-wrap .data-hero {
+  border-color: #304969;
+  background: linear-gradient(120deg, #172e4b, #1a3450 58%, #173d3d);
+  color: var(--paxi-topup-ink);
+}
+body.theme-dark.paxi-fintech-upgrade #root .page-wrap .airtime-intro-card strong,
+body.theme-dark.paxi-fintech-upgrade #root .page-wrap .data-hero h2 {
+  color: var(--paxi-topup-ink);
+}
+body.theme-dark.paxi-fintech-upgrade #root .page-wrap .airtime-intro-card span,
+body.theme-dark.paxi-fintech-upgrade #root .page-wrap .data-hero p,
+body.theme-dark.paxi-fintech-upgrade #root .page-wrap .data-hero .utility-hero-kicker {
+  color: #b5c9e4;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.airtime-form-card) .airtime-form-card,
+body.paxi-fintech-upgrade #root .page-wrap:has(.data-hero) .utility-form-card {
+  padding: clamp(16px, 4vw, 23px);
+  border: 1px solid var(--paxi-topup-line);
+  border-radius: 23px;
+  background: var(--paxi-topup-surface);
+  box-shadow: var(--paxi-topup-shadow);
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.airtime-form-card) .section-label,
+body.paxi-fintech-upgrade #root .page-wrap:has(.data-hero) .section-label {
+  color: var(--paxi-topup-muted);
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: .12em;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.airtime-form-card) .airtime-network-grid,
+body.paxi-fintech-upgrade #root .page-wrap:has(.data-hero) .data-network-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+  margin: 10px 0 20px;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.airtime-form-card) .airtime-network-chip,
+body.paxi-fintech-upgrade #root .page-wrap:has(.data-hero) .utility-network-chip {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  min-height: 82px;
+  align-content: center;
+  justify-items: center;
+  gap: 8px;
+  padding: 10px 5px;
+  border: 1px solid var(--paxi-topup-line);
+  border-radius: 17px;
+  background: var(--paxi-topup-soft);
+  color: var(--paxi-topup-ink);
+  font-size: 12px;
+  font-weight: 800;
+  transition: border-color .16s ease, background .16s ease, transform .16s ease;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.airtime-form-card) .airtime-network-chip.selected,
+body.paxi-fintech-upgrade #root .page-wrap:has(.data-hero) .utility-network-chip.selected {
+  border: 1.5px solid var(--paxi-topup-blue);
+  background: color-mix(in srgb, var(--paxi-topup-blue) 9%, var(--paxi-topup-surface));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--paxi-topup-blue) 12%, transparent), 0 5px 15px rgba(36,91,210,.07);
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.airtime-form-card) .airtime-network-chip :is(img,svg),
+body.paxi-fintech-upgrade #root .page-wrap:has(.data-hero) .utility-network-chip :is(img,svg) {
+  max-width: 31px;
+  max-height: 27px;
+  object-fit: contain;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.airtime-form-card) .airtime-network-chip .fa-check,
+body.paxi-fintech-upgrade #root .page-wrap:has(.data-hero) .utility-network-chip .fa-check {
+  position: absolute;
+  top: 7px;
+  right: 8px;
+  color: var(--paxi-topup-green);
+  font-size: 11px;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.airtime-form-card) .input-group,
+body.paxi-fintech-upgrade #root .page-wrap:has(.data-hero) .input-group {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0;
+  color: var(--paxi-topup-ink);
+  font-size: 12px;
+  font-weight: 750;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.airtime-form-card) .airtime-phone-field input,
+body.paxi-fintech-upgrade #root .page-wrap:has(.data-hero) .input-group input {
+  min-height: 53px;
+  border: 1px solid var(--paxi-topup-line);
+  border-radius: 15px;
+  background: var(--paxi-topup-soft);
+  color: var(--paxi-topup-ink);
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.airtime-form-card) .airtime-field-hint,
+body.paxi-fintech-upgrade #root .page-wrap:has(.data-hero) .utility-field-hint {
+  color: var(--paxi-topup-muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.airtime-form-card) .airtime-field-hint.error,
+body.paxi-fintech-upgrade #root .page-wrap:has(.data-hero) .utility-field-hint.error {
+  color: #d14a55;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.airtime-form-card) .airtime-quick-amounts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 10px 0 14px;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.airtime-form-card) .airtime-quick-amounts button {
+  min-height: 44px;
+  border: 1px solid var(--paxi-topup-line);
+  border-radius: 13px;
+  background: var(--paxi-topup-soft);
+  color: var(--paxi-topup-ink);
+  font-size: 12px;
+  font-weight: 800;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.airtime-form-card) .airtime-quick-amounts button.selected {
+  border-color: var(--paxi-topup-blue);
+  background: color-mix(in srgb, var(--paxi-topup-blue) 10%, var(--paxi-topup-surface));
+  color: var(--paxi-topup-blue);
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.airtime-form-card) .airtime-amount-field .amount-input-shell {
+  display: flex;
+  align-items: center;
+  min-height: 60px;
+  padding: 0 15px;
+  border: 1px solid var(--paxi-topup-line);
+  border-radius: 16px;
+  background: var(--paxi-topup-soft);
+  color: var(--paxi-topup-ink);
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.airtime-form-card) .airtime-amount-field .amount-input-shell:focus-within,
+body.paxi-fintech-upgrade #root .page-wrap:has(.data-hero) .utility-search:focus {
+  border-color: var(--paxi-topup-blue);
+  outline: 0;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--paxi-topup-blue) 13%, transparent);
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.airtime-form-card) .airtime-amount-field .amount-input-shell input {
+  min-width: 0;
+  min-height: 56px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--paxi-topup-ink);
+  font-size: 20px;
+  font-weight: 850;
+  box-shadow: none;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.airtime-form-card) .airtime-summary-card,
+body.paxi-fintech-upgrade #root .page-wrap:has(.data-hero) .utility-balance-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 17px 0;
+  padding: 15px;
+  border: 1px solid var(--paxi-topup-line);
+  border-radius: 17px;
+  background: var(--paxi-topup-soft);
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.airtime-form-card) .airtime-summary-card > div,
+body.paxi-fintech-upgrade #root .page-wrap:has(.data-hero) .utility-balance-strip > * {
+  min-width: 0;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.airtime-form-card) .airtime-summary-card span,
+body.paxi-fintech-upgrade #root .page-wrap:has(.data-hero) .utility-balance-strip span,
+body.paxi-fintech-upgrade #root .page-wrap:has(.data-hero) .utility-balance-strip small {
+  display: block;
+  color: var(--paxi-topup-muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.airtime-form-card) .airtime-summary-card strong,
+body.paxi-fintech-upgrade #root .page-wrap:has(.data-hero) .utility-balance-strip strong {
+  display: block;
+  margin-top: 4px;
+  color: var(--paxi-topup-ink);
+  font-size: 13px;
+  font-weight: 850;
+  overflow-wrap: anywhere;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.airtime-form-card) .airtime-review-callout,
+body.paxi-fintech-upgrade #root .page-wrap:has(.data-hero) .utility-review-callout {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  margin: 15px 0;
+  padding: 13px;
+  border: 1px solid color-mix(in srgb, var(--paxi-topup-blue) 18%, var(--paxi-topup-line));
+  border-radius: 15px;
+  background: color-mix(in srgb, var(--paxi-topup-blue) 5%, var(--paxi-topup-surface));
+  color: var(--paxi-topup-blue);
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.airtime-form-card) .airtime-review-callout > div,
+body.paxi-fintech-upgrade #root .page-wrap:has(.data-hero) .utility-review-callout > div {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.airtime-form-card) .airtime-review-callout strong,
+body.paxi-fintech-upgrade #root .page-wrap:has(.data-hero) .utility-review-callout strong {
+  color: var(--paxi-topup-ink);
+  font-size: 12px;
+  font-weight: 850;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.airtime-form-card) .airtime-review-callout span,
+body.paxi-fintech-upgrade #root .page-wrap:has(.data-hero) .utility-review-callout span {
+  color: var(--paxi-topup-muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.data-hero) .utility-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0 9px;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.data-hero) .utility-search {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 47px;
+  padding: 0 13px;
+  border: 1px solid var(--paxi-topup-line);
+  border-radius: 13px;
+  background: var(--paxi-topup-soft);
+  color: var(--paxi-topup-ink);
+  font-size: 13px;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.data-hero) .utility-filter-row {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  margin: 10px -2px 12px;
+  padding: 2px 2px 9px;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.data-hero) .utility-filter-row button {
+  flex: 0 0 auto;
+  min-height: 36px;
+  padding: 8px 13px;
+  border: 1px solid var(--paxi-topup-line);
+  border-radius: 999px;
+  background: var(--paxi-topup-soft);
+  color: var(--paxi-topup-muted);
+  font-size: 11px;
+  font-weight: 800;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.data-hero) .utility-filter-row button.active {
+  border-color: var(--paxi-topup-blue);
+  background: var(--paxi-topup-blue);
+  color: #fff;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.data-hero) .data-plan-list {
+  display: grid;
+  gap: 8px;
+  max-height: min(48vh, 490px);
+  overflow-y: auto;
+  padding: 1px 2px 8px;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.data-hero) .data-plan-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  min-width: 0;
+  min-height: 69px;
+  padding: 10px 12px;
+  border: 1px solid var(--paxi-topup-line);
+  border-radius: 15px;
+  background: var(--paxi-topup-soft);
+  color: var(--paxi-topup-ink);
+  text-align: left;
+  transition: border-color .16s ease, background .16s ease, transform .16s ease;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.data-hero) .data-plan-row:active {
+  transform: scale(.995);
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.data-hero) .data-plan-row.selected {
+  border-color: var(--paxi-topup-blue);
+  background: color-mix(in srgb, var(--paxi-topup-blue) 8%, var(--paxi-topup-surface));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--paxi-topup-blue) 10%, transparent);
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.data-hero) .data-plan-icon {
+  display: grid;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 1px solid var(--paxi-topup-line);
+  border-radius: 13px;
+  background: var(--paxi-topup-surface);
+  color: var(--paxi-topup-blue);
+  font-size: 15px;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.data-hero) .data-plan-copy {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  gap: 4px;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.data-hero) .data-plan-copy strong {
+  overflow: hidden;
+  color: var(--paxi-topup-ink);
+  font-size: 12px;
+  font-weight: 850;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.data-hero) .data-plan-copy small {
+  color: var(--paxi-topup-muted);
+  font-size: 10px;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.data-hero) .data-plan-price {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  color: var(--paxi-topup-blue);
+  font-size: 13px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.data-hero) .data-plan-price i {
+  color: var(--paxi-topup-muted);
+  font-size: 10px;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.data-hero) .data-plan-price-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 9px 2px 14px;
+  color: var(--paxi-topup-muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.airtime-form-card) .airtime-review-btn,
+body.paxi-fintech-upgrade #root .page-wrap:has(.data-hero) .utility-review-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 55px;
+  margin-top: 13px;
+  padding: 0 17px;
+  border-radius: 16px;
+  font-size: 13px;
+  font-weight: 850;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.airtime-form-card) .airtime-review-btn:disabled,
+body.paxi-fintech-upgrade #root .page-wrap:has(.data-hero) .utility-review-btn:disabled {
+  cursor: not-allowed;
+  opacity: .48;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.airtime-form-card) :is(button,input):focus-visible,
+body.paxi-fintech-upgrade #root .page-wrap:has(.data-hero) :is(button,input):focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--paxi-topup-blue) 26%, transparent);
+  outline-offset: 2px;
+}
+@media (max-width: 390px) {
+  body.paxi-fintech-upgrade #root .page-wrap .airtime-intro-card,
+  body.paxi-fintech-upgrade #root .page-wrap .data-hero {
+    min-height: 92px;
+    padding: 15px;
+    border-radius: 19px;
+  }
+  body.paxi-fintech-upgrade #root .page-wrap .airtime-intro-icon,
+  body.paxi-fintech-upgrade #root .page-wrap .utility-hero-icon {
+    flex-basis: 46px;
+    width: 46px;
+    height: 46px;
+  }
+  body.paxi-fintech-upgrade #root .page-wrap:has(.airtime-form-card) .airtime-network-grid,
+  body.paxi-fintech-upgrade #root .page-wrap:has(.data-hero) .data-network-grid {
+    gap: 6px;
+  }
+  body.paxi-fintech-upgrade #root .page-wrap:has(.airtime-form-card) .airtime-network-chip,
+  body.paxi-fintech-upgrade #root .page-wrap:has(.data-hero) .utility-network-chip {
+    min-height: 74px;
+    font-size: 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.paxi-fintech-upgrade #root .page-wrap:has(.airtime-form-card) *,
+  body.paxi-fintech-upgrade #root .page-wrap:has(.data-hero) * {
+    animation: none !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
