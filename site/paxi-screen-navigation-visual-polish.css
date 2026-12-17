@@ -868,7 +868,7 @@ body.paxi-fintech-upgrade #root .paxi-more-trigger > i {
   line-height: 1;
 }
 body.paxi-fintech-upgrade #root .paxi-more-trigger > span { line-height: 1.2; }
-body.theme-dark .paxi-fintech-upgrade #root .paxi-more-trigger {
+body.theme-dark.paxi-fintech-upgrade #root .paxi-more-trigger {
   border-color: var(--paxi-me-line);
   background: var(--paxi-me-surface);
   color: var(--paxi-me-ink);
