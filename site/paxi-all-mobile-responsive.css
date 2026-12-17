@@ -1,0 +1,815 @@
+/* PAXI Pay 1.11.0 — all-screen mobile and compact viewport compatibility.
+   Layout-only overrides across customer screens. Financial and identity flows are untouched. */
+
+:root {
+  --paxi-mobile-gutter: clamp(12px, 3.8vw, 20px);
+  --paxi-mobile-card-radius: 18px;
+  --paxi-mobile-control-height: 48px;
+  --paxi-mobile-line: #e2e9f2;
+  --paxi-mobile-ink: #14243b;
+  --paxi-mobile-muted: #687991;
+}
+
+body.theme-dark {
+  --paxi-mobile-line: #2b3d57;
+  --paxi-mobile-ink: #edf4ff;
+  --paxi-mobile-muted: #aab9ce;
+}
+
+/* Shared viewport contract: fit narrow phones without changing document scrolling. */
+html {
+  min-width: 0;
+  scroll-padding-top: max(12px, env(safe-area-inset-top));
+  scroll-padding-bottom: calc(104px + env(safe-area-inset-bottom));
+}
+
+body.paxi-fintech-upgrade,
+body.paxi-fintech-upgrade #root {
+  min-width: 0;
+  max-width: 100%;
+}
+
+body.paxi-fintech-upgrade #root .page-wrap {
+  width: 100%;
+  max-width: 1120px;
+  min-width: 0;
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+
+body.paxi-fintech-upgrade #root .page-wrap > *,
+body.paxi-fintech-upgrade #root .page-wrap :is(section, article, form, fieldset, header, footer, label, main) {
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+body.paxi-fintech-upgrade #root .page-wrap :is(h1, h2, h3, h4, p, small, strong, span, a, label, dt, dd) {
+  overflow-wrap: anywhere;
+}
+
+body.paxi-fintech-upgrade #root .page-wrap :is(img, video, canvas, svg) {
+  max-width: 100%;
+}
+
+body.paxi-fintech-upgrade #root .page-wrap :is(.card, .paxi-card, .activity-card, .settings-card, .settings-action-card) {
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+body.paxi-fintech-upgrade #root .page-wrap :is(.main-btn, .primary-btn, .ghost-btn, .outline-btn) {
+  min-height: 44px;
+  max-width: 100%;
+  white-space: normal;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+body.paxi-fintech-upgrade #root .page-wrap :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  font-size: 16px;
+}
+
+body.paxi-fintech-upgrade #root .page-wrap :is(input[type="checkbox"], input[type="radio"]) {
+  flex: 0 0 auto;
+  accent-color: #16845b;
+}
+
+body.paxi-fintech-upgrade #root .page-wrap :is(.page-intro, .section-heading-row, .section-heading-row > div) {
+  min-width: 0;
+}
+
+/* Cards, headings and common spacing scale naturally from compact phones to tablets. */
+@media (max-width: 959px) {
+  body.paxi-fintech-upgrade {
+    padding-inline: var(--paxi-mobile-gutter) !important;
+  }
+
+  body.paxi-fintech-upgrade #root .page-wrap {
+    padding-top: clamp(10px, 2.5vw, 18px);
+    padding-bottom: calc(88px + env(safe-area-inset-bottom)) !important;
+  }
+
+  body.paxi-fintech-upgrade #root .page-wrap :is(
+    .card, .activity-card, .settings-card, .settings-action-card,
+    .support-card, .support-form, .support-chat-card, .history-tools,
+    .history-summary, .finance-note-card, .finance-tile, .savings-goal-card,
+    .savings-activity-card, .savings-create-card, .savings-state-card,
+    .rewards-checkin-card, .reward-panel, .kyc-progress-panel,
+    .kyc-form-card, .kyc-review-card, .receiving-details
+  ) {
+    border-radius: var(--paxi-mobile-card-radius);
+  }
+
+  body.paxi-fintech-upgrade #root .page-wrap :is(.page-intro h1, .page-intro h2) {
+    font-size: clamp(21px, 5.8vw, 28px);
+    line-height: 1.2;
+    letter-spacing: -.035em;
+  }
+
+  body.paxi-fintech-upgrade #root .page-wrap :is(.page-intro p, .section-caption) {
+    font-size: 12px;
+    line-height: 1.55;
+  }
+
+  body.paxi-fintech-upgrade #root .page-wrap :is(.eyebrow, .section-label, .savings-kicker) {
+    letter-spacing: .11em;
+  }
+
+  body.paxi-fintech-upgrade #root .page-wrap :is(.input-group, .form-group) {
+    min-width: 0;
+  }
+
+  body.paxi-fintech-upgrade #root .page-wrap :is(.input-group, .form-group) > :is(input, select, textarea) {
+    width: 100%;
+    min-height: var(--paxi-mobile-control-height);
+  }
+
+  body.paxi-fintech-upgrade #root .page-wrap :is(.main-btn, .primary-btn) {
+    min-height: 48px;
+  }
+
+  /* Bottom navigation respects gesture area while keeping all five labels tappable. */
+  body.paxi-fintech-upgrade #root .bottom-nav.paxi-primary-nav {
+    max-width: 100vw;
+    padding-bottom: max(4px, env(safe-area-inset-bottom)) !important;
+  }
+
+  body.paxi-fintech-upgrade #root .bottom-nav .paxi-primary-link {
+    min-width: 0;
+  }
+
+  /* Horizontal controls scroll instead of expanding the viewport. */
+  body.paxi-fintech-upgrade #root .page-wrap :is(
+    .tx-filters, .account-method-tabs, .utility-category-tabs,
+    .beneficiary-scroll, .history-export-row, .settings-legal-links,
+    .receiving-actions
+  ) {
+    max-width: 100%;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: thin;
+  }
+
+  /* Compact sheets and dialogs remain inside the visible mobile viewport. */
+  body.paxi-fintech-upgrade #root :is(
+    .paxi-sheet, .modal-box, .confirm-dialog, .savings-modal-panel,
+    .bank-picker-panel
+  ) {
+    width: min(100%, 560px);
+    max-width: calc(100vw - 2 * var(--paxi-mobile-gutter));
+    max-height: min(86dvh, 780px);
+    box-sizing: border-box;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  body.paxi-fintech-upgrade #root :is(.paxi-sheet-overlay, .modal-overlay, .confirm-overlay, .savings-modal-backdrop) {
+    padding: max(10px, env(safe-area-inset-top)) var(--paxi-mobile-gutter) max(10px, env(safe-area-inset-bottom));
+    box-sizing: border-box;
+  }
+
+  body.paxi-fintech-upgrade #root :is(.paxi-sheet, .modal-box, .confirm-dialog, .savings-modal-panel) :is(input, select, textarea) {
+    font-size: 16px !important;
+  }
+
+  /* Shared account, profile and settings rows. */
+  body.paxi-fintech-upgrade #root .page-wrap :is(
+    .settings-row, .activity-row, .field-row, .settings-guide-button,
+    .settings-action-card button, .me-menu-row, .device-current-status
+  ) {
+    min-width: 0;
+    gap: 10px;
+  }
+
+  body.paxi-fintech-upgrade #root .page-wrap :is(
+    .settings-row-copy, .activity-copy, .field-text, .settings-value,
+    .settings-brand-copy, .settings-guide-button > span
+  ) {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  /* KYC and identity forms reflow instead of squeezing their fields. */
+  body.paxi-fintech-upgrade #root .page-wrap :is(.kyc-fields-grid, .kyc-form-sections) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body.paxi-fintech-upgrade #root .page-wrap .kyc-fields-grid > * {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+
+  body.paxi-fintech-upgrade #root .page-wrap :is(.kyc-intro-screen, .kyc-intro, .kyc-form-card, .kyc-review-card) {
+    padding: clamp(15px, 4vw, 22px);
+  }
+
+  body.paxi-fintech-upgrade #root .page-wrap :is(.kyc-review-summary, .kyc-tier-current-grid) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body.paxi-fintech-upgrade #root .page-wrap .kyc-submit-bar {
+    position: sticky;
+    bottom: calc(70px + env(safe-area-inset-bottom));
+    z-index: 5;
+    padding: 10px 0 max(4px, env(safe-area-inset-bottom));
+    background: var(--paxi-ui-bg, #f3f6fb);
+  }
+
+  /* KYC photo tiles: readable preview and actions on narrow screens. */
+  body.paxi-fintech-upgrade #root .page-wrap :is(.kyc-photo-grid, .kyc-admin-photo-grid) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* History: filters and summary fit phone width without shrinking amounts. */
+  body.paxi-fintech-upgrade #root .history-page .history-tools {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  body.paxi-fintech-upgrade #root .history-page .history-selects {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  body.paxi-fintech-upgrade #root .history-page .history-selects label {
+    min-width: 0;
+  }
+
+  body.paxi-fintech-upgrade #root .history-page .history-selects select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  body.paxi-fintech-upgrade #root .history-page .history-summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  body.paxi-fintech-upgrade #root .history-page .unified-transaction-main {
+    min-width: 0;
+  }
+
+  body.paxi-fintech-upgrade #root .history-page .unified-transaction-copy {
+    min-width: 0;
+  }
+
+  body.paxi-fintech-upgrade #root .history-page .unified-transaction-copy :is(strong, small) {
+    overflow-wrap: anywhere;
+  }
+
+  body.paxi-fintech-upgrade #root .history-page .unified-transaction-amount {
+    flex: 0 0 auto;
+    max-width: 42%;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Receipt and transaction detail rows use a label/value pair that can wrap. */
+  body.paxi-fintech-upgrade #root .page-wrap :is(.paxi-receipt-rows > div, .receipt-detail-list > div, .card-detail-row) {
+    display: grid;
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+    gap: 8px;
+  }
+
+  body.paxi-fintech-upgrade #root .page-wrap :is(.paxi-receipt-rows dt, .receipt-detail-list dt) {
+    min-width: 0;
+  }
+
+  body.paxi-fintech-upgrade #root .page-wrap :is(.paxi-receipt-rows dd, .receipt-detail-list dd) {
+    min-width: 0;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+
+  /* Rewards, referrals and support conversations. */
+  body.paxi-fintech-upgrade #root .page-wrap :is(.rewards-hero-grid, .rewards-week) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  body.paxi-fintech-upgrade #root .page-wrap .reward-ticket {
+    min-width: 0;
+  }
+
+  body.paxi-fintech-upgrade #root .page-wrap .referral-code-box {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  body.paxi-fintech-upgrade #root .support-conversation-page .support-chat-messages {
+    max-height: min(58dvh, 620px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  body.paxi-fintech-upgrade #root .support-conversation-page .support-bubble {
+    max-width: min(90%, 560px);
+    overflow-wrap: anywhere;
+  }
+
+  body.paxi-fintech-upgrade #root .support-conversation-page .support-chat-compose {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+  }
+
+  body.paxi-fintech-upgrade #root .support-conversation-page .support-chat-compose textarea {
+    flex: 1;
+    min-width: 0;
+    max-height: 140px;
+  }
+
+  body.paxi-fintech-upgrade #root .support-conversation-page .support-chat-compose button {
+    flex: 0 0 auto;
+    min-width: 48px;
+    min-height: 48px;
+  }
+
+  /* Savings: overview, goal detail and creation screens. */
+  body.paxi-fintech-upgrade #root .page-wrap :is(
+    .savings-overview-grid, .savings-info-grid, .savings-setting-grid,
+    .savings-form-grid, .savings-create-grid, .savings-type-choice-grid,
+    .savings-preset-grid, .savings-action-grid, .profile-hero-stats,
+    .security-hierarchy, .rewards-hero-grid
+  ) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  body.paxi-fintech-upgrade #root .page-wrap :is(.savings-total-card, .savings-balance-hero, .savings-command-hero) {
+    min-width: 0;
+  }
+
+  body.paxi-fintech-upgrade #root .page-wrap .savings-balance-orb {
+    max-width: 100%;
+  }
+
+  body.paxi-fintech-upgrade #root .page-wrap :is(.savings-modal-panel, .savings-action-modal) {
+    padding: clamp(15px, 4vw, 22px);
+  }
+
+  body.paxi-fintech-upgrade #root .page-wrap .savings-modal-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  body.paxi-fintech-upgrade #root .page-wrap .savings-modal-actions > * {
+    min-width: 0;
+  }
+
+  /* Card controls and long card numbers never force horizontal scrolling. */
+  body.paxi-fintech-upgrade #root .page-wrap .virtual-card {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  body.paxi-fintech-upgrade #root .page-wrap .virtual-card-number {
+    max-width: 100%;
+    font-size: clamp(14px, 4.2vw, 19px);
+    letter-spacing: .08em;
+    overflow-wrap: anywhere;
+  }
+
+  /* Receive details, profile and recurring-payment layouts. */
+  body.paxi-fintech-upgrade #root .page-wrap :is(.receiving-details, .profile-hero, .recurring-intro-card) {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  body.paxi-fintech-upgrade #root .page-wrap .receiving-number {
+    font-size: clamp(18px, 5vw, 26px);
+    overflow-wrap: anywhere;
+  }
+
+  body.paxi-fintech-upgrade #root .page-wrap .receiving-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  body.paxi-fintech-upgrade #root .page-wrap .receiving-actions > * {
+    min-width: 0;
+  }
+
+  /* All remaining service forms: searchable lists, selectors and summaries. */
+  body.paxi-fintech-upgrade #root .page-wrap :is(
+    .utility-toolbar, .utility-filter-row, .search-input-wrap,
+    .search-results, .beneficiary-scroll, .account-method-tabs
+  ) {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  body.paxi-fintech-upgrade #root .page-wrap .utility-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  body.paxi-fintech-upgrade #root .page-wrap .utility-toolbar > * {
+    min-width: 0;
+    flex: 1 1 130px;
+  }
+
+  body.paxi-fintech-upgrade #root .page-wrap .data-plan-list {
+    max-height: min(48dvh, 420px);
+  }
+
+  body.paxi-fintech-upgrade #root .page-wrap :is(.account-method-tabs, .account-method-tabs button) {
+    min-width: 0;
+  }
+
+  body.paxi-fintech-upgrade #root .page-wrap .receiving-details :is(.receiving-name, .receiving-number, .receiving-state) {
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Small phones: preserve content at 320–390px widths. */
+@media (max-width: 420px) {
+  :root {
+    --paxi-mobile-gutter: 12px;
+    --paxi-mobile-card-radius: 16px;
+    --paxi-mobile-control-height: 48px;
+  }
+
+  body.paxi-fintech-upgrade #root .page-wrap {
+    padding-top: 10px;
+  }
+
+  body.paxi-fintech-upgrade #root .page-wrap :is(
+    .card, .activity-card, .settings-card, .support-form,
+    .support-chat-card, .history-tools, .history-summary,
+    .kyc-form-card, .kyc-review-card, .receiving-details
+  ) {
+    padding: 14px;
+  }
+
+  body.paxi-fintech-upgrade #root .page-wrap :is(.history-selects, .history-summary) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body.paxi-fintech-upgrade #root .page-wrap :is(
+    .savings-overview-grid, .savings-info-grid, .savings-setting-grid,
+    .savings-form-grid, .savings-create-grid, .savings-type-choice-grid,
+    .savings-preset-grid, .savings-action-grid, .profile-hero-stats,
+    .security-hierarchy
+  ) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body.paxi-fintech-upgrade #root .page-wrap :is(.savings-overview-grid > *, .savings-info-grid > *, .savings-setting-grid > *) {
+    min-width: 0;
+  }
+
+  body.paxi-fintech-upgrade #root .page-wrap :is(.kyc-progress-steps, .kyc-progress-heading) {
+    gap: 7px;
+  }
+
+  body.paxi-fintech-upgrade #root .page-wrap :is(.profile-hero-stats, .profile-stat-chip) {
+    min-width: 0;
+  }
+
+  body.paxi-fintech-upgrade #root .page-wrap .rewards-hero-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body.paxi-fintech-upgrade #root .page-wrap .rewards-week {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  body.paxi-fintech-upgrade #root .page-wrap .virtual-card-top,
+  body.paxi-fintech-upgrade #root .page-wrap .virtual-card-bottom {
+    gap: 7px;
+  }
+
+  body.paxi-fintech-upgrade #root .page-wrap .virtual-card-number {
+    letter-spacing: .045em;
+  }
+
+  body.paxi-fintech-upgrade #root .page-wrap :is(.paxi-receipt-rows > div, .receipt-detail-list > div, .card-detail-row) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3px;
+  }
+
+  body.paxi-fintech-upgrade #root .page-wrap :is(.paxi-receipt-rows dd, .receipt-detail-list dd) {
+    text-align: left;
+  }
+
+  body.paxi-fintech-upgrade #root .page-wrap .support-chat-compose {
+    align-items: stretch;
+  }
+}
+
+/* Extra-small phones and split-screen Android windows. */
+@media (max-width: 359px) {
+  body.paxi-fintech-upgrade #root .page-wrap :is(.section-heading-row, .history-export-row, .settings-section-heading) {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  body.paxi-fintech-upgrade #root .page-wrap :is(.main-btn, .primary-btn, .ghost-btn, .outline-btn) {
+    padding-inline: 11px;
+    font-size: 12px;
+  }
+
+  body.paxi-fintech-upgrade #root .page-wrap .home-header h1 {
+    font-size: 20px !important;
+  }
+
+  body.paxi-fintech-upgrade #root .bottom-nav .paxi-primary-link span {
+    font-size: 9px !important;
+  }
+
+  body.paxi-fintech-upgrade #root .bottom-nav .paxi-primary-link i {
+    font-size: 16px !important;
+  }
+
+  body.paxi-fintech-upgrade #root .page-wrap .rewards-week {
+    gap: 4px;
+  }
+
+  body.paxi-fintech-upgrade #root .page-wrap .rewards-week > * {
+    min-width: 0;
+    padding-inline: 2px;
+  }
+}
+
+/* Landscape phones: avoid tall dialogs and compressed two-column forms. */
+@media (max-width: 959px) and (orientation: landscape) and (max-height: 540px) {
+  body.paxi-fintech-upgrade #root .page-wrap {
+    padding-top: 8px;
+  }
+
+  body.paxi-fintech-upgrade #root :is(
+    .paxi-sheet, .modal-box, .confirm-dialog, .savings-modal-panel,
+    .bank-picker-panel
+  ) {
+    max-height: 78dvh;
+  }
+
+  body.paxi-fintech-upgrade #root .page-wrap :is(.utility-hero, .airtime-intro-card) {
+    padding: 12px 14px;
+  }
+
+  body.paxi-fintech-upgrade #root .page-wrap .kyc-submit-bar {
+    position: static;
+  }
+
+  body.paxi-fintech-upgrade #root .bottom-nav.paxi-primary-nav {
+    min-height: 48px !important;
+  }
+}
+
+/* Tablet-width phones, foldables and narrow browser windows. */
+@media (min-width: 600px) and (max-width: 959px) {
+  body.paxi-fintech-upgrade #root .page-wrap {
+    max-width: 760px;
+    padding-inline: 12px;
+  }
+
+  body.paxi-fintech-upgrade #root .page-wrap :is(.kyc-fields-grid, .savings-create-grid, .savings-form-grid) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body.paxi-fintech-upgrade #root .page-wrap .kyc-fields-grid > .kyc-field-wide {
+    grid-column: 1 / -1;
+  }
+
+  body.paxi-fintech-upgrade #root .page-wrap :is(.savings-overview-grid, .savings-info-grid, .savings-setting-grid) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Very large accessibility text and zoom: keep actions and labels from overlapping. */
+@media (max-width: 959px) {
+  body.paxi-fintech-upgrade #root .page-wrap :is(.toggle-row, .toggle-label, .tier-consent, .utility-consent-row) {
+    min-width: 0;
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  body.paxi-fintech-upgrade #root .page-wrap :is(.switch, .slider-toggle) {
+    flex: 0 0 auto;
+  }
+
+  body.paxi-fintech-upgrade #root .page-wrap :is(.settings-row, .activity-row) > :last-child {
+    max-width: 48%;
+    overflow-wrap: anywhere;
+  }
+
+  body.paxi-fintech-upgrade #root :is(.paxi-sheet-overlay, .modal-overlay, .confirm-overlay, .savings-modal-backdrop) {
+    overscroll-behavior: contain;
+  }
+}
+
+/* Do not force smooth or animated motion for users who disable it. */
+@media (prefers-reduced-motion: reduce) {
+  body.paxi-fintech-upgrade #root *,
+  body.paxi-fintech-upgrade #root *::before,
+  body.paxi-fintech-upgrade #root *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+
+/* Additional compact layouts for limits, disputes, privacy and app help. */
+@media (max-width: 959px) {
+  body.paxi-fintech-upgrade #root .page-wrap .account-tier-hero {
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 10px;
+    padding: 15px;
+  }
+
+  body.paxi-fintech-upgrade #root .page-wrap .account-tier-hero-icon {
+    width: 48px;
+    height: 48px;
+  }
+
+  body.paxi-fintech-upgrade #root .page-wrap .account-tier-status {
+    grid-column: 2;
+    justify-self: start;
+    align-self: start;
+  }
+
+  body.paxi-fintech-upgrade #root .page-wrap .account-tier-hero-copy h1 {
+    font-size: clamp(18px, 4.8vw, 24px);
+    overflow-wrap: anywhere;
+  }
+
+  body.paxi-fintech-upgrade #root .page-wrap .account-info-number {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+  }
+
+  body.paxi-fintech-upgrade #root .page-wrap :is(.account-kyc-row, .account-kyc-row > *) {
+    min-width: 0;
+    flex-wrap: wrap;
+  }
+
+  body.paxi-fintech-upgrade #root .page-wrap .tier-card {
+    padding: 15px;
+  }
+
+  body.paxi-fintech-upgrade #root .page-wrap .dispute-case-summary {
+    min-width: 0;
+  }
+
+  body.paxi-fintech-upgrade #root .page-wrap .detail-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  body.paxi-fintech-upgrade #root .page-wrap .case-timeline-item {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  body.paxi-fintech-upgrade #root .page-wrap :is(.case-evidence-row, .privacy-action-row) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  body.paxi-fintech-upgrade #root .page-wrap .guide-search {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  body.paxi-fintech-upgrade #root .page-wrap .guide-topic {
+    min-width: 0;
+  }
+
+  /* Admin console keeps its horizontal section switcher and scrollable details. */
+  body.paxi-fintech-upgrade #root .operations-page.founder-console {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  body.paxi-fintech-upgrade #root .ops-console-layout {
+    display: block;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body.paxi-fintech-upgrade #root .ops-sidebar {
+    display: none;
+  }
+
+  body.paxi-fintech-upgrade #root .ops-mobile-nav {
+    display: flex;
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+  }
+
+  body.paxi-fintech-upgrade #root .ops-mobile-nav button {
+    min-height: 44px;
+    flex: 0 0 auto;
+  }
+
+  body.paxi-fintech-upgrade #root .ops-console-main {
+    width: 100%;
+    min-width: 0;
+  }
+
+  body.paxi-fintech-upgrade #root :is(.ops-metric-grid, .ops-console-stat-grid) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body.paxi-fintech-upgrade #root :is(.ops-toolbar, .ops-filters, .ops-actions) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  body.paxi-fintech-upgrade #root :is(.ops-toolbar, .ops-filters, .ops-actions) > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  body.paxi-fintech-upgrade #root :is(.ops-dialog-backdrop, .ops-dialog) {
+    box-sizing: border-box;
+  }
+
+  body.paxi-fintech-upgrade #root .ops-dialog {
+    width: min(100%, 620px);
+    max-width: calc(100vw - 24px);
+    max-height: min(88dvh, 780px);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  body.paxi-fintech-upgrade #root .founder-customer-sheet {
+    width: min(100%, 720px);
+    max-width: calc(100vw - 24px);
+    max-height: min(88dvh, 780px);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  body.paxi-fintech-upgrade #root .founder-customer-hero {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  body.paxi-fintech-upgrade #root .founder-status-row {
+    justify-content: flex-start;
+  }
+
+  body.paxi-fintech-upgrade #root .founder-customer-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body.paxi-fintech-upgrade #root .founder-kv-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body.paxi-fintech-upgrade #root .founder-detail-section,
+  body.paxi-fintech-upgrade #root .founder-result-main,
+  body.paxi-fintech-upgrade #root .founder-result-meta {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 420px) {
+  body.paxi-fintech-upgrade #root .page-wrap .account-tier-hero {
+    grid-template-columns: 40px minmax(0, 1fr);
+    padding: 13px;
+  }
+
+  body.paxi-fintech-upgrade #root .page-wrap .account-tier-hero-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  body.paxi-fintech-upgrade #root .page-wrap :is(.account-info-card, .account-limits-kyc-card) {
+    padding: 13px;
+  }
+
+  body.paxi-fintech-upgrade #root .founder-customer-stat-grid,
+  body.paxi-fintech-upgrade #root .founder-kv-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body.paxi-fintech-upgrade #root :is(.ops-metric-grid, .ops-console-stat-grid) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
