@@ -1,0 +1,329 @@
+/* PAXI Pay 1.14.0 — premium card-management experience.
+   Presentation-only cascade. Existing card actions, controls, limits and state remain unchanged. */
+
+:root {
+  --paxi-card-ink: #14243b;
+  --paxi-card-muted: #62748b;
+  --paxi-card-line: #dce5f0;
+  --paxi-card-surface: #ffffff;
+  --paxi-card-soft: #f5f8fd;
+  --paxi-card-blue: #2867ef;
+  --paxi-card-mint: #20c99a;
+}
+body.theme-dark {
+  --paxi-card-ink: #eff5ff;
+  --paxi-card-muted: #b1c2d8;
+  --paxi-card-line: #30445f;
+  --paxi-card-surface: #11233a;
+  --paxi-card-soft: #172b45;
+  --paxi-card-blue: #8eafff;
+  --paxi-card-mint: #63dfbd;
+}
+
+/* Card hub: clear editorial hierarchy and a premium navy hero. */
+body.paxi-fintech-upgrade #root .page-wrap .card-page {
+  width: min(100%, 960px);
+  margin-inline: auto;
+  color: var(--paxi-card-ink);
+}
+body.paxi-fintech-upgrade #root .page-wrap .card-page .card-launch-hero {
+  isolation: isolate;
+  min-height: clamp(390px, 54vw, 470px);
+  padding: clamp(22px, 4vw, 38px);
+  border: 1px solid rgba(169, 201, 255, .17);
+  border-radius: 30px;
+  background:
+    radial-gradient(ellipse at 83% 18%, rgba(48, 112, 255, .32), transparent 36%),
+    radial-gradient(ellipse at 12% 88%, rgba(32, 201, 154, .18), transparent 35%),
+    linear-gradient(145deg, #102c4e 0%, #091b34 60%, #102d4b 100%);
+  box-shadow: 0 24px 58px rgba(7, 26, 50, .2), inset 0 1px 0 rgba(255,255,255,.12);
+}
+body.paxi-fintech-upgrade #root .page-wrap .card-page .card-launch-hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: min(72vw, 460px);
+  aspect-ratio: 1;
+  top: -58%;
+  right: -13%;
+  border: 1px solid rgba(211, 230, 255, .14);
+  border-radius: 50%;
+  box-shadow: 0 0 0 26px rgba(255,255,255,.025), 0 0 0 64px rgba(255,255,255,.018);
+  pointer-events: none;
+}
+body.paxi-fintech-upgrade #root .page-wrap .card-page .card-launch-hero h2 {
+  max-width: 12ch;
+  font-size: clamp(29px, 5.5vw, 46px);
+  line-height: 1.04;
+  letter-spacing: -.06em;
+  font-weight: 900;
+  text-wrap: balance;
+}
+body.paxi-fintech-upgrade #root .page-wrap .card-page .card-launch-hero p {
+  max-width: 430px;
+  color: #c2d2e6;
+  font-size: 14px;
+  line-height: 1.7;
+}
+body.paxi-fintech-upgrade #root .page-wrap .card-page .card-launch-hero .main-btn {
+  min-height: 52px;
+  border: 1px solid rgba(255,255,255,.22);
+  border-radius: 15px;
+  background: linear-gradient(105deg, #2867ef, #397df7);
+  box-shadow: 0 12px 28px rgba(30, 94, 225, .3), inset 0 1px 0 rgba(255,255,255,.2);
+  color: #fff;
+  font-weight: 850;
+}
+body.paxi-fintech-upgrade #root .page-wrap .card-page .card-visual-placeholder {
+  top: clamp(30px, 5vw, 48px);
+  right: clamp(18px, 5vw, 54px);
+  width: min(58%, 320px);
+  min-width: 210px;
+  aspect-ratio: 1.586;
+  padding: 20px;
+  border: 1px solid rgba(225, 239, 255, .3);
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 82% 18%, rgba(103, 225, 201, .25), transparent 36%),
+    linear-gradient(135deg, #2456b9 0%, #173c80 52%, #102b56 100%);
+  box-shadow: 0 28px 54px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.24);
+  transform: rotate(6deg);
+}
+body.paxi-fintech-upgrade #root .page-wrap .card-page .card-visual-placeholder::after {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1px solid rgba(255,255,255,.13);
+  border-radius: 14px;
+  pointer-events: none;
+}
+body.paxi-fintech-upgrade #root .page-wrap .card-page .card-visual-placeholder i {
+  color: #d9f2df;
+  filter: drop-shadow(0 2px 5px rgba(0,0,0,.2));
+}
+body.paxi-fintech-upgrade #root .page-wrap .card-page .card-orbit {
+  border-color: rgba(150, 190, 255, .2);
+}
+
+/* Issued/virtual card: richer material, stronger number legibility. */
+body.paxi-fintech-upgrade #root .page-wrap .card-page .virtual-card {
+  isolation: isolate;
+  min-height: 210px;
+  padding: clamp(22px, 4vw, 30px);
+  border: 1px solid rgba(211, 231, 255, .2);
+  border-radius: 24px;
+  background:
+    radial-gradient(ellipse at 86% 12%, rgba(61, 130, 255, .34), transparent 34%),
+    radial-gradient(ellipse at 14% 95%, rgba(32, 201, 154, .18), transparent 40%),
+    linear-gradient(145deg, #102e52 0%, #071a32 58%, #123d5b 100%);
+  box-shadow: 0 22px 46px rgba(7, 26, 50, .24), inset 0 1px 0 rgba(255,255,255,.18);
+}
+body.paxi-fintech-upgrade #root .page-wrap .card-page .virtual-card::before,
+body.paxi-fintech-upgrade #root .page-wrap .card-page .virtual-card::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border: 1px solid rgba(225, 240, 255, .13);
+  border-radius: 50%;
+  pointer-events: none;
+}
+body.paxi-fintech-upgrade #root .page-wrap .card-page .virtual-card::before {
+  width: 250px;
+  height: 250px;
+  top: -155px;
+  right: -48px;
+  box-shadow: 0 0 0 22px rgba(255,255,255,.025), 0 0 0 48px rgba(255,255,255,.018);
+}
+body.paxi-fintech-upgrade #root .page-wrap .card-page .virtual-card::after {
+  width: 150px;
+  height: 150px;
+  bottom: -105px;
+  left: 22%;
+  border-color: rgba(32, 201, 154, .2);
+}
+body.paxi-fintech-upgrade #root .page-wrap .card-page .virtual-card-top,
+body.paxi-fintech-upgrade #root .page-wrap .card-page .virtual-card-number,
+body.paxi-fintech-upgrade #root .page-wrap .card-page .virtual-card-bottom {
+  position: relative;
+  z-index: 1;
+}
+body.paxi-fintech-upgrade #root .page-wrap .card-page .virtual-card-brand {
+  color: #f4f8ff;
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: .08em;
+}
+body.paxi-fintech-upgrade #root .page-wrap .card-page .virtual-card-chip {
+  color: #d6e7ff;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,.2));
+}
+body.paxi-fintech-upgrade #root .page-wrap .card-page .virtual-card-number {
+  margin-block: 24px 18px;
+  color: #fff;
+  font-size: clamp(17px, 3.8vw, 22px);
+  letter-spacing: .14em;
+  text-shadow: 0 2px 12px rgba(0,0,0,.18);
+  font-variant-numeric: tabular-nums;
+}
+body.paxi-fintech-upgrade #root .page-wrap .card-page .virtual-card-bottom {
+  color: #f1f6ff;
+  font-size: 12px;
+  font-weight: 750;
+}
+body.paxi-fintech-upgrade #root .page-wrap .card-page .virtual-card-bottom div span {
+  color: #b9cce4;
+  font-size: 9px;
+  letter-spacing: .13em;
+}
+body.paxi-fintech-upgrade #root .page-wrap .card-page .virtual-card.frozen {
+  filter: saturate(.45);
+}
+body.paxi-fintech-upgrade #root .page-wrap .card-page .virtual-card-frozen-badge {
+  z-index: 2;
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 999px;
+  background: rgba(5, 15, 29, .72);
+  color: #fff;
+  backdrop-filter: blur(10px);
+}
+
+/* Details, limits and feature rows share a quiet surface system. */
+body.paxi-fintech-upgrade #root .page-wrap .card-page :is(.card-detail-row, .feature-row) {
+  border-color: var(--paxi-card-line);
+}
+body.paxi-fintech-upgrade #root .page-wrap .card-page .card-detail-row {
+  min-height: 52px;
+  align-items: center;
+  gap: 14px;
+  color: var(--paxi-card-muted);
+  font-size: 13px;
+}
+body.paxi-fintech-upgrade #root .page-wrap .card-page .card-detail-row strong {
+  color: var(--paxi-card-ink);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+body.paxi-fintech-upgrade #root .page-wrap .card-page .limit-table {
+  overflow: hidden;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--paxi-card-line);
+  border-radius: 16px;
+  background: var(--paxi-card-surface);
+}
+body.paxi-fintech-upgrade #root .page-wrap .card-page .limit-table th {
+  padding: 13px 12px;
+  background: var(--paxi-card-soft);
+  color: var(--paxi-card-muted);
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+body.paxi-fintech-upgrade #root .page-wrap .card-page .limit-table td {
+  padding: 14px 12px;
+  border-color: var(--paxi-card-line);
+  color: var(--paxi-card-muted);
+  font-size: 12px;
+}
+body.paxi-fintech-upgrade #root .page-wrap .card-page .limit-table td:first-child {
+  color: var(--paxi-card-ink);
+  font-weight: 800;
+}
+body.paxi-fintech-upgrade #root .page-wrap .card-page .card-action-btn {
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid var(--paxi-card-line);
+  border-radius: 14px;
+  background: var(--paxi-card-surface);
+  color: var(--paxi-card-ink);
+  font-size: 12px;
+  font-weight: 800;
+}
+body.paxi-fintech-upgrade #root .page-wrap .card-page .card-feature-list {
+  padding: 6px 18px;
+  border: 1px solid var(--paxi-card-line);
+  border-radius: 19px;
+  background: var(--paxi-card-surface);
+  box-shadow: 0 8px 24px rgba(12, 39, 76, .055);
+}
+body.paxi-fintech-upgrade #root .page-wrap .card-page .feature-row {
+  min-height: 66px;
+}
+body.paxi-fintech-upgrade #root .page-wrap .card-page .feature-icon {
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(40, 103, 239, .1);
+  border-radius: 14px;
+  background: var(--paxi-card-soft);
+  color: var(--paxi-card-blue);
+}
+body.paxi-fintech-upgrade #root .page-wrap .card-page :is(button, a, input, select):focus-visible {
+  outline: 3px solid var(--paxi-card-blue);
+  outline-offset: 3px;
+}
+@media (hover: hover) and (pointer: fine) {
+  body.paxi-fintech-upgrade #root .page-wrap .card-page .card-action-btn:hover {
+    transform: translateY(-1px);
+    border-color: color-mix(in srgb, var(--paxi-card-blue) 42%, var(--paxi-card-line));
+    box-shadow: 0 10px 22px rgba(15, 43, 82, .1);
+  }
+}
+body.theme-dark.paxi-fintech-upgrade #root .page-wrap .card-page :is(.card-detail-row, .feature-row) {
+  border-color: var(--paxi-card-line);
+}
+body.theme-dark.paxi-fintech-upgrade #root .page-wrap .card-page .card-feature-list {
+  background: var(--paxi-card-surface);
+  box-shadow: 0 10px 26px rgba(0,0,0,.2);
+}
+body.theme-dark.paxi-fintech-upgrade #root .page-wrap .card-page .feature-icon {
+  border-color: rgba(142, 175, 255, .16);
+  background: #1a3150;
+  color: #a9c2ff;
+}
+body.theme-dark.paxi-fintech-upgrade #root .page-wrap .card-page .limit-table {
+  border-color: var(--paxi-card-line);
+  background: var(--paxi-card-surface);
+}
+body.theme-dark.paxi-fintech-upgrade #root .page-wrap .card-page .limit-table th {
+  background: #1a2d47;
+  color: var(--paxi-card-muted);
+}
+body.theme-dark.paxi-fintech-upgrade #root .page-wrap .card-page .limit-table td,
+body.theme-dark.paxi-fintech-upgrade #root .page-wrap .card-page .limit-table td:first-child {
+  border-color: var(--paxi-card-line);
+  color: var(--paxi-card-ink);
+}
+@media (max-width: 600px) {
+  body.paxi-fintech-upgrade #root .page-wrap .card-page .card-launch-hero {
+    min-height: 400px;
+    padding: 22px;
+    border-radius: 25px;
+  }
+  body.paxi-fintech-upgrade #root .page-wrap .card-page .card-visual-placeholder {
+    top: 28px;
+    right: 16px;
+    width: min(76%, 280px);
+    min-width: 0;
+    padding: 16px;
+  }
+  body.paxi-fintech-upgrade #root .page-wrap .card-page .card-launch-hero h2 {
+    max-width: 11ch;
+    font-size: clamp(28px, 9vw, 38px);
+  }
+  body.paxi-fintech-upgrade #root .page-wrap .card-page .card-launch-hero p {
+    font-size: 13px;
+  }
+  body.paxi-fintech-upgrade #root .page-wrap .card-page .virtual-card {
+    min-height: 190px;
+    padding: 21px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.paxi-fintech-upgrade #root .page-wrap .card-page .card-action-btn {
+    transition: none !important;
+  }
+}
