@@ -9,6 +9,6 @@
   <path d="M24 17C24 10.92 28.92 6 35 6H59C80 6 94 20.1 94 40.5C94 60 79.3 73.4 59.7 75L48 76V88C48 93.52 43.52 98 38 98H37C31.48 98 27 93.52 27 88V17Z" fill="url(#paxiWordMark)"/>
   <path d="M48 27H59C69 27 75 32.3 75 41C75 49.5 69 55 59 55H48V27Z" fill="#0B1F3B" fill-opacity=".22"/>
   <text x="116" y="65" font-family="Inter, Arial, Helvetica, sans-serif" font-size="52" font-weight="850" letter-spacing="1.4" fill="#0B1F3B">PAXI</text>
-  <rect x="293" y="37" width="74" height="30" rx="15" fill="#E7F7F0"/>
-  <text x="330" y="57" text-anchor="middle" font-family="Inter, Arial, Helvetica, sans-serif" font-size="13" font-weight="800" letter-spacing="2.4" fill="#087D5C">PAY</text>
+  <rect x="307" y="37" width="68" height="30" rx="15" fill="#E7F7F0"/>
+  <text x="341" y="57" text-anchor="middle" font-family="Inter, Arial, Helvetica, sans-serif" font-size="13" font-weight="800" letter-spacing="2.2" fill="#087D5C">PAY</text>
 </svg>
