@@ -1,6 +1,14 @@
 /* PAXI 1.27.0 — compact onboarding and signup ergonomics.
    Presentation-only: onboarding steps, navigation and registration behavior are unchanged. */
 
+/* The legacy global page padding otherwise adds extra scroll around a 100svh screen. */
+body.frontdoor-body:has(.onboarding-screen){
+  margin:0!important;
+  padding:0!important;
+  min-height:100svh!important;
+  overflow:hidden!important;
+}
+
 /* Keep the full onboarding journey inside one phone viewport.
    The Skip control stays in the header and Continue/Back stay in the footer. */
 html,body.frontdoor-body{min-height:100%;overscroll-behavior-y:contain}
