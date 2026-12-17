@@ -1,0 +1,488 @@
+/* PAXI 1.23.0 — Electricity and Cable TV bill-pay experience.
+   Presentation only: biller catalog, meter/smart-card verification, pricing,
+   promo eligibility, payment preparation, PIN and reconciliation stay unchanged. */
+:root {
+  --paxi-bill-ink: #172b45;
+  --paxi-bill-muted: #72839a;
+  --paxi-bill-line: #e2eaf3;
+  --paxi-bill-surface: #ffffff;
+  --paxi-bill-soft: #f5f8fc;
+  --paxi-bill-blue: #245bd2;
+  --paxi-bill-green: #16845b;
+  --paxi-bill-shadow: 0 16px 42px rgba(16,39,72,.09);
+}
+body.theme-dark {
+  --paxi-bill-ink: #edf4ff;
+  --paxi-bill-muted: #a8b8ce;
+  --paxi-bill-line: #2b405c;
+  --paxi-bill-surface: #12243b;
+  --paxi-bill-soft: #0d1c30;
+  --paxi-bill-blue: #a7c1ff;
+  --paxi-bill-green: #76d9b0;
+  --paxi-bill-shadow: 0 18px 44px rgba(0,0,0,.25);
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) {
+  box-sizing: border-box;
+  width: min(100% - 30px, 590px);
+  max-width: 590px;
+  margin-inline: auto;
+  padding-bottom: calc(112px + env(safe-area-inset-bottom));
+  color: var(--paxi-bill-ink);
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) .page-header {
+  min-height: 48px;
+  margin-bottom: 13px;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) .page-header h2 {
+  color: var(--paxi-bill-ink);
+  font-size: 19px;
+  font-weight: 850;
+  letter-spacing: -.035em;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) .bills-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-height: 112px;
+  margin: 3px 0 15px;
+  padding: 20px;
+  overflow: hidden;
+  border: 1px solid #d7e4fb;
+  border-radius: 23px;
+  background: linear-gradient(120deg,#eaf1ff 0%,#f4f8ff 56%,#e9f8f1 100%);
+  color: #172b45;
+  box-shadow: 0 12px 30px rgba(26,69,139,.07);
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) .bills-hero::after {
+  position: absolute;
+  right: -35px;
+  bottom: -76px;
+  width: 190px;
+  height: 160px;
+  border: 1px solid rgba(36,91,210,.12);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) .utility-hero-icon {
+  z-index: 1;
+  display: grid;
+  flex: 0 0 54px;
+  width: 54px;
+  height: 54px;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.45);
+  border-radius: 18px;
+  background: linear-gradient(145deg,#2867e8,#1745ad);
+  color: #fff;
+  font-size: 21px;
+  box-shadow: 0 9px 20px rgba(25,78,190,.22);
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) .bills-hero > div:last-child {
+  z-index: 1;
+  min-width: 0;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) .utility-hero-kicker {
+  display: block;
+  margin: 0 0 5px;
+  color: #315db1;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .16em;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) .bills-hero h2 {
+  margin: 0;
+  color: #172b45;
+  font-size: 18px;
+  font-weight: 850;
+  letter-spacing: -.03em;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) .bills-hero p {
+  margin: 6px 0 0;
+  color: #586c87;
+  font-size: 12px;
+  line-height: 1.5;
+}
+body.theme-dark.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) .bills-hero {
+  border-color: #304969;
+  background: linear-gradient(120deg,#172e4b,#1a3450 58%,#173d3d);
+}
+body.theme-dark.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) .bills-hero h2 { color: #edf4ff; }
+body.theme-dark.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) .bills-hero p,
+body.theme-dark.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) .utility-hero-kicker { color: #b5c9e4; }
+body.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) .utility-category-tabs {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 8px;
+  margin: 0 0 14px;
+  padding: 5px;
+  border: 1px solid var(--paxi-bill-line);
+  border-radius: 17px;
+  background: var(--paxi-bill-soft);
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) .utility-category-tabs button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-width: 0;
+  min-height: 47px;
+  padding: 9px 12px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--paxi-bill-muted);
+  font-size: 12px;
+  font-weight: 800;
+  transition: background .16s ease,border-color .16s ease,color .16s ease;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) .utility-category-tabs button.active {
+  border-color: var(--paxi-bill-line);
+  background: var(--paxi-bill-surface);
+  color: var(--paxi-bill-blue);
+  box-shadow: 0 4px 12px rgba(20,45,80,.07);
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) .utility-form-card {
+  padding: clamp(16px,4vw,23px);
+  border: 1px solid var(--paxi-bill-line);
+  border-radius: 23px;
+  background: var(--paxi-bill-surface);
+  color: var(--paxi-bill-ink);
+  box-shadow: var(--paxi-bill-shadow);
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) .input-group {
+  display: grid;
+  gap: 8px;
+  margin: 15px 0;
+  color: var(--paxi-bill-ink);
+  font-size: 12px;
+  font-weight: 750;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) .input-group :is(input,select) {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 53px;
+  padding: 0 14px;
+  border: 1px solid var(--paxi-bill-line);
+  border-radius: 15px;
+  background: var(--paxi-bill-soft);
+  color: var(--paxi-bill-ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  outline: none;
+  transition: border-color .16s ease,box-shadow .16s ease;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) .input-group :is(input,select):focus {
+  border-color: var(--paxi-bill-blue);
+  box-shadow: 0 0 0 4px color-mix(in srgb,var(--paxi-bill-blue) 13%,transparent);
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) .input-group input::placeholder {
+  color: var(--paxi-bill-muted);
+  opacity: .8;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) .amount-input-shell {
+  display: flex;
+  align-items: center;
+  min-height: 59px;
+  padding: 0 14px;
+  border: 1px solid var(--paxi-bill-line);
+  border-radius: 16px;
+  background: var(--paxi-bill-soft);
+  color: var(--paxi-bill-muted);
+  font-size: 17px;
+  font-weight: 850;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) .amount-input-shell input {
+  width: 100%;
+  min-width: 0;
+  min-height: 55px;
+  padding-inline: 9px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--paxi-bill-ink);
+  font-size: 20px;
+  font-weight: 850;
+  box-shadow: none;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) .utility-range {
+  margin: -5px 1px 14px;
+  color: var(--paxi-bill-muted);
+  font-size: 11px;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) .cable-provider-brand-row {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 9px;
+  margin: 0 0 15px;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) .cable-provider-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 72px;
+  padding: 11px;
+  border: 1px solid var(--paxi-bill-line);
+  border-radius: 16px;
+  background: var(--paxi-bill-soft);
+  color: var(--paxi-bill-ink);
+  text-align: left;
+  transition: border-color .16s ease,background .16s ease,transform .16s ease;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) .cable-provider-brand.selected {
+  border-color: var(--paxi-bill-blue);
+  background: color-mix(in srgb,var(--paxi-bill-blue) 8%,var(--paxi-bill-surface));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb,var(--paxi-bill-blue) 12%,transparent);
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) .cable-provider-brand > span {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) .cable-provider-brand strong {
+  overflow: hidden;
+  color: var(--paxi-bill-ink);
+  font-size: 12px;
+  font-weight: 850;
+  text-overflow: ellipsis;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) .cable-provider-brand small {
+  color: var(--paxi-bill-muted);
+  font-size: 10px;
+  line-height: 1.4;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) .service-brand-disabled {
+  opacity: .56;
+  cursor: not-allowed;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) .section-label {
+  margin: 17px 0 9px;
+  color: var(--paxi-bill-muted);
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) .data-plan-list {
+  display: grid;
+  gap: 8px;
+  max-height: min(48vh,490px);
+  overflow-y: auto;
+  padding: 1px 2px 8px;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) .data-plan-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  min-width: 0;
+  min-height: 68px;
+  padding: 10px 12px;
+  border: 1px solid var(--paxi-bill-line);
+  border-radius: 15px;
+  background: var(--paxi-bill-soft);
+  color: var(--paxi-bill-ink);
+  text-align: left;
+  transition: border-color .16s ease,background .16s ease;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) .data-plan-row.selected {
+  border-color: var(--paxi-bill-blue);
+  background: color-mix(in srgb,var(--paxi-bill-blue) 8%,var(--paxi-bill-surface));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb,var(--paxi-bill-blue) 10%,transparent);
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) .data-plan-icon {
+  display: grid;
+  flex: 0 0 39px;
+  width: 39px;
+  height: 39px;
+  place-items: center;
+  border: 1px solid var(--paxi-bill-line);
+  border-radius: 12px;
+  background: var(--paxi-bill-surface);
+  color: var(--paxi-bill-blue);
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) .data-plan-copy {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  gap: 4px;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) .data-plan-copy strong {
+  overflow: hidden;
+  color: var(--paxi-bill-ink);
+  font-size: 12px;
+  font-weight: 850;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) .data-plan-copy small {
+  color: var(--paxi-bill-muted);
+  font-size: 10px;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) .data-plan-price {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  color: var(--paxi-bill-blue);
+  font-size: 13px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) .utility-verify-btn {
+  width: 100%;
+  min-height: 48px;
+  margin: 10px 0 3px;
+  border: 1px solid var(--paxi-bill-line);
+  border-radius: 14px;
+  background: var(--paxi-bill-soft);
+  color: var(--paxi-bill-blue);
+  font-size: 12px;
+  font-weight: 850;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) .utility-verify-btn:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) .utility-verified-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0;
+  padding: 14px;
+  border: 1px solid #bce7d3;
+  border-radius: 16px;
+  background: #effaf4;
+  color: #155d40;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) .utility-verified-icon {
+  display: grid;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border-radius: 12px;
+  background: #d9f4e5;
+  color: #128253;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) .utility-verified-card > div:last-child {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) .utility-verified-card strong {
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  font-weight: 850;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) .utility-verified-card span {
+  overflow-wrap: anywhere;
+  color: #47745f;
+  font-size: 11px;
+  line-height: 1.45;
+}
+body.theme-dark.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) .utility-verified-card {
+  border-color: #285d4b;
+  background: #12372f;
+  color: #b9f1d2;
+}
+body.theme-dark.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) .utility-verified-card span { color: #a6d7bd; }
+body.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) .utility-balance-strip {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items: center;
+  gap: 5px 12px;
+  margin: 17px 0;
+  padding: 15px;
+  border: 1px solid var(--paxi-bill-line);
+  border-radius: 17px;
+  background: var(--paxi-bill-soft);
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) .utility-balance-strip span,
+body.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) .utility-balance-strip small {
+  color: var(--paxi-bill-muted);
+  font-size: 10px;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) .utility-balance-strip strong {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  color: var(--paxi-bill-ink);
+  font-size: 15px;
+  font-weight: 900;
+  text-align: right;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) .utility-review-callout {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  margin: 15px 0;
+  padding: 13px;
+  border: 1px solid color-mix(in srgb,var(--paxi-bill-blue) 18%,var(--paxi-bill-line));
+  border-radius: 15px;
+  background: color-mix(in srgb,var(--paxi-bill-blue) 5%,var(--paxi-bill-surface));
+  color: var(--paxi-bill-blue);
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) .utility-review-callout > div {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) .utility-review-callout strong {
+  color: var(--paxi-bill-ink);
+  font-size: 12px;
+  font-weight: 850;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) .utility-review-callout span {
+  color: var(--paxi-bill-muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) .utility-review-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 55px;
+  margin-top: 13px;
+  padding: 0 17px;
+  border-radius: 16px;
+  font-size: 13px;
+  font-weight: 850;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) :is(button,input,select):focus-visible {
+  outline: 3px solid color-mix(in srgb,var(--paxi-bill-blue) 28%,transparent);
+  outline-offset: 2px;
+}
+@media (max-width: 390px) {
+  body.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) .bills-hero {
+    min-height: 96px;
+    padding: 15px;
+    border-radius: 19px;
+  }
+  body.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) .utility-hero-icon {
+    flex-basis: 46px;
+    width: 46px;
+    height: 46px;
+  }
+  body.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) .cable-provider-brand-row { gap: 7px; }
+  body.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) .cable-provider-brand {
+    min-height: 65px;
+    padding: 9px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) *,
+  body.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) *::before,
+  body.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) *::after {
+    animation: none !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
