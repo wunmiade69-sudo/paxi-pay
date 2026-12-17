@@ -18,14 +18,14 @@ body.theme-dark {
 
 /* Shared viewport contract: fit narrow phones without changing document scrolling. */
 html {
-  min-width: 320px;
+  min-width: 0;
   scroll-padding-top: max(12px, env(safe-area-inset-top));
   scroll-padding-bottom: calc(104px + env(safe-area-inset-bottom));
 }
 
 body.paxi-fintech-upgrade,
 body.paxi-fintech-upgrade #root {
-  min-width: 320px;
+  min-width: 0;
   max-width: 100%;
 }
 
