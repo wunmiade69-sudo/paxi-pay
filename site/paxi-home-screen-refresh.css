@@ -1,0 +1,416 @@
+/* PAXI Pay 1.18.0 — compact mobile-first home and original product-preview slides.
+   Inspired by familiar Nigerian mobile-banking patterns, with PAXI's own visual language.
+   No competitor screenshots or brand assets are copied. */
+
+:root {
+  --paxi-home18-ink: #14263f;
+  --paxi-home18-muted: #718097;
+  --paxi-home18-line: #e5ebf3;
+  --paxi-home18-surface: #fff;
+  --paxi-home18-soft: #f5f8fc;
+  --paxi-home18-blue: #1856d8;
+}
+body.theme-dark {
+  --paxi-home18-ink: #eef4ff;
+  --paxi-home18-muted: #a9b8ce;
+  --paxi-home18-line: #2b3d56;
+  --paxi-home18-surface: #112239;
+  --paxi-home18-soft: #0d1b2d;
+  --paxi-home18-blue: #a7c1ff;
+}
+
+/* Dashboard: smaller, calmer hierarchy and less vertical scrolling. */
+body.paxi-fintech-upgrade #root .home-command-centre {
+  width: min(100%, 920px);
+  gap: 15px !important;
+  padding-top: 10px !important;
+  padding-bottom: calc(92px + env(safe-area-inset-bottom)) !important;
+}
+body.paxi-fintech-upgrade #root .home-command-centre .home-header {
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 4px !important;
+}
+body.paxi-fintech-upgrade #root .home-command-centre .home-header h1 {
+  margin: 3px 0;
+  font-size: clamp(21px, 5vw, 28px) !important;
+  line-height: 1.16;
+  letter-spacing: -.045em;
+}
+body.paxi-fintech-upgrade #root .home-command-centre .home-header p {
+  font-size: 11px;
+  line-height: 1.45;
+}
+body.paxi-fintech-upgrade #root .home-command-centre .home-header .eyebrow {
+  font-size: 9px;
+  letter-spacing: .14em;
+}
+body.paxi-fintech-upgrade #root .home-command-centre .home-balance-layout {
+  grid-template-columns: minmax(0,1.35fr) minmax(160px,.8fr);
+  border-radius: 21px;
+  box-shadow: 0 12px 28px rgba(10,36,74,.13);
+}
+body.paxi-fintech-upgrade #root .home-command-centre .home-balance-primary {
+  min-height: 142px;
+  padding: 17px 18px 15px;
+}
+body.paxi-fintech-upgrade #root .home-command-centre .home-total-balance {
+  min-height: 0;
+  margin: 13px 0 6px;
+  font-size: clamp(27px, 6vw, 36px) !important;
+  line-height: 1.08;
+  letter-spacing: -.055em;
+}
+body.paxi-fintech-upgrade #root .home-command-centre .home-balance-primary > p {
+  font-size: 10px;
+}
+body.paxi-fintech-upgrade #root .home-command-centre .home-balance-secondary {
+  gap: 0;
+  padding: 7px 0;
+}
+body.paxi-fintech-upgrade #root .home-command-centre .home-balance-secondary > div {
+  padding: 10px 14px;
+  border-radius: 0;
+  background: transparent;
+}
+body.paxi-fintech-upgrade #root .home-command-centre .home-balance-secondary span {
+  font-size: 10px;
+}
+body.paxi-fintech-upgrade #root .home-command-centre .home-balance-secondary strong {
+  font-size: 15px;
+}
+body.paxi-fintech-upgrade #root .home-command-centre .home-section,
+body.paxi-fintech-upgrade #root .home-command-centre .home-services {
+  margin-top: 0 !important;
+}
+body.paxi-fintech-upgrade #root .home-command-centre .home-section-heading {
+  margin-bottom: 9px !important;
+}
+body.paxi-fintech-upgrade #root .home-command-centre .home-section-heading h2 {
+  font-size: 16px !important;
+  letter-spacing: -.025em;
+}
+body.paxi-fintech-upgrade #root .home-command-centre .home-section-heading .eyebrow {
+  font-size: 9px;
+}
+body.paxi-fintech-upgrade #root .home-command-centre .home-action-grid {
+  grid-template-columns: repeat(4,minmax(0,1fr)) !important;
+  gap: 7px !important;
+}
+body.paxi-fintech-upgrade #root .home-command-centre .paxi-home-actions .home-action {
+  display: flex;
+  min-height: 76px !important;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 4px !important;
+  border: 1px solid var(--paxi-home18-line) !important;
+  border-radius: 14px !important;
+  background: var(--paxi-home18-surface) !important;
+  box-shadow: 0 4px 12px rgba(18,48,80,.035) !important;
+  text-align: center;
+}
+body.paxi-fintech-upgrade #root .home-command-centre .paxi-home-actions .home-action-icon {
+  width: 32px !important;
+  height: 32px !important;
+  flex: 0 0 32px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+body.paxi-fintech-upgrade #root .home-command-centre .paxi-home-actions .home-action > span:last-child {
+  gap: 0;
+}
+body.paxi-fintech-upgrade #root .home-command-centre .paxi-home-actions .home-action strong {
+  font-size: 10px;
+  line-height: 1.25;
+}
+body.paxi-fintech-upgrade #root .home-command-centre .paxi-home-actions .home-action small {
+  display: none;
+}
+body.paxi-fintech-upgrade #root .home-command-centre .home-services {
+  padding: 13px 12px 11px !important;
+  border: 1px solid var(--paxi-home18-line);
+  border-radius: 18px;
+  background: var(--paxi-home18-surface);
+  box-shadow: 0 5px 16px rgba(18,48,80,.035);
+}
+body.paxi-fintech-upgrade #root .home-command-centre .home-services-grid {
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 3px;
+}
+body.paxi-fintech-upgrade #root .home-command-centre .home-services-grid button {
+  min-height: 67px;
+  gap: 5px;
+  padding: 7px 2px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: transparent;
+  box-shadow: none;
+  font-size: 10px;
+}
+body.paxi-fintech-upgrade #root .home-command-centre .home-services-grid i {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  font-size: 14px;
+}
+body.paxi-fintech-upgrade #root .home-command-centre .home-insight-strip {
+  grid-template-columns: repeat(3,minmax(0,1fr)) !important;
+  gap: 7px !important;
+  margin: 0 !important;
+}
+body.paxi-fintech-upgrade #root .home-command-centre .home-insight-strip > div {
+  min-height: 72px;
+  gap: 4px;
+  padding: 10px 9px;
+  border: 1px solid var(--paxi-home18-line);
+  border-radius: 13px;
+  background: var(--paxi-home18-surface);
+  box-shadow: none;
+}
+body.paxi-fintech-upgrade #root .home-command-centre .home-insight-strip strong {
+  font-size: clamp(12px, 3vw, 16px);
+}
+body.paxi-fintech-upgrade #root .home-command-centre .home-insight-strip small {
+  font-size: 9px;
+}
+body.paxi-fintech-upgrade #root .home-command-centre .home-content-grid {
+  gap: 14px !important;
+}
+body.paxi-fintech-upgrade #root .home-command-centre .home-content-grid > section {
+  padding: 14px !important;
+  border-radius: 17px !important;
+}
+body.paxi-fintech-upgrade #root .home-command-centre .home-section-lined {
+  padding: 14px 14px 5px !important;
+  border-radius: 17px !important;
+}
+body.paxi-fintech-upgrade #root .home-command-centre .home-transaction-row {
+  min-height: 64px !important;
+  gap: 9px;
+  padding: 9px 2px !important;
+}
+body.paxi-fintech-upgrade #root .home-command-centre .home-transaction-icon {
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 11px !important;
+}
+
+/* A small, honest roadmap cue rather than a dead-end fake service button. */
+body.paxi-fintech-upgrade #root .home-command-centre .home-services::after {
+  content: "More everyday services are on the way  ·  Coming soon";
+  display: block;
+  margin: 8px 2px 0;
+  padding-top: 9px;
+  border-top: 1px solid var(--paxi-home18-line);
+  color: var(--paxi-home18-muted);
+  font-size: 9px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+/* Five evenly sized mobile destinations: Home, Pay, Grow, Me and More.
+   The More control becomes a proper fifth tab, not a floating bubble above the bar. */
+@media (max-width: 959px) {
+  body.paxi-fintech-upgrade #root .bottom-nav.paxi-primary-nav {
+    position: fixed !important;
+    z-index: 120 !important;
+    right: auto !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    display: flex !important;
+    width: 80vw !important;
+    max-width: none !important;
+    height: calc(66px + env(safe-area-inset-bottom)) !important;
+    min-height: 66px !important;
+    padding: 5px 0 max(5px, env(safe-area-inset-bottom)) !important;
+    border: 1px solid var(--paxi-home18-line) !important;
+    border-bottom: 0 !important;
+    border-left: 0 !important;
+    border-radius: 17px 0 0 0 !important;
+    background: color-mix(in srgb, var(--paxi-home18-surface) 96%, transparent) !important;
+    box-shadow: 0 -8px 24px rgba(13,35,65,.09) !important;
+    backdrop-filter: blur(18px) saturate(1.2) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(1.2) !important;
+  }
+  body.paxi-fintech-upgrade #root .paxi-nav-brand { display: none !important; }
+  body.paxi-fintech-upgrade #root .paxi-primary-items {
+    display: grid !important;
+    grid-template-columns: repeat(4,minmax(0,1fr)) !important;
+    width: 100% !important;
+    min-width: 0;
+    flex: 1 1 100% !important;
+    gap: 0 !important;
+  }
+  body.paxi-fintech-upgrade #root .paxi-primary-link {
+    display: flex !important;
+    min-width: 0 !important;
+    min-height: 54px !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    gap: 4px !important;
+    padding: 4px 2px !important;
+    border-radius: 11px !important;
+  }
+  body.paxi-fintech-upgrade #root .paxi-primary-link i { font-size: 17px !important; }
+  body.paxi-fintech-upgrade #root .paxi-primary-link span {
+    display: block !important;
+    font-size: 10px !important;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+  body.paxi-fintech-upgrade #root .paxi-primary-link.active::after {
+    right: 30% !important;
+    bottom: 1px !important;
+    left: 30% !important;
+    height: 2px !important;
+  }
+  body.paxi-fintech-upgrade #root .paxi-more-mobile {
+    position: fixed !important;
+    z-index: 121 !important;
+    top: auto !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    display: flex !important;
+    width: 20vw !important;
+    max-width: none !important;
+    height: calc(66px + env(safe-area-inset-bottom)) !important;
+    min-height: 66px !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    gap: 4px !important;
+    padding: 5px 2px max(5px, env(safe-area-inset-bottom)) !important;
+    border: 1px solid var(--paxi-home18-line) !important;
+    border-right: 0 !important;
+    border-bottom: 0 !important;
+    border-radius: 0 17px 0 0 !important;
+    background: var(--paxi-home18-surface) !important;
+    color: var(--paxi-home18-muted) !important;
+    box-shadow: 0 -8px 24px rgba(13,35,65,.07) !important;
+  }
+  body.paxi-fintech-upgrade #root .paxi-more-mobile i { font-size: 17px; }
+  body.paxi-fintech-upgrade #root .paxi-more-mobile span {
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    overflow: visible !important;
+    clip: auto !important;
+    color: inherit;
+    font-size: 10px;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+  body.paxi-fintech-upgrade #root .page-wrap {
+    padding-bottom: calc(84px + env(safe-area-inset-bottom)) !important;
+  }
+}
+@media (max-width: 380px) {
+  body.paxi-fintech-upgrade #root .home-command-centre .home-action-grid { gap: 5px !important; }
+  body.paxi-fintech-upgrade #root .home-command-centre .paxi-home-actions .home-action { min-height: 70px !important; }
+  body.paxi-fintech-upgrade #root .home-command-centre .home-services { padding-inline: 9px !important; }
+  body.paxi-fintech-upgrade #root .paxi-primary-link span,
+  body.paxi-fintech-upgrade #root .paxi-more-mobile span { font-size: 9px !important; }
+}
+@media (min-width: 640px) and (max-width: 959px) {
+  body.paxi-fintech-upgrade #root .bottom-nav.paxi-primary-nav { width: 80vw !important; }
+  body.paxi-fintech-upgrade #root .paxi-more-mobile { width: 20vw !important; }
+  body.paxi-fintech-upgrade #root .home-command-centre { padding-top: 18px !important; }
+}
+@media (min-width: 960px) {
+  body.paxi-fintech-upgrade #root .home-command-centre { padding-top: 20px !important; }
+}
+
+/* Original product-preview slides: actual PAXI interface composition, not SVG illustrations. */
+.paxi-app-preview {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%, 570px) !important;
+  min-height: clamp(260px, 43vh, 390px);
+  margin: 0 auto 24px !important;
+  padding: 20px 18px !important;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.18) !important;
+  border-radius: 30px !important;
+  background: radial-gradient(ellipse at 80% 10%,rgba(64,125,255,.34),transparent 38%),linear-gradient(145deg,#102b4b,#071a31 72%,#0c3947) !important;
+  box-shadow: 0 24px 58px rgba(7,26,50,.2) !important;
+  line-height: normal !important;
+}
+.paxi-preview-glow {
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  right: -80px;
+  bottom: -130px;
+  border: 1px solid rgba(255,255,255,.13);
+  border-radius: 50%;
+  box-shadow: 0 0 0 22px rgba(255,255,255,.025),0 0 0 48px rgba(255,255,255,.02);
+}
+.paxi-preview-device {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 300px);
+  padding: 9px 10px 10px;
+  overflow: hidden;
+  border: 5px solid #1a2d45;
+  border-radius: 27px;
+  background: #f8faff;
+  box-shadow: 0 18px 38px rgba(0,0,0,.3),inset 0 0 0 1px rgba(255,255,255,.8);
+  color: #172941;
+}
+.paxi-preview-status { display:flex;justify-content:space-between;padding:1px 7px 8px;color:#52637a;font-size:8px;font-weight:800; }
+.paxi-preview-appbar { display:flex;align-items:center;justify-content:space-between;padding:3px 5px 8px; }
+.paxi-preview-brand { display:flex;align-items:center;gap:6px;font-size:12px;font-weight:900;letter-spacing:-.04em; }
+.paxi-preview-mark { display:grid;place-items:center;width:20px;height:20px;border-radius:7px;background:#0b2443;color:#6de0b5;font-size:11px; }
+.paxi-preview-avatar { display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:#e8efff;color:#1c55c9;font-size:9px;font-weight:900; }
+.paxi-preview-greeting { display:grid;gap:2px;padding:0 5px 8px; }
+.paxi-preview-greeting small { color:#77869a;font-size:6px;font-weight:900;letter-spacing:.15em; }
+.paxi-preview-greeting strong { font-size:11px;letter-spacing:-.03em; }
+.paxi-preview-balance { padding:11px;border-radius:13px;background:linear-gradient(130deg,#102e50,#1655a2 70%,#14745f);color:white; }
+.paxi-preview-balance-top { display:flex;justify-content:space-between;align-items:center;color:#cbd9ec;font-size:7px; }
+.paxi-preview-balance > strong { display:block;margin:7px 0 3px;font-size:19px;letter-spacing:-.055em;font-variant-numeric:tabular-nums; }
+.paxi-preview-account { color:#c5d5e9;font-size:6px;letter-spacing:.1em; }
+.paxi-preview-balance-actions { display:flex;gap:6px;margin-top:10px; }
+.paxi-preview-balance-actions span { flex:1;padding:6px 5px;border:1px solid rgba(255,255,255,.22);border-radius:7px;background:rgba(255,255,255,.1);font-size:7px;font-weight:800;text-align:center; }
+.paxi-preview-section-head { display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px; }
+.paxi-preview-section-head strong { font-size:9px; }
+.paxi-preview-section-head small { color:#1a5dc7;font-size:7px;font-weight:800; }
+.paxi-preview-services,.paxi-preview-goal,.paxi-preview-activity { margin-top:10px; }
+.paxi-preview-service-grid { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px; }
+.paxi-preview-service { display:grid;justify-items:center;gap:4px;padding:7px 2px;border:1px solid #e8edf5;border-radius:8px;background:#fff; }
+.paxi-preview-service i { display:grid;place-items:center;width:23px;height:23px;border-radius:7px;background:#edf3ff;color:#205bd1;font-size:10px; }
+.paxi-preview-service small { color:#56677d;font-size:6px;font-weight:750; }
+.paxi-preview-activity-row { display:grid;grid-template-columns:23px minmax(0,1fr) auto;align-items:center;gap:6px;padding:6px 2px;border-top:1px solid #e9eef5; }
+.paxi-preview-activity-icon { display:grid;place-items:center;width:21px;height:21px;border-radius:7px;background:#edf5ff;color:#2459b9;font-size:8px; }
+.paxi-preview-activity-copy { display:grid;gap:2px;min-width:0; }
+.paxi-preview-activity-copy strong { font-size:7px; }
+.paxi-preview-activity-copy small { color:#7b8797;font-size:6px; }
+.paxi-preview-activity-row b { color:#147b58;font-size:7px;white-space:nowrap; }
+.paxi-preview-goal { padding:10px;border:1px solid #e4ebf4;border-radius:11px;background:white; }
+.paxi-preview-goal-top { display:flex;align-items:center;gap:8px; }
+.paxi-preview-goal-icon { display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:#eaf7f0;color:#16835e; }
+.paxi-preview-goal-top > span:last-child { display:grid;gap:3px; }
+.paxi-preview-goal-top strong { font-size:8px; }
+.paxi-preview-goal-top small,.paxi-preview-footnote { color:#7b8797;font-size:6px; }
+.paxi-preview-progress { height:5px;margin:9px 0 5px;overflow:hidden;border-radius:99px;background:#e9eff7; }
+.paxi-preview-progress span { display:block;width:60%;height:100%;border-radius:inherit;background:linear-gradient(90deg,#1c65e8,#19bb91); }
+.paxi-preview-bottom { display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin-top:9px;padding-top:7px;border-top:1px solid #e8edf4;color:#6d7c90;text-align:center; }
+.paxi-preview-bottom span { display:grid;justify-items:center;gap:3px;font-size:6px; }
+.paxi-preview-bottom i { font-size:9px; }
+.paxi-preview-float { position:absolute;z-index:2;right:clamp(10px,6vw,42px);bottom:22px;display:flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid rgba(255,255,255,.16);border-radius:13px;background:rgba(255,255,255,.96);box-shadow:0 12px 26px rgba(0,0,0,.16); }
+.paxi-preview-float-icon { display:grid;place-items:center;width:27px;height:27px;border-radius:9px;background:#e9f7f0;color:#14805b; }
+.paxi-preview-float > span:last-child { display:grid;gap:2px; }
+.paxi-preview-float strong { color:#172941;font-size:8px; }
+.paxi-preview-float small { color:#718096;font-size:7px; }
+@media (max-width:600px) {
+  .paxi-app-preview { min-height:clamp(245px,34vh,300px);padding:13px 10px !important;border-radius:24px !important; }
+  .paxi-preview-device { width:min(100%,270px); }
+  .paxi-preview-float { right:8px;bottom:13px;padding:7px 9px; }
+}
+@media (max-height:720px) {
+  .paxi-app-preview { min-height:220px; }
+  .paxi-preview-device { width:min(100%,260px); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .paxi-app-preview * { animation:none !important;transition:none !important; }
+}
