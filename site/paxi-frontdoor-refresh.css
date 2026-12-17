@@ -63,9 +63,6 @@ body.theme-dark {
 }
 
 /* Premium Android/web splash: dark blue canvas, emerald P mark, restrained motion. */
-body.frontdoor-body:has(.splash-screen) {
-  background: #081a31 !important;
-}
 .splash-screen {
   position: relative;
   isolation: isolate;
@@ -111,6 +108,7 @@ body.frontdoor-body:has(.splash-screen) {
 }
 .splash-brand {
   position: relative;
+  isolation: isolate;
   z-index: 1;
   gap: 18px !important;
   font-size: 28px !important;
@@ -188,7 +186,7 @@ body.frontdoor-body:has(.splash-screen) {
 }
 
 /* Welcome and onboarding: lighter canvas with a confident headline and clear CTAs. */
-body.frontdoor-body:not(:has(.splash-screen)) {
+body.frontdoor-body {
   background: var(--paxi-front-paper) !important;
 }
 .frontdoor-shell {
