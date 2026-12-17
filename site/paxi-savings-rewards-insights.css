@@ -1,0 +1,635 @@
+/* PAXI Pay 1.15.0 — savings, rewards and financial insights.
+   Presentation-only cascade. Existing balances, calculations, reward rules and actions remain unchanged. */
+
+:root {
+  --paxi-growth-ink: #132b43;
+  --paxi-growth-muted: #63788e;
+  --paxi-growth-line: #e0e8f1;
+  --paxi-growth-surface: #ffffff;
+  --paxi-growth-soft: #f4f8fd;
+  --paxi-growth-blue: #2867ef;
+  --paxi-growth-green: #138568;
+}
+body.theme-dark {
+  --paxi-growth-ink: #edf4ff;
+  --paxi-growth-muted: #adbed2;
+  --paxi-growth-line: #30445c;
+  --paxi-growth-surface: #12243a;
+  --paxi-growth-soft: #192e48;
+  --paxi-growth-blue: #91b2ff;
+  --paxi-growth-green: #66d9b5;
+}
+
+/* Savings: stronger hierarchy from total balance to individual goals. */
+body.paxi-fintech-upgrade #root .page-wrap .savings-page {
+  width: min(100%, 1040px);
+  margin-inline: auto;
+  color: var(--paxi-growth-ink);
+}
+body.paxi-fintech-upgrade #root .page-wrap .savings-page .savings-command-hero {
+  align-items: flex-end;
+  gap: 22px;
+  padding-block: 28px 30px;
+}
+body.paxi-fintech-upgrade #root .page-wrap .savings-page .savings-command-copy .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--paxi-growth-green);
+  letter-spacing: .16em;
+}
+body.paxi-fintech-upgrade #root .page-wrap .savings-page .savings-command-copy h1 {
+  max-width: 14ch;
+  color: var(--paxi-growth-ink);
+  font-size: clamp(30px, 5vw, 43px);
+  line-height: 1.06;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+body.paxi-fintech-upgrade #root .page-wrap .savings-page .savings-command-copy p {
+  max-width: 500px;
+  color: var(--paxi-growth-muted);
+  font-size: 13px;
+  line-height: 1.75;
+}
+body.paxi-fintech-upgrade #root .page-wrap .savings-page .savings-overview-grid {
+  gap: 14px;
+  margin-bottom: 32px;
+}
+body.paxi-fintech-upgrade #root .page-wrap .savings-page .savings-total-card {
+  isolation: isolate;
+  min-height: 210px;
+  padding: clamp(24px, 4vw, 36px);
+  border: 1px solid rgba(173, 211, 255, .2);
+  border-radius: 26px;
+  background:
+    radial-gradient(ellipse at 86% 14%, rgba(57, 126, 255, .32), transparent 38%),
+    radial-gradient(ellipse at 12% 100%, rgba(32, 201, 154, .2), transparent 42%),
+    linear-gradient(145deg, #123b52 0%, #0b293c 58%, #0c3d48 100%);
+  box-shadow: 0 20px 44px rgba(10, 45, 61, .17), inset 0 1px 0 rgba(255,255,255,.14);
+}
+body.paxi-fintech-upgrade #root .page-wrap .savings-page .savings-total-card::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 270px;
+  height: 270px;
+  top: -175px;
+  right: -45px;
+  border: 1px solid rgba(225, 245, 255, .16);
+  border-radius: 50%;
+  box-shadow: 0 0 0 24px rgba(255,255,255,.025), 0 0 0 55px rgba(255,255,255,.018);
+  pointer-events: none;
+}
+body.paxi-fintech-upgrade #root .page-wrap .savings-page .savings-total-card .savings-kicker {
+  color: #c2dedb;
+  font-size: 10px;
+  letter-spacing: .16em;
+}
+body.paxi-fintech-upgrade #root .page-wrap .savings-page .savings-total-card strong {
+  color: #fff;
+  font-size: clamp(32px, 6vw, 49px);
+  letter-spacing: -.055em;
+  font-variant-numeric: tabular-nums;
+}
+body.paxi-fintech-upgrade #root .page-wrap .savings-page .savings-total-card small {
+  color: #c1ded6;
+}
+body.paxi-fintech-upgrade #root .page-wrap .savings-page .savings-balance-orb {
+  width: 96px;
+  height: 96px;
+  border: 1px solid rgba(255,255,255,.25);
+  background: rgba(255,255,255,.09);
+  color: #d4f4e5;
+  box-shadow: 0 0 0 13px rgba(255,255,255,.035), 0 0 0 29px rgba(255,255,255,.018);
+  backdrop-filter: blur(8px);
+}
+body.paxi-fintech-upgrade #root .page-wrap .savings-page .savings-metric-card {
+  min-height: 150px;
+  padding: 21px;
+  border: 1px solid var(--paxi-growth-line);
+  border-radius: 19px;
+  background: var(--paxi-growth-surface);
+  box-shadow: 0 8px 24px rgba(13, 40, 72, .045);
+}
+body.paxi-fintech-upgrade #root .page-wrap .savings-page .savings-metric-card::after {
+  background: color-mix(in srgb, var(--paxi-growth-blue) 9%, transparent);
+}
+body.paxi-fintech-upgrade #root .page-wrap .savings-page .savings-metric-card > span:first-child {
+  color: var(--paxi-growth-muted);
+  font-size: 10px;
+  letter-spacing: .08em;
+}
+body.paxi-fintech-upgrade #root .page-wrap .savings-page .savings-metric-card strong {
+  color: var(--paxi-growth-ink);
+  font-size: clamp(23px, 4vw, 31px);
+  font-variant-numeric: tabular-nums;
+}
+body.paxi-fintech-upgrade #root .page-wrap .savings-page .savings-section {
+  margin-block: 34px;
+}
+body.paxi-fintech-upgrade #root .page-wrap .savings-page .section-heading-row h2 {
+  color: var(--paxi-growth-ink);
+  font-size: 22px;
+  letter-spacing: -.045em;
+}
+body.paxi-fintech-upgrade #root .page-wrap .savings-page .section-caption {
+  color: var(--paxi-growth-muted);
+  font-size: 12px;
+}
+body.paxi-fintech-upgrade #root .page-wrap .savings-page .savings-goal-grid {
+  gap: 15px;
+}
+body.paxi-fintech-upgrade #root .page-wrap .savings-page .savings-goal-card {
+  position: relative;
+  overflow: hidden;
+  padding: 23px;
+  border: 1px solid var(--paxi-growth-line);
+  border-radius: 21px;
+  background: var(--paxi-growth-surface);
+  box-shadow: 0 8px 24px rgba(13, 40, 72, .04);
+}
+body.paxi-fintech-upgrade #root .page-wrap .savings-page .savings-goal-card:hover {
+  border-color: color-mix(in srgb, var(--paxi-growth-green) 40%, var(--paxi-growth-line));
+  box-shadow: 0 14px 30px rgba(13, 40, 72, .075);
+  transform: translateY(-2px);
+}
+body.paxi-fintech-upgrade #root .page-wrap .savings-page .savings-goal-icon {
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgba(19, 133, 104, .12);
+  border-radius: 15px;
+  background: #eaf7f1;
+  color: #137b60;
+}
+body.paxi-fintech-upgrade #root .page-wrap .savings-page .savings-goal-card h3 {
+  color: var(--paxi-growth-ink);
+  font-size: 16px;
+  letter-spacing: -.025em;
+}
+body.paxi-fintech-upgrade #root .page-wrap .savings-page .savings-goal-balance {
+  color: var(--paxi-growth-ink);
+  font-size: clamp(23px, 4vw, 29px);
+  letter-spacing: -.05em;
+  font-variant-numeric: tabular-nums;
+}
+body.paxi-fintech-upgrade #root .page-wrap .savings-page .savings-goal-meta,
+body.paxi-fintech-upgrade #root .page-wrap .savings-page .savings-goal-subline {
+  color: var(--paxi-growth-muted);
+  line-height: 1.65;
+}
+body.paxi-fintech-upgrade #root .page-wrap .savings-page .savings-progress-track {
+  height: 7px;
+  background: var(--paxi-growth-soft);
+}
+body.paxi-fintech-upgrade #root .page-wrap .savings-page .savings-progress-track > span {
+  background: linear-gradient(90deg, #148767, #48c5a0);
+}
+body.paxi-fintech-upgrade #root .page-wrap .savings-page .savings-progress-meta {
+  color: var(--paxi-growth-muted);
+  font-variant-numeric: tabular-nums;
+}
+body.paxi-fintech-upgrade #root .page-wrap .savings-page .savings-card-link {
+  border-color: var(--paxi-growth-line);
+  color: var(--paxi-growth-green);
+}
+body.paxi-fintech-upgrade #root .page-wrap .savings-page .savings-automation-card,
+body.paxi-fintech-upgrade #root .page-wrap .savings-page .savings-activity-card,
+body.paxi-fintech-upgrade #root .page-wrap .savings-page .savings-create-card {
+  border: 1px solid var(--paxi-growth-line);
+  border-radius: 21px;
+  background: var(--paxi-growth-surface);
+  box-shadow: 0 8px 24px rgba(13, 40, 72, .04);
+}
+body.paxi-fintech-upgrade #root .page-wrap .savings-page .savings-automation-card h3 {
+  color: var(--paxi-growth-ink);
+}
+body.paxi-fintech-upgrade #root .page-wrap .savings-page .savings-automation-copy small,
+body.paxi-fintech-upgrade #root .page-wrap .savings-page .savings-activity-copy small {
+  color: var(--paxi-growth-muted);
+  line-height: 1.6;
+}
+body.paxi-fintech-upgrade #root .page-wrap .savings-page .savings-activity-row {
+  border-color: var(--paxi-growth-line);
+}
+body.paxi-fintech-upgrade #root .page-wrap .savings-page .savings-activity-copy strong {
+  color: var(--paxi-growth-ink);
+}
+body.paxi-fintech-upgrade #root .page-wrap .savings-page .savings-detail-hero {
+  border: 1px solid rgba(173, 211, 255, .2);
+  border-radius: 25px;
+  background:
+    radial-gradient(ellipse at 90% 8%, rgba(57, 126, 255, .3), transparent 40%),
+    linear-gradient(145deg, #123b52, #0b293c 70%, #0c3d48);
+  box-shadow: 0 18px 38px rgba(10, 45, 61, .15);
+}
+body.paxi-fintech-upgrade #root .page-wrap .savings-page .savings-detail-hero h1 {
+  color: #fff;
+  font-size: 23px;
+  letter-spacing: -.04em;
+}
+body.paxi-fintech-upgrade #root .page-wrap .savings-page .savings-detail-balance {
+  color: #fff;
+  font-size: clamp(32px, 6vw, 46px);
+  letter-spacing: -.055em;
+  font-variant-numeric: tabular-nums;
+}
+body.paxi-fintech-upgrade #root .page-wrap .savings-page .savings-detail-caption,
+body.paxi-fintech-upgrade #root .page-wrap .savings-page .savings-detail-hero .savings-progress-meta {
+  color: #c5dfdf;
+}
+body.paxi-fintech-upgrade #root .page-wrap .savings-page .savings-create-card {
+  padding: clamp(19px, 3vw, 28px);
+}
+body.paxi-fintech-upgrade #root .page-wrap .savings-page .savings-create-intro h1 {
+  color: var(--paxi-growth-ink);
+  letter-spacing: -.05em;
+}
+body.paxi-fintech-upgrade #root .page-wrap .savings-page .savings-create-intro p {
+  color: var(--paxi-growth-muted);
+  line-height: 1.75;
+}
+body.paxi-fintech-upgrade #root .page-wrap .savings-page :is(.savings-create-form, .savings-form) :is(input, select) {
+  min-height: 50px;
+  border: 1px solid var(--paxi-growth-line);
+  border-radius: 13px;
+  background: var(--paxi-growth-soft);
+  color: var(--paxi-growth-ink);
+}
+body.paxi-fintech-upgrade #root .page-wrap .savings-page .savings-type-choice-grid button {
+  border: 1px solid var(--paxi-growth-line);
+  border-radius: 16px;
+  background: var(--paxi-growth-surface);
+  color: var(--paxi-growth-ink);
+}
+body.paxi-fintech-upgrade #root .page-wrap .savings-page .savings-type-choice-grid button.selected {
+  border-color: #45a88a;
+  background: #edf8f2;
+  box-shadow: inset 0 0 0 1px rgba(19, 133, 104, .12);
+}
+body.paxi-fintech-upgrade #root .page-wrap .savings-page .savings-action-grid > button {
+  min-height: 50px;
+  border-radius: 14px;
+}
+body.paxi-fintech-upgrade #root .page-wrap .savings-page :is(button, a, input, select):focus-visible,
+body.paxi-fintech-upgrade .savings-modal-panel :is(button, a, input, select):focus-visible {
+  outline: 3px solid var(--paxi-growth-blue);
+  outline-offset: 3px;
+}
+
+/* Rewards: elevate points, tier progress and redemption choices. */
+body.paxi-fintech-upgrade #root .page-wrap .rewards-page {
+  width: min(100%, 960px);
+  margin-inline: auto;
+  color: var(--paxi-growth-ink);
+}
+body.paxi-fintech-upgrade #root .page-wrap .rewards-page .rewards-hero {
+  isolation: isolate;
+  min-height: 230px;
+  padding: clamp(23px, 4vw, 34px);
+  border: 1px solid rgba(174, 207, 255, .2);
+  border-radius: 26px;
+  background:
+    radial-gradient(ellipse at 88% 12%, rgba(73, 139, 255, .36), transparent 38%),
+    radial-gradient(ellipse at 8% 100%, rgba(29, 198, 151, .22), transparent 40%),
+    linear-gradient(145deg, #122d55 0%, #172d57 52%, #0d514d 130%);
+  box-shadow: 0 20px 44px rgba(13, 39, 75, .2), inset 0 1px 0 rgba(255,255,255,.13);
+}
+body.paxi-fintech-upgrade #root .page-wrap .rewards-page .rewards-hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 240px;
+  height: 240px;
+  top: -150px;
+  right: -35px;
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 50%;
+  box-shadow: 0 0 0 22px rgba(255,255,255,.025), 0 0 0 50px rgba(255,255,255,.018);
+  pointer-events: none;
+}
+body.paxi-fintech-upgrade #root .page-wrap .rewards-page .rewards-hero h1 {
+  color: #fff;
+  font-size: clamp(35px, 7vw, 53px);
+  letter-spacing: -.06em;
+}
+body.paxi-fintech-upgrade #root .page-wrap .rewards-page .rewards-hero p {
+  color: #d0e0f3;
+  font-size: 13px;
+  line-height: 1.7;
+}
+body.paxi-fintech-upgrade #root .page-wrap .rewards-page .rewards-hero-grid {
+  gap: 10px;
+}
+body.paxi-fintech-upgrade #root .page-wrap .rewards-page .rewards-hero-grid > div {
+  padding: 12px 14px;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 14px;
+  background: rgba(255,255,255,.09);
+  backdrop-filter: blur(8px);
+}
+body.paxi-fintech-upgrade #root .page-wrap .rewards-page .rewards-hero-grid strong {
+  color: #fff;
+  font-size: clamp(18px, 3vw, 23px);
+  font-variant-numeric: tabular-nums;
+}
+body.paxi-fintech-upgrade #root .page-wrap .rewards-page .rewards-hero-grid span {
+  color: #c7d9ed;
+}
+body.paxi-fintech-upgrade #root .page-wrap .rewards-page .reward-panel {
+  padding: clamp(18px, 3vw, 25px);
+  border: 1px solid var(--paxi-growth-line);
+  border-radius: 21px;
+  background: var(--paxi-growth-surface);
+  box-shadow: 0 8px 25px rgba(13, 40, 72, .045);
+}
+body.paxi-fintech-upgrade #root .page-wrap .rewards-page .reward-panel h2 {
+  color: var(--paxi-growth-ink);
+  font-size: 20px;
+  letter-spacing: -.045em;
+}
+body.paxi-fintech-upgrade #root .page-wrap .rewards-page .rewards-tabs {
+  gap: 8px;
+  padding: 4px 1px 12px;
+  scrollbar-width: thin;
+}
+body.paxi-fintech-upgrade #root .page-wrap .rewards-page .rewards-tab {
+  min-height: 43px;
+  padding-inline: 17px;
+  border: 1px solid var(--paxi-growth-line);
+  border-radius: 13px;
+  background: var(--paxi-growth-surface);
+  color: var(--paxi-growth-muted);
+  font-weight: 750;
+}
+body.paxi-fintech-upgrade #root .page-wrap .rewards-page .rewards-tab.active {
+  border-color: #2867ef;
+  background: #edf3ff;
+  color: #2058cf;
+  box-shadow: 0 5px 14px rgba(40, 103, 239, .1);
+}
+body.paxi-fintech-upgrade #root .page-wrap .rewards-page .tier-card {
+  padding: 20px;
+  border: 1px solid var(--paxi-growth-line);
+  border-radius: 18px;
+  background: var(--paxi-growth-surface);
+  color: var(--paxi-growth-ink);
+}
+body.paxi-fintech-upgrade #root .page-wrap .rewards-page .tier-card.current {
+  border-color: rgba(152, 189, 255, .25);
+  background:
+    radial-gradient(ellipse at 90% 0%, rgba(73, 139, 255, .26), transparent 45%),
+    linear-gradient(145deg, #132f57, #101f3d 75%);
+  box-shadow: 0 16px 32px rgba(13, 39, 75, .18);
+}
+body.paxi-fintech-upgrade #root .page-wrap .rewards-page .tier-card-name {
+  color: var(--paxi-growth-ink);
+}
+body.paxi-fintech-upgrade #root .page-wrap .rewards-page .tier-card.current .tier-card-name,
+body.paxi-fintech-upgrade #root .page-wrap .rewards-page .tier-card.current .tier-card-benefit .b-value {
+  color: #fff;
+}
+body.paxi-fintech-upgrade #root .page-wrap .rewards-page .tier-card-benefit .b-label {
+  color: var(--paxi-growth-muted);
+}
+body.paxi-fintech-upgrade #root .page-wrap .rewards-page .tier-card.current .tier-card-benefit .b-label {
+  color: #c0d1e7;
+}
+body.paxi-fintech-upgrade #root .page-wrap .rewards-page .referral-code-box {
+  gap: 14px;
+  padding: 18px;
+  border: 1px dashed #8bb7a6;
+  border-radius: 17px;
+  background: #f0f8f3;
+}
+body.paxi-fintech-upgrade #root .page-wrap .rewards-page .referral-code-box strong {
+  color: #174d3d;
+  font-size: 19px;
+  letter-spacing: .08em;
+  font-variant-numeric: tabular-nums;
+}
+body.paxi-fintech-upgrade #root .page-wrap .rewards-page .reward-ticket {
+  padding: 19px;
+  border: 1px solid #d6e6de;
+  border-radius: 18px;
+  background: linear-gradient(115deg, #f0f8f3, #fff);
+}
+body.paxi-fintech-upgrade #root .page-wrap .rewards-page .reward-ticket > i {
+  border-radius: 14px;
+  background: #dff1e7;
+  color: #147b5d;
+}
+body.paxi-fintech-upgrade #root .page-wrap .rewards-page .reward-ticket strong {
+  color: #173e33;
+  font-variant-numeric: tabular-nums;
+}
+body.paxi-fintech-upgrade #root .page-wrap .rewards-page .reward-ticket span,
+body.paxi-fintech-upgrade #root .page-wrap .rewards-page .reward-ticket small,
+body.paxi-fintech-upgrade #root .page-wrap .rewards-page .rewards-muted,
+body.paxi-fintech-upgrade #root .page-wrap .rewards-page .reward-helper {
+  color: var(--paxi-growth-muted);
+  line-height: 1.65;
+}
+
+/* Financial insights: make progress indicators and metric cards easier to read. */
+body.paxi-fintech-upgrade #root .page-wrap .insights-header {
+  align-items: flex-end;
+  gap: 14px;
+  margin-bottom: 19px;
+}
+body.paxi-fintech-upgrade #root .page-wrap .insights-header h3 {
+  color: var(--paxi-growth-ink);
+  font-size: 21px;
+  letter-spacing: -.045em;
+}
+body.paxi-fintech-upgrade #root .page-wrap .insight-row {
+  margin-bottom: 17px;
+}
+body.paxi-fintech-upgrade #root .page-wrap .insight-row-top {
+  gap: 12px;
+  color: var(--paxi-growth-muted);
+  font-size: 12px;
+  font-weight: 750;
+}
+body.paxi-fintech-upgrade #root .page-wrap .insight-track {
+  height: 9px;
+  border: 1px solid var(--paxi-growth-line);
+  border-radius: 999px;
+  background: var(--paxi-growth-soft);
+}
+body.paxi-fintech-upgrade #root .page-wrap .insight-fill {
+  border-radius: inherit;
+  background: linear-gradient(90deg, #2867ef, #31b99a);
+  box-shadow: 0 2px 8px rgba(40, 103, 239, .16);
+}
+body.paxi-fintech-upgrade #root .page-wrap .insights-header + .insight-row {
+  padding-top: 2px;
+}
+body.paxi-fintech-upgrade #root .page-wrap .finance-note-card {
+  padding: 20px;
+  border: 1px solid var(--paxi-growth-line);
+  border-radius: 19px;
+  background: var(--paxi-growth-surface);
+  box-shadow: 0 8px 24px rgba(13, 40, 72, .045);
+}
+body.paxi-fintech-upgrade #root .page-wrap .finance-note-card strong {
+  color: var(--paxi-growth-ink);
+  font-size: 14px;
+}
+body.paxi-fintech-upgrade #root .page-wrap .finance-note-card p {
+  color: var(--paxi-growth-muted);
+  line-height: 1.7;
+}
+
+/* Dark theme: maintain contrast across all growth surfaces and inputs. */
+body.theme-dark.paxi-fintech-upgrade #root .page-wrap .savings-page :is(.savings-metric-card, .savings-goal-card, .savings-automation-card, .savings-activity-card, .savings-create-card) {
+  border-color: var(--paxi-growth-line);
+  background: var(--paxi-growth-surface);
+  color: var(--paxi-growth-ink);
+  box-shadow: 0 10px 25px rgba(0,0,0,.16);
+}
+body.theme-dark.paxi-fintech-upgrade #root .page-wrap .savings-page :is(.savings-goal-card h3, .savings-goal-balance, .savings-automation-card h3, .savings-activity-copy strong, .section-heading-row h2, .savings-create-intro h1) {
+  color: var(--paxi-growth-ink);
+}
+body.theme-dark.paxi-fintech-upgrade #root .page-wrap .savings-page :is(.savings-goal-meta, .savings-goal-subline, .savings-progress-meta, .savings-automation-copy small, .savings-activity-copy small, .section-caption) {
+  color: var(--paxi-growth-muted);
+}
+body.theme-dark.paxi-fintech-upgrade #root .page-wrap .savings-page .savings-progress-track {
+  background: #263c50;
+}
+body.theme-dark.paxi-fintech-upgrade #root .page-wrap .savings-page .savings-goal-icon {
+  border-color: #315d54;
+  background: #183e39;
+  color: #83dfbf;
+}
+body.theme-dark.paxi-fintech-upgrade #root .page-wrap .savings-page :is(.savings-create-form, .savings-form) :is(input, select) {
+  border-color: var(--paxi-growth-line);
+  background: #102238;
+  color: var(--paxi-growth-ink);
+}
+body.theme-dark.paxi-fintech-upgrade #root .page-wrap .rewards-page .reward-panel {
+  border-color: var(--paxi-growth-line);
+  background: var(--paxi-growth-surface);
+  color: var(--paxi-growth-ink);
+}
+body.theme-dark.paxi-fintech-upgrade #root .page-wrap .rewards-page .reward-panel h2,
+body.theme-dark.paxi-fintech-upgrade #root .page-wrap .rewards-page .tier-card-name {
+  color: var(--paxi-growth-ink);
+}
+body.theme-dark.paxi-fintech-upgrade #root .page-wrap .rewards-page .rewards-tab {
+  border-color: var(--paxi-growth-line);
+  background: var(--paxi-growth-surface);
+  color: var(--paxi-growth-muted);
+}
+body.theme-dark.paxi-fintech-upgrade #root .page-wrap .rewards-page .rewards-tab.active {
+  border-color: #587fca;
+  background: #1b3558;
+  color: #c2d5ff;
+}
+body.theme-dark.paxi-fintech-upgrade #root .page-wrap .rewards-page .tier-card:not(.current) {
+  border-color: var(--paxi-growth-line);
+  background: var(--paxi-growth-surface);
+}
+body.theme-dark.paxi-fintech-upgrade #root .page-wrap .rewards-page .referral-code-box {
+  border-color: #477a68;
+  background: #17372e;
+}
+body.theme-dark.paxi-fintech-upgrade #root .page-wrap .rewards-page .referral-code-box strong {
+  color: #d5f4e3;
+}
+body.theme-dark.paxi-fintech-upgrade #root .page-wrap .rewards-page .reward-ticket {
+  border-color: #36594d;
+  background: linear-gradient(115deg, #18372f, #142b28);
+}
+body.theme-dark.paxi-fintech-upgrade #root .page-wrap .rewards-page .reward-ticket > i {
+  background: #245044;
+  color: #a5e9ca;
+}
+body.theme-dark.paxi-fintech-upgrade #root .page-wrap .rewards-page .reward-ticket strong {
+  color: #e1f6eb;
+}
+body.theme-dark.paxi-fintech-upgrade #root .page-wrap .finance-note-card {
+  border-color: var(--paxi-growth-line);
+  background: var(--paxi-growth-surface);
+}
+body.theme-dark.paxi-fintech-upgrade #root .page-wrap .finance-note-card :is(strong, p) {
+  color: var(--paxi-growth-ink);
+}
+body.theme-dark.paxi-fintech-upgrade #root .page-wrap .insights-header h3,
+body.theme-dark.paxi-fintech-upgrade #root .page-wrap .insight-row-top {
+  color: var(--paxi-growth-ink);
+}
+body.theme-dark.paxi-fintech-upgrade #root .page-wrap .insight-track {
+  border-color: var(--paxi-growth-line);
+  background: #1a3049;
+}
+
+/* Touch layouts, narrow screens and motion preferences. */
+@media (max-width: 680px) {
+  body.paxi-fintech-upgrade #root .page-wrap .savings-page .savings-command-hero {
+    align-items: flex-start;
+    flex-direction: column;
+    padding-top: 20px;
+  }
+  body.paxi-fintech-upgrade #root .page-wrap .savings-page .savings-hero-actions {
+    width: 100%;
+  }
+  body.paxi-fintech-upgrade #root .page-wrap .savings-page .savings-hero-actions button {
+    flex: 1 1 0;
+    min-height: 47px;
+  }
+  body.paxi-fintech-upgrade #root .page-wrap .savings-page .savings-overview-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  body.paxi-fintech-upgrade #root .page-wrap .savings-page .savings-total-card {
+    grid-column: 1 / -1;
+    min-height: 180px;
+  }
+  body.paxi-fintech-upgrade #root .page-wrap .savings-page .savings-goal-grid {
+    grid-template-columns: 1fr;
+  }
+  body.paxi-fintech-upgrade #root .page-wrap .rewards-page .rewards-hero {
+    min-height: 0;
+    padding: 23px 20px;
+  }
+  body.paxi-fintech-upgrade #root .page-wrap .rewards-page .rewards-hero-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+  }
+  body.paxi-fintech-upgrade #root .page-wrap .rewards-page .rewards-hero-grid > div {
+    padding: 10px 8px;
+  }
+  body.paxi-fintech-upgrade #root .page-wrap .rewards-page .rewards-hero-grid span {
+    font-size: 10px;
+    line-height: 1.4;
+  }
+  body.paxi-fintech-upgrade #root .page-wrap .rewards-page .reward-panel {
+    padding: 19px 16px;
+  }
+}
+@media (max-width: 380px) {
+  body.paxi-fintech-upgrade #root .page-wrap .savings-page .savings-overview-grid {
+    grid-template-columns: 1fr;
+  }
+  body.paxi-fintech-upgrade #root .page-wrap .savings-page .savings-total-card {
+    grid-column: auto;
+  }
+  body.paxi-fintech-upgrade #root .page-wrap .rewards-page .rewards-hero-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  body.paxi-fintech-upgrade #root .page-wrap .rewards-page .reward-ticket:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px rgba(13, 40, 72, .09);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.paxi-fintech-upgrade #root .page-wrap .savings-page *,
+  body.paxi-fintech-upgrade #root .page-wrap .rewards-page *,
+  body.paxi-fintech-upgrade #root .page-wrap .insight-fill {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
