@@ -364,3 +364,137 @@ body.theme-dark .transaction-details-page .receipt-state.pending { color: #f0c36
   .home-command-centre .home-action { transition: none; }
   .home-command-centre .home-action:hover { transform: none; }
 }
+
+/* 1.17.0 finishing pass: hierarchy, interaction states and print-friendly receipts. */
+.home-command-centre .home-header .header-actions { gap: 9px; }
+.home-command-centre .home-header .header-actions > button,
+.home-command-centre .home-header .header-actions > a {
+  display: grid; place-items: center; min-width: 42px; min-height: 42px;
+  border: 1px solid var(--paxi-activity-line); border-radius: 13px;
+  background: var(--paxi-activity-surface); color: var(--paxi-activity-ink);
+}
+.home-command-centre .home-status-banner {
+  display: flex; align-items: center; gap: 12px; padding: 13px 15px;
+  border: 1px solid var(--paxi-activity-line); border-radius: 16px;
+  background: var(--paxi-activity-surface); color: var(--paxi-activity-ink);
+}
+.home-command-centre .home-status-icon {
+  display: grid; place-items: center; width: 38px; height: 38px; flex: 0 0 38px;
+  border-radius: 12px; background: var(--paxi-activity-soft); color: var(--paxi-activity-blue);
+}
+.home-command-centre .home-content-grid .home-section-heading .text-link,
+.history-page .text-link {
+  color: var(--paxi-activity-blue); font-size: 11px; font-weight: 800;
+}
+.home-command-centre .home-transaction-row,
+.home-command-centre .home-notification,
+.history-page .unified-transaction-row,
+.paxi-notification-item {
+  transition: background-color .16s ease, border-color .16s ease;
+}
+.home-command-centre .home-transaction-row:hover,
+.history-page .unified-transaction-row:hover {
+  background: color-mix(in srgb, var(--paxi-activity-blue) 4%, var(--paxi-activity-surface));
+}
+.home-command-centre .home-notification-dot {
+  width: 7px; height: 7px; flex: 0 0 7px; border-radius: 50%;
+  background: var(--paxi-activity-blue);
+}
+.history-page .history-summary .text-link {
+  min-height: 34px; padding: 6px 9px; border-radius: 9px;
+}
+.history-page .tx-filter-btn:focus-visible,
+.history-page .history-export-row button:focus-visible,
+.history-page .unified-transaction-row:focus-visible,
+.history-page .unified-transaction-share:focus-visible,
+.paxi-notification-center button:focus-visible,
+.transaction-details-page button:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--paxi-activity-blue) 42%, transparent);
+  outline-offset: 3px;
+}
+.history-page > .ghost-btn {
+  display: block; width: min(100%, 320px); min-height: 46px;
+  margin: 16px auto 0; border: 1px solid var(--paxi-activity-line);
+  border-radius: 13px; background: var(--paxi-activity-surface);
+  color: var(--paxi-activity-blue); font-size: 11px; font-weight: 800;
+}
+.transaction-details-page { width: min(100%, 720px); margin-inline: auto; padding-bottom: 35px; }
+.transaction-details-page .paxi-receipt {
+  overflow: hidden; border: 1px solid var(--paxi-activity-line);
+  border-radius: 25px; background: var(--paxi-activity-surface);
+  box-shadow: var(--paxi-activity-shadow); color: var(--paxi-activity-ink);
+}
+.transaction-details-page .paxi-receipt-brand {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 19px 22px; border-bottom: 1px solid var(--paxi-activity-line);
+}
+.transaction-details-page .paxi-receipt-brand strong {
+  color: var(--paxi-activity-ink); font-size: 15px; font-weight: 900; letter-spacing: .08em;
+}
+.transaction-details-page .paxi-receipt-brand span {
+  color: var(--paxi-activity-muted); font-size: 10px; font-weight: 700;
+}
+.transaction-details-page .paxi-receipt-hero {
+  display: grid; justify-items: center; gap: 8px; padding: 28px 20px 24px;
+  background: radial-gradient(circle at 50% 0, #2867ef13, transparent 70%);
+  text-align: center;
+}
+.transaction-details-page .paxi-receipt-hero h1 {
+  margin: 7px 0 0; color: var(--paxi-activity-ink);
+  font-size: clamp(34px, 7vw, 46px); line-height: 1; letter-spacing: -.06em;
+  font-variant-numeric: tabular-nums;
+}
+.transaction-details-page .paxi-receipt-hero p { margin: 0; color: var(--paxi-activity-muted); font-size: 11px; }
+.transaction-details-page .receipt-state {
+  display: inline-flex; align-items: center; min-height: 27px; padding: 5px 10px;
+  border-radius: 999px; background: var(--paxi-activity-soft);
+  font-size: 10px; font-weight: 850; letter-spacing: .035em;
+}
+.transaction-details-page .receipt-state.success { color: var(--paxi-activity-green); background: #16856813; }
+.transaction-details-page .receipt-state.warning,
+.transaction-details-page .receipt-state.pending { color: #a56b0b; background: #e8a92a19; }
+.transaction-details-page .receipt-state.error { color: #c74444; background: #d84a4a12; }
+.transaction-details-page .paxi-receipt-rows { display: grid; gap: 0; margin: 0; padding: 4px 22px 16px; }
+.transaction-details-page .paxi-receipt-rows > div {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;
+  padding: 12px 0; border-bottom: 1px solid var(--paxi-activity-line);
+}
+.transaction-details-page .paxi-receipt-rows dt { color: var(--paxi-activity-muted); font-size: 11px; }
+.transaction-details-page .paxi-receipt-rows dd {
+  max-width: 62%; margin: 0; color: var(--paxi-activity-ink);
+  font-size: 11px; font-weight: 750; text-align: right; overflow-wrap: anywhere;
+}
+.paxi-notification-item:focus-within {
+  border-color: color-mix(in srgb, var(--paxi-activity-blue) 38%, var(--paxi-activity-line));
+}
+.paxi-notification-item > button:focus-visible {
+  outline: 2px solid var(--paxi-activity-blue); outline-offset: 2px;
+}
+@media print {
+  body { background: #fff !important; }
+  .transaction-details-page > header,
+  .transaction-details-page .receipt-actions,
+  .transaction-details-page .receipt-help-row,
+  .transaction-details-page .support-form,
+  .transaction-details-page > .ghost-btn { display: none !important; }
+  .transaction-details-page { width: 100%; max-width: 100%; padding: 0; }
+  .transaction-details-page .paxi-receipt {
+    border: 1px solid #d9e1e9; border-radius: 0; box-shadow: none; color: #142b43;
+    break-inside: avoid;
+  }
+}
+@media (max-width: 640px) {
+  .home-command-centre .home-header { gap: 10px; }
+  .home-command-centre .home-header .header-actions { gap: 6px; }
+  .home-command-centre .home-header .header-actions > button,
+  .home-command-centre .home-header .header-actions > a { min-width: 39px; min-height: 39px; }
+  .transaction-details-page .paxi-receipt-hero { padding: 23px 16px 20px; }
+  .transaction-details-page .paxi-receipt-rows { padding-inline: 16px; }
+  .transaction-details-page .paxi-receipt-rows > div { gap: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-command-centre .home-transaction-row,
+  .home-command-centre .home-notification,
+  .history-page .unified-transaction-row,
+  .paxi-notification-item { transition: none; }
+}
