@@ -93,6 +93,12 @@
     white-space: nowrap !important;
   }
 
+  body.paxi-fintech-upgrade #root .bottom-nav.paxi-primary-nav .paxi-primary-link.active::before,
+  body.paxi-fintech-upgrade #root .bottom-nav.paxi-primary-nav .paxi-primary-link.active::after {
+    display: none !important;
+    content: none !important;
+  }
+
   body.paxi-fintech-upgrade #root .paxi-more-mobile {
     right: max(12px, env(safe-area-inset-right)) !important;
     bottom: calc(72px + env(safe-area-inset-bottom)) !important;
