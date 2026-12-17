@@ -1,7 +1,7 @@
 import {r as React,P as Brand} from './index-BGTc4pIb.r192.js';
 import {u as useBodyClass} from './useBodyClass-BR50YVct.r192.js';
 import {u as useNavigate} from './App-gbMQUM7z.r192.js';
-import Art from './FrontdoorArt.r192.js';
+import Art from './FrontdoorArt-v1180.js';
 const h=React.createElement;
 const steps=[
  {kind:'secure',eyebrow:'SECURE PAYMENTS',title:'Your money. Your say.',text:'Confirm payments with your transaction PIN.'},
