@@ -1,0 +1,89 @@
+/* PAXI 1.26.0 — premium support centre and help experience.
+   Presentation-only refinements for existing support components. */
+.support-page{
+  --support-ink:#142f3b;
+  --support-muted:#667b84;
+  --support-line:#e1e9ec;
+  --support-accent:#1557d5;
+  --support-soft:#f3f7fb;
+  max-width:900px;
+  padding:clamp(12px,2.5vw,24px) 0 calc(112px + env(safe-area-inset-bottom));
+}
+.support-page .page-intro{margin:8px 0 24px;max-width:650px}
+.support-page .page-intro .eyebrow{letter-spacing:1.8px;font-size:10px;font-weight:800;color:#527187}
+.support-page .page-intro h1{font-size:clamp(30px,6vw,40px);line-height:1.12;letter-spacing:-1.3px;color:var(--support-ink);margin:8px 0}
+.support-page .page-intro p{font-size:14px;line-height:1.65;color:var(--support-muted);max-width:440px}
+.support-page .support-status-card{padding:clamp(18px,3vw,24px);border:1px solid var(--support-line);border-radius:22px;background:linear-gradient(135deg,#fff 0%,#f6fafc 100%);box-shadow:0 8px 26px #16384908}
+.support-page .support-card-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px}
+.support-page .support-card-heading h2,.support-page .section-heading-row h2{font-size:19px;letter-spacing:-.45px;color:var(--support-ink);margin-top:4px}
+.support-page .support-status-list{display:grid;gap:0}
+.support-page .support-status-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0;border-top:1px solid var(--support-line)}
+.support-page .support-status-row>span:first-child{min-width:0;display:grid;gap:4px}
+.support-page .support-status-row strong{font-size:13px;color:#203c49}
+.support-page .support-status-row small{font-size:11px;line-height:1.5;color:var(--support-muted)}
+.support-page .status-label,.support-page .status-pill{white-space:nowrap;font-size:10px;font-weight:750;border-radius:999px;padding:7px 10px;background:#edf3f7;color:#496474}
+.support-page .status-operational,.support-page .status-operational.status-pill{background:#e8f6ef;color:#14704c}
+.support-page .status-degraded,.support-page .status-partial_outage,.support-page .status-major_outage{background:#fff3df;color:#87540b}
+.support-page .status-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:6px}
+.support-page .me-section{margin-top:30px}
+.support-page .section-heading-row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:0 0 14px}
+.support-page .section-heading-row .eyebrow{font-size:10px;letter-spacing:1.6px;font-weight:800;color:#66808c}
+.support-page .section-heading-row .section-caption{font-size:12px;line-height:1.6;color:var(--support-muted);margin-top:5px}
+.support-page .support-topic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.support-page .support-topic-card{min-width:0;padding:18px;border:1px solid var(--support-line);border-radius:18px;background:#fff;box-shadow:0 5px 18px #17394a08}
+.support-page .support-topic-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;font-size:15px;margin-bottom:13px}
+.support-page .support-topic-card h3{font-size:14px;line-height:1.35;color:var(--support-ink);margin-bottom:6px}
+.support-page .support-topic-card p{font-size:12px;line-height:1.65;color:var(--support-muted)}
+.support-page .support-contact-strip{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px;margin-top:22px;border:1px solid #d9e7f1;border-radius:18px;background:linear-gradient(115deg,#f1f7fd,#f8fbff)}
+.support-page .support-contact-strip>div{min-width:0}
+.support-page .support-contact-strip .eyebrow{display:block;font-size:9px;letter-spacing:1.6px;font-weight:800;color:#55748b;margin-bottom:6px}
+.support-page .support-contact-strip strong{font-size:16px;color:#17384a}
+.support-page .support-contact-strip p{font-size:12px;line-height:1.65;color:#617985;margin-top:5px}
+.support-page .support-contact-strip a{color:#1557d5;font-weight:700;text-decoration:none;overflow-wrap:anywhere}
+.support-page .support-contact-strip>i{flex:0 0 44px;width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:#e1edf9;color:#1a5ca0;font-size:18px}
+.support-page .support-form{padding:clamp(18px,3vw,24px);border:1px solid var(--support-line);border-radius:20px}
+.support-page .support-form .input-group{display:grid;gap:8px;margin-bottom:17px}
+.support-page .support-form .input-group>span{font-size:12px;font-weight:750;color:#294653}
+.support-page .support-form :is(input,select,textarea){width:100%;min-height:48px;padding:13px 14px;border:1px solid #d7e1e6;border-radius:12px;background:#fbfdfe;color:#1b3541;font:inherit;font-size:14px;box-shadow:none}
+.support-page .support-form textarea{min-height:132px;resize:vertical;line-height:1.55}
+.support-page .support-form :is(input,select,textarea):focus{outline:none;border-color:#3979cf;box-shadow:0 0 0 3px #3979cf18;background:#fff}
+.support-page .support-form .main-btn{min-height:50px;border-radius:13px;font-size:14px;letter-spacing:.1px;margin-top:3px}
+.support-page .support-form-note{display:flex;align-items:flex-start;gap:7px;color:#687e88;margin-top:13px}
+.support-page .activity-card{padding:4px 16px;border:1px solid var(--support-line);border-radius:18px;overflow:hidden}
+.support-page .activity-row{display:flex;align-items:center;gap:12px;width:100%;min-height:68px;padding:12px 2px;border:0;border-bottom:1px solid #edf1f3;background:transparent;text-align:left;color:inherit}
+.support-page .activity-row:last-child{border-bottom:0}
+.support-page .activity-row .activity-icon{flex:0 0 38px;width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:#edf4f8;color:#35647d}
+.support-page .activity-copy{flex:1;min-width:0;display:grid;gap:5px}
+.support-page .activity-copy strong{font-size:12px;line-height:1.45;color:#213e4b;overflow-wrap:anywhere}
+.support-page .activity-copy small{font-size:10px;line-height:1.5;color:#71838c}
+.support-page .activity-row>.fa-chevron-right{font-size:11px;color:#8b9ba2}
+.support-page .support-muted{font-size:12px;line-height:1.7;color:var(--support-muted);padding:16px 4px}
+.support-page .text-link{color:#1557d5;font-weight:750}
+.support-page :is(button,a,input,select,textarea):focus-visible{outline:3px solid #5b91df;outline-offset:3px}
+.support-page :is(button,a){touch-action:manipulation}
+.support-page button:disabled{opacity:.58;cursor:not-allowed}
+@media(max-width:560px){
+  .support-page{padding-inline:0}
+  .support-page .support-topic-grid{grid-template-columns:1fr;gap:10px}
+  .support-page .support-topic-card{padding:16px;display:grid;grid-template-columns:38px minmax(0,1fr);column-gap:12px;align-items:start}
+  .support-page .support-topic-icon{grid-row:span 2;margin:0}
+  .support-page .support-topic-card h3{margin:1px 0 4px}
+  .support-page .support-topic-card p{grid-column:2}
+  .support-page .support-status-card{padding:17px}
+  .support-page .support-status-row{align-items:flex-start}
+  .support-page .support-contact-strip{padding:17px}
+  .support-page .support-contact-strip>i{flex-basis:40px;width:40px;height:40px}
+  .support-page .activity-card{padding-inline:12px}
+}
+@media(prefers-color-scheme:dark){
+  .support-page{--support-ink:#e5eef4;--support-muted:#9babb5;--support-line:#2a3c49;color:var(--support-ink)}
+  .support-page .page-intro h1,.support-page .support-card-heading h2,.support-page .section-heading-row h2,.support-page .support-topic-card h3,.support-page .support-contact-strip strong,.support-page .support-status-row strong,.support-page .activity-copy strong{color:#e5eef4}
+  .support-page .support-status-card,.support-page .support-topic-card,.support-page .support-form,.support-page .activity-card{background:#14232d;border-color:#2a3c49}
+  .support-page .support-contact-strip{background:#172c3a;border-color:#30485a}
+  .support-page .support-contact-strip p,.support-page .support-topic-card p,.support-page .support-status-row small,.support-page .activity-copy small{color:#a7b6bf}
+  .support-page .support-form :is(input,select,textarea){background:#101e27;border-color:#354a56;color:#e5eef4}
+  .support-page .support-form :is(input,select,textarea):focus{background:#14232d}
+  .support-page .activity-row{border-bottom-color:#293b46}
+  .support-page .activity-row .activity-icon{background:#203746;color:#a6c9e5}
+}
+@media(prefers-reduced-motion:reduce){.support-page *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
