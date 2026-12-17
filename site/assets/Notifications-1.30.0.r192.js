@@ -1,4 +1,4 @@
-import {r as React,j as jsx} from './index-BGTc4pIb.r192.js';
+import {r as React} from './index-BGTc4pIb.r192.js';
 import {b as useToast,B as Header,as as listNotifications,ay as markNotificationRead} from './App-gbMQUM7z.r192.js';
 
 const h=React.createElement;
@@ -116,7 +116,7 @@ export default function Notifications(){
         h('span',null),h('div',null,h('i',null),h('i',null),h('i',null))
       ))
     ):error?h('section',{className:'notifications-state notifications-error',role:'alert'},
-      h('span',{className:'notifications-state-icon'},h('i',{className:'fas fa-cloud-exclamation','aria-hidden':'true'})),
+      h('span',{className:'notifications-state-icon'},h('i',{className:'fas fa-circle-exclamation','aria-hidden':'true'})),
       h('h2',null,'We couldn’t load your updates'),
       h('p',null,error),
       h('button',{type:'button',className:'main-btn',onClick:()=>load(0,false)},'Try again')
