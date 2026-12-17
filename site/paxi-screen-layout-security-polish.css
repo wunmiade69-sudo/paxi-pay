@@ -1,0 +1,140 @@
+/* PAXI screen-layout correction — dashboard rhythm, navigation, MFA and guide.
+   Presentation-only: existing routes, data and account-security actions are unchanged. */
+:root{--paxi-layout-ink:#172f45;--paxi-layout-muted:#718294;--paxi-layout-line:#e4ebf2;--paxi-layout-surface:#fff;--paxi-layout-canvas:#f5f8fc}
+body.theme-dark{--paxi-layout-ink:#edf4fc;--paxi-layout-muted:#a9b8ca;--paxi-layout-line:#2b4057;--paxi-layout-surface:#13253a;--paxi-layout-canvas:#091626}
+
+/* Dashboard: one consistent vertical rhythm, then a balanced two-column lower area. */
+#root .home-command-centre{width:min(100%,1040px)!important;max-width:1040px!important;margin-inline:auto!important;padding:18px 0 calc(88px + env(safe-area-inset-bottom))!important;display:flex!important;flex-direction:column!important;gap:14px!important}
+#root .home-command-centre .home-header{margin:0!important;align-items:center!important;gap:12px!important}
+#root .home-command-centre .home-header h1{font-size:clamp(23px,4vw,30px)!important;line-height:1.15!important}
+#root .home-command-centre .home-status-banner{margin:0!important}
+#root .home-command-centre .home-balance-layout{margin:0!important;border-radius:20px!important;box-shadow:0 12px 28px rgba(13,46,88,.12)!important}
+#root .home-command-centre .home-balance-primary{min-height:0!important;padding:19px 20px 17px!important}
+#root .home-command-centre .home-total-balance{margin:13px 0 5px!important;font-size:clamp(29px,7vw,38px)!important;line-height:1.1!important}
+#root .home-command-centre .home-balance-secondary>div{padding:12px 16px!important;gap:4px!important}
+#root .home-command-centre .home-balance-secondary strong{font-size:14px!important}
+#root .home-command-centre .home-section{margin:0!important;min-width:0!important}
+#root .home-command-centre .home-section-heading{margin:0 0 10px!important;align-items:center!important}
+#root .home-command-centre .home-section-heading h2{font-size:16px!important}
+#root .home-command-centre .paxi-home-actions{padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+#root .home-command-centre .home-action-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important}
+#root .home-command-centre .home-action{min-width:0!important;min-height:76px!important;display:flex!important;flex-direction:column!important;justify-content:center!important;gap:7px!important;padding:9px 4px!important;border:1px solid var(--paxi-layout-line)!important;border-radius:15px!important;background:var(--paxi-layout-surface)!important;text-align:center!important;box-shadow:0 3px 12px rgba(18,47,72,.035)!important}
+#root .home-command-centre .home-action-icon{width:34px!important;height:34px!important;flex-basis:34px!important;border-radius:11px!important;font-size:14px!important}
+#root .home-command-centre .home-action>span:last-child{min-width:0!important}
+#root .home-command-centre .home-action strong{font-size:11px!important;line-height:1.25!important;overflow-wrap:anywhere}
+#root .home-command-centre .home-action small{display:none!important}
+#root .home-command-centre .home-services{margin:0!important;padding:15px!important;border:1px solid var(--paxi-layout-line)!important;border-radius:18px!important;background:var(--paxi-layout-surface)!important;box-shadow:0 4px 16px rgba(18,47,72,.035)!important}
+#root .home-command-centre .home-services-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px!important}
+#root .home-command-centre .home-services-grid button{min-width:0!important;min-height:66px!important;padding:8px 3px!important;gap:5px!important;border-radius:12px!important;font-size:10px!important;line-height:1.25!important}
+#root .home-command-centre .home-services-grid i{width:34px!important;height:34px!important;border-radius:11px!important;font-size:14px!important}
+#root .home-command-centre .home-insight-strip{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;margin:0!important;padding:0!important;border:0!important}
+#root .home-command-centre .home-insight-strip>div{min-width:0!important;min-height:68px!important;display:grid!important;align-content:center!important;gap:4px!important;padding:11px!important;border:1px solid var(--paxi-layout-line)!important;border-radius:15px!important;background:var(--paxi-layout-surface)!important;box-shadow:none!important}
+#root .home-command-centre .home-insight-strip .eyebrow{font-size:8px!important;letter-spacing:1px!important}
+#root .home-command-centre .home-insight-strip strong{font-size:clamp(12px,2vw,16px)!important;line-height:1.2!important;overflow-wrap:anywhere}
+#root .home-command-centre .home-insight-strip small{font-size:10px!important;line-height:1.3!important}
+#root .home-command-centre .home-content-grid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))!important;align-items:start!important;gap:12px!important;margin:0!important}
+#root .home-command-centre .home-content-grid>.home-section{min-width:0!important;margin:0!important;padding:15px!important;border:1px solid var(--paxi-layout-line)!important;border-radius:18px!important;background:var(--paxi-layout-surface)!important;box-shadow:0 4px 16px rgba(18,47,72,.035)!important}
+#root .home-command-centre .home-section-lined{padding:15px!important}
+#root .home-command-centre .home-transaction-row{min-height:58px!important;padding:9px 2px!important;gap:10px!important}
+#root .home-command-centre .home-transaction-row strong{font-size:12px!important}
+#root .home-command-centre .home-transaction-row small{font-size:10px!important}
+#root .home-command-centre .home-transaction-row b{font-size:11px!important}
+#root .home-command-centre .home-notification{min-height:58px!important;padding:10px 4px!important;gap:9px!important}
+#root .home-command-centre .home-notification strong{font-size:11px!important}
+#root .home-command-centre .home-notification small{font-size:10px!important;white-space:normal!important;line-height:1.4!important}
+#root .home-command-centre .home-notification time{font-size:9px!important;white-space:nowrap!important}
+body.theme-dark #root .home-command-centre .home-action,body.theme-dark #root .home-command-centre .home-services,body.theme-dark #root .home-command-centre .home-insight-strip>div,body.theme-dark #root .home-command-centre .home-content-grid>.home-section{background:var(--paxi-layout-surface)!important;border-color:var(--paxi-layout-line)!important}
+@media(max-width:959px){
+  #root .home-command-centre{gap:12px!important;padding-top:14px!important}
+  #root .home-command-centre .home-content-grid{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+  #root .home-command-centre .home-content-grid>.home-section{padding:14px!important}
+  #root .home-command-centre .home-insight-strip{gap:7px!important}
+  #root .home-command-centre .home-insight-strip>div{min-height:64px!important;padding:9px!important}
+  body #root .bottom-nav.paxi-primary-nav{min-height:58px!important;height:auto!important;left:0!important;right:0!important;bottom:0!important;padding:4px 8px max(4px,env(safe-area-inset-bottom))!important;border-radius:15px 15px 0 0!important;border-bottom:0!important;box-shadow:0 -5px 18px rgba(15,35,60,.08)!important;background:var(--app-surface,var(--paxi-layout-surface))!important}
+  body #root .bottom-nav-items.paxi-primary-items{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:2px!important}
+  body #root .bottom-nav .paxi-primary-link{min-height:46px!important;gap:3px!important;padding:4px 2px!important;border-radius:10px!important}
+  body #root .bottom-nav .paxi-primary-link i{font-size:17px!important}
+  body #root .bottom-nav .paxi-primary-link span{font-size:10px!important;line-height:1.15!important}
+  body #root .page-wrap{padding-bottom:82px!important}
+  body #root .home-command-centre{padding-bottom:84px!important}
+}
+@media(max-width:390px){
+  #root .home-command-centre .home-action-grid{gap:5px!important}
+  #root .home-command-centre .home-action{min-height:70px!important;padding:7px 2px!important}
+  #root .home-command-centre .home-action-icon{width:31px!important;height:31px!important;flex-basis:31px!important}
+  #root .home-command-centre .home-action strong{font-size:10px!important}
+  #root .home-command-centre .home-services{padding:12px!important}
+  #root .home-command-centre .home-services-grid{gap:2px!important}
+  #root .home-command-centre .home-services-grid button{font-size:9px!important}
+  #root .home-command-centre .home-insight-strip{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+
+/* Two-factor security: a clear, compact security panel instead of the legacy oversized auth layout. */
+body.auth-bg #root .mfa-security-screen{width:min(100%,620px)!important;max-width:620px!important;margin:0 auto!important;padding:22px 18px calc(36px + env(safe-area-inset-bottom))!important;color:#18334a}
+body.auth-bg #root .mfa-security-screen .auth-top{margin:0 0 14px!important;padding:22px 18px 20px!important;text-align:left!important;border:1px solid rgba(177,205,242,.22)!important;border-radius:22px!important;background:linear-gradient(135deg,#102d50 0%,#164779 62%,#1d5a91 100%)!important;box-shadow:0 14px 30px rgba(8,36,69,.18)!important}
+body.auth-bg #root .mfa-security-screen .auth-icon{width:50px!important;height:50px!important;margin:0 0 14px!important;border-radius:15px!important;background:rgba(255,255,255,.13)!important;border:1px solid rgba(255,255,255,.18)!important;box-shadow:none!important;font-size:20px!important}
+body.auth-bg #root .mfa-security-screen .auth-top .eyebrow{font-size:9px!important;letter-spacing:1.6px!important;color:#b9d5f5!important}
+body.auth-bg #root .mfa-security-screen .auth-top h1{margin:7px 0!important;color:#fff!important;font-size:clamp(23px,5vw,29px)!important;line-height:1.15!important;letter-spacing:-.8px!important}
+body.auth-bg #root .mfa-security-screen .auth-top p{max-width:45ch!important;margin:0!important;color:#d3e4f5!important;font-size:12px!important;line-height:1.6!important}
+body.auth-bg #root .mfa-security-screen .auth-card{min-height:0!important;padding:20px!important;border:1px solid #dce6ef!important;border-radius:20px!important;background:#fff!important;box-shadow:0 12px 30px rgba(10,37,63,.08)!important}
+body.auth-bg #root .mfa-security-screen .auth-card>h2{margin:0 0 12px!important;color:#18364d!important;font-size:18px!important;letter-spacing:-.3px!important}
+body.auth-bg #root .mfa-security-screen .auth-card>p{color:#64798b!important;font-size:12px!important;line-height:1.65!important}
+body.auth-bg #root .mfa-security-screen .toggle-row{display:flex!important;align-items:center!important;gap:12px!important;margin:10px 0!important;padding:13px!important;border:1px solid #e0e9f0!important;border-radius:14px!important;background:#f8fbfd!important}
+body.auth-bg #root .mfa-security-screen .toggle-row .toggle-label{min-width:0!important;flex:1!important}
+body.auth-bg #root .mfa-security-screen .toggle-row .toggle-label strong{font-size:12px!important;color:#1e3a50!important}
+body.auth-bg #root .mfa-security-screen .toggle-row .toggle-label span{font-size:10px!important;color:#718395!important}
+body.auth-bg #root .mfa-security-screen .toggle-row .ghost-btn{width:auto!important;min-width:86px!important;min-height:40px!important;padding:8px 11px!important;border-radius:10px!important;background:#fff!important;font-size:11px!important}
+body.auth-bg #root .mfa-security-screen .auth-card>.main-btn,body.auth-bg #root .mfa-security-screen .auth-card>.ghost-btn{min-height:46px!important;margin-top:10px!important;border-radius:12px!important;font-size:13px!important}
+body.auth-bg #root .mfa-security-screen .mfa-recovery-panel{margin-top:18px!important;padding:16px!important;border:1px solid #dce8f5!important;border-radius:15px!important;background:#f4f8fd!important}
+body.auth-bg #root .mfa-security-screen .mfa-recovery-panel h2{margin:0 0 7px!important;color:#234a6b!important;font-size:15px!important}
+body.auth-bg #root .mfa-security-screen .mfa-recovery-panel p{font-size:11px!important;line-height:1.6!important;color:#647b8e!important}
+body.auth-bg #root .mfa-security-screen .mfa-setup-grid{gap:10px!important}
+body.auth-bg #root .mfa-security-screen .mfa-qr-panel,body.auth-bg #root .mfa-security-screen .mfa-secret-panel{border-color:#dce7f0!important;border-radius:15px!important;background:#f7fafc!important}
+body.auth-bg #root .mfa-security-screen .mfa-secret-value{font-size:12px!important}
+body.auth-bg #root .mfa-security-screen .input-group{color:#29475d!important;font-size:11px!important}
+body.auth-bg #root .mfa-security-screen .input-group :is(input,select){min-height:48px!important;border:1px solid #cfdae5!important;border-radius:11px!important;background:#f8fbfe!important;color:#17364e!important}
+body.auth-bg #root .mfa-security-screen #mfa-code{font-size:23px!important;letter-spacing:.28em!important}
+body.auth-bg #root .mfa-security-screen .auth-safety-note{padding:11px 13px!important;border-radius:12px!important;background:#fff8e9!important;color:#795a22!important;font-size:11px!important}
+@media(max-width:520px){
+ body.auth-bg #root .mfa-security-screen{padding:16px 12px 28px!important}
+ body.auth-bg #root .mfa-security-screen .auth-top{padding:18px 16px!important;border-radius:18px!important}
+ body.auth-bg #root .mfa-security-screen .auth-card{padding:16px!important;border-radius:17px!important}
+ body.auth-bg #root .mfa-security-screen .toggle-row{align-items:center!important}
+ body.auth-bg #root .mfa-security-screen .toggle-row .ghost-btn{min-width:76px!important}
+}
+
+/* Guide: compact, scannable accordion rather than oversized default details blocks. */
+#root .app-guide-page{width:min(100%,780px)!important;max-width:780px!important;margin:0 auto!important;padding:16px 0 calc(90px + env(safe-area-inset-bottom))!important}
+#root .app-guide-page .page-intro{margin:8px 0 16px!important;padding:0!important}
+#root .app-guide-page .page-intro h1{font-size:clamp(25px,5vw,32px)!important;line-height:1.15!important;letter-spacing:-.8px!important}
+#root .app-guide-page .page-intro p{font-size:12px!important;line-height:1.55!important}
+#root .app-guide-page .guide-search{display:grid!important;gap:6px!important;margin:0 0 13px!important;color:#50677b!important;font-size:11px!important;font-weight:700!important}
+#root .app-guide-page .guide-search input{width:100%!important;min-height:44px!important;padding:10px 13px!important;border:1px solid #dbe5ed!important;border-radius:12px!important;background:#fff!important;font-size:14px!important}
+#root .app-guide-page .guide-topic{margin:0 0 9px!important;padding:0!important;overflow:hidden!important;border:1px solid #e1e9ef!important;border-radius:15px!important;background:#fff!important;box-shadow:0 3px 12px rgba(20,48,70,.035)!important}
+#root .app-guide-page .guide-topic>summary{display:flex!important;align-items:center!important;gap:11px!important;min-height:54px!important;padding:12px 14px!important;list-style:none!important;color:#203c51!important;font-size:12px!important;font-weight:750!important;line-height:1.35!important;cursor:pointer!important}
+#root .app-guide-page .guide-topic>summary::-webkit-details-marker{display:none!important}
+#root .app-guide-page .guide-topic>summary i{display:grid!important;place-items:center!important;flex:0 0 32px!important;width:32px!important;height:32px!important;border-radius:10px!important;background:#edf4fc!important;color:#2867a4!important;font-size:13px!important}
+#root .app-guide-page .guide-topic[open]>summary{border-bottom:1px solid #e8eef3!important;background:#f8fbfe!important}
+#root .app-guide-page .guide-topic-body{display:grid!important;gap:13px!important;padding:14px 15px 16px!important}
+#root .app-guide-page .guide-topic-body section{margin:0!important;padding:0!important}
+#root .app-guide-page .guide-topic-body h3{margin:0 0 4px!important;color:#23455e!important;font-size:11px!important;font-weight:800!important}
+#root .app-guide-page .guide-topic-body p{margin:0!important;color:#617689!important;font-size:11px!important;line-height:1.65!important}
+#root .app-guide-page .guide-rules{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;margin-top:9px!important}
+#root .app-guide-page .guide-rules>div{min-width:0!important;padding:9px!important;border:1px solid #e5edf3!important;border-radius:10px!important;background:#f8fbfd!important}
+#root .app-guide-page .guide-rules dt{font-size:9px!important;color:#72869a!important}
+#root .app-guide-page .guide-rules dd{margin:3px 0 0!important;font-size:11px!important;font-weight:750!important;color:#27455c!important;overflow-wrap:anywhere}
+#root .app-guide-page>.main-btn{min-height:46px!important;margin-top:8px!important;border-radius:12px!important;font-size:13px!important}
+body.theme-dark #root .app-guide-page .guide-topic{background:#13253a!important;border-color:#2b4057!important}
+body.theme-dark #root .app-guide-page .guide-topic>summary{color:#e7f0fa!important}
+body.theme-dark #root .app-guide-page .guide-topic[open]>summary{background:#182d43!important;border-color:#2b4057!important}
+body.theme-dark #root .app-guide-page .guide-topic-body h3{color:#c5dcf2!important}
+body.theme-dark #root .app-guide-page .guide-topic-body p{color:#a9bacb!important}
+body.theme-dark #root .app-guide-page .guide-rules>div{background:#172c42!important;border-color:#2b4057!important}
+body.theme-dark #root .app-guide-page .guide-rules dd{color:#e0ebf6!important}
+body.theme-dark #root .app-guide-page .guide-search input{background:#13253a!important;border-color:#2b4057!important;color:#edf4fc!important}
+@media(max-width:520px){
+ #root .app-guide-page{padding-top:12px!important}
+ #root .app-guide-page .guide-topic>summary{min-height:50px!important;padding:10px 11px!important}
+ #root .app-guide-page .guide-topic-body{gap:11px!important;padding:12px!important}
+}
+@media(prefers-reduced-motion:reduce){#root .home-command-centre *,#root .mfa-security-screen *,#root .app-guide-page *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
