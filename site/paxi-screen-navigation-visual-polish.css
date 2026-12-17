@@ -884,3 +884,132 @@ body.theme-dark.paxi-fintech-upgrade #root .paxi-more-trigger {
   }
   body.paxi-fintech-upgrade #root .paxi-more-mobile > i { font-size: 19px; }
 }
+
+
+/* PAXI 1.31.0 — lighter Account Centre typography and crisp More navigation. */
+body.paxi-fintech-upgrade #root .me-page,
+body.paxi-fintech-upgrade #root .me-page * {
+  font-synthesis: none;
+}
+body.paxi-fintech-upgrade #root .me-page .paxi-page-header h2 {
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  letter-spacing: -.015em !important;
+}
+body.paxi-fintech-upgrade #root .me-page .me-identity .eyebrow {
+  font-size: 9px !important;
+  font-weight: 650 !important;
+  letter-spacing: .12em !important;
+}
+body.paxi-fintech-upgrade #root .me-page .me-identity h1 {
+  font-size: clamp(17px, 3.8vw, 21px) !important;
+  font-weight: 600 !important;
+  letter-spacing: -.025em !important;
+  line-height: 1.25 !important;
+}
+body.paxi-fintech-upgrade #root .me-page .me-identity p {
+  font-size: 11px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+}
+body.paxi-fintech-upgrade #root .me-page .me-tier-line > span {
+  font-size: 11px !important;
+  font-weight: 550 !important;
+}
+body.paxi-fintech-upgrade #root .me-page .me-tier-line button {
+  font-weight: 600 !important;
+}
+body.paxi-fintech-upgrade #root .me-page .me-account-card .eyebrow {
+  font-weight: 600 !important;
+}
+body.paxi-fintech-upgrade #root .me-page .me-account-card h2 {
+  font-size: 18px !important;
+  font-weight: 650 !important;
+  letter-spacing: .035em !important;
+}
+body.paxi-fintech-upgrade #root .me-page .me-account-card p {
+  font-weight: 400 !important;
+}
+body.paxi-fintech-upgrade #root .me-page .me-group-heading h2 {
+  font-size: 9px !important;
+  font-weight: 650 !important;
+  letter-spacing: .12em !important;
+}
+body.paxi-fintech-upgrade #root .me-page .me-group-heading > span {
+  font-weight: 550 !important;
+}
+body.paxi-fintech-upgrade #root .me-page .me-row-copy strong {
+  font-size: 12px !important;
+  font-weight: 550 !important;
+  letter-spacing: -.005em !important;
+}
+body.paxi-fintech-upgrade #root .me-page .me-row-copy small {
+  font-size: 10px !important;
+  font-weight: 400 !important;
+}
+body.paxi-fintech-upgrade #root .me-page .me-row-chevron {
+  font-weight: 400 !important;
+}
+body.paxi-fintech-upgrade #root .me-page .me-safety-note {
+  font-weight: 400 !important;
+}
+body.paxi-fintech-upgrade #root .me-page .me-status {
+  font-size: 9px !important;
+  font-weight: 550 !important;
+}
+body.paxi-fintech-upgrade #root .paxi-more-trigger {
+  font-weight: 600 !important;
+  letter-spacing: -.01em;
+}
+body.paxi-fintech-upgrade #root .paxi-more-trigger .paxi-more-icon {
+  display: block;
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  overflow: visible;
+  color: currentColor;
+  stroke: none;
+}
+body.paxi-fintech-upgrade #root .paxi-more-trigger.paxi-more-mobile .paxi-more-icon {
+  width: 23px;
+  height: 23px;
+}
+body.paxi-fintech-upgrade #root .paxi-secondary-panel {
+  border: 1px solid var(--paxi-me-line, #e1e9f1);
+  background: var(--paxi-me-surface, #fff);
+  box-shadow: 0 24px 70px rgba(10, 29, 52, .22);
+}
+body.paxi-fintech-upgrade #root .paxi-secondary-header h2 {
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -.025em;
+}
+body.paxi-fintech-upgrade #root .paxi-secondary-description {
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.55;
+}
+body.paxi-fintech-upgrade #root .paxi-secondary-groups > section > h3 {
+  font-size: 9px;
+  font-weight: 650;
+  letter-spacing: .13em;
+}
+body.paxi-fintech-upgrade #root .paxi-secondary-link {
+  min-height: 52px;
+  font-size: 12px;
+  font-weight: 550;
+  letter-spacing: -.005em;
+}
+body.paxi-fintech-upgrade #root .paxi-secondary-link > i:first-child {
+  width: 20px;
+  min-width: 20px;
+  font-size: 15px;
+}
+body.theme-dark.paxi-fintech-upgrade #root .paxi-secondary-panel {
+  border-color: var(--paxi-me-line);
+  background: var(--paxi-me-surface);
+}
+@media (max-width: 420px) {
+  body.paxi-fintech-upgrade #root .me-page .me-identity h1 { font-size: 17px !important; }
+  body.paxi-fintech-upgrade #root .me-page .me-account-card h2 { font-size: 16px !important; }
+}
