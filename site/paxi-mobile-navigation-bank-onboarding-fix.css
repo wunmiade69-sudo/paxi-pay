@@ -1,0 +1,392 @@
+/* PAXI 1.29.0 — mobile navigation, bank sheet and onboarding regression fixes.
+   This is the final responsive layer. It deliberately resets legacy desktop nav rules
+   on phones instead of stacking additional partial overrides. */
+
+/* Mobile primary navigation: four real grid columns, one row, safe-area aware. */
+@media (max-width: 959px) {
+  body.paxi-fintech-upgrade #root .bottom-nav.paxi-primary-nav {
+    position: fixed !important;
+    top: auto !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    min-height: 64px !important;
+    height: auto !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: stretch !important;
+    justify-content: center !important;
+    gap: 0 !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    padding: 5px max(8px, env(safe-area-inset-right))
+      max(5px, env(safe-area-inset-bottom))
+      max(8px, env(safe-area-inset-left)) !important;
+    overflow: visible !important;
+    border-radius: 18px 18px 0 0 !important;
+    border-bottom: 0 !important;
+    z-index: 120 !important;
+    background: var(--paxi-surface, var(--p2-surface, #fff)) !important;
+    color: var(--paxi-ink, var(--p2-ink, #172b45)) !important;
+  }
+
+  body.paxi-fintech-upgrade #root .bottom-nav.paxi-primary-nav .bottom-nav-brand,
+  body.paxi-fintech-upgrade #root .bottom-nav.paxi-primary-nav .paxi-more-desktop {
+    display: none !important;
+  }
+
+  body.paxi-fintech-upgrade #root .bottom-nav-items.paxi-primary-items {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    grid-auto-flow: column !important;
+    grid-auto-columns: minmax(0, 1fr) !important;
+    align-items: stretch !important;
+    justify-content: stretch !important;
+    flex: 1 1 auto !important;
+    flex-direction: initial !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    gap: 4px !important;
+    margin: 0 !important;
+  }
+
+  body.paxi-fintech-upgrade #root .bottom-nav.paxi-primary-nav .paxi-primary-link {
+    position: relative !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 50px !important;
+    height: 100% !important;
+    gap: 3px !important;
+    margin: 0 !important;
+    padding: 4px 2px !important;
+    border-radius: 12px !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    line-height: 1.1 !important;
+    box-sizing: border-box !important;
+  }
+
+  body.paxi-fintech-upgrade #root .bottom-nav.paxi-primary-nav .paxi-primary-link i {
+    display: block !important;
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+    font-size: 16px !important;
+    line-height: 1 !important;
+  }
+
+  body.paxi-fintech-upgrade #root .bottom-nav.paxi-primary-nav .paxi-primary-link span {
+    display: block !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    font-size: 10px !important;
+    font-weight: 650 !important;
+    line-height: 1.15 !important;
+    white-space: nowrap !important;
+  }
+
+  body.paxi-fintech-upgrade #root .paxi-more-mobile {
+    right: max(12px, env(safe-area-inset-right)) !important;
+    bottom: calc(72px + env(safe-area-inset-bottom)) !important;
+    z-index: 121 !important;
+  }
+
+  body.paxi-fintech-upgrade #root .page-wrap {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom)) !important;
+  }
+
+  body.paxi-fintech-upgrade #root .home-command-centre {
+    padding-bottom: calc(90px + env(safe-area-inset-bottom)) !important;
+  }
+}
+
+/* Keep the existing desktop sidebar layout; only normalize its row spacing. */
+@media (min-width: 960px) {
+  body.paxi-fintech-upgrade #root .bottom-nav.paxi-primary-nav {
+    flex-direction: column !important;
+  }
+}
+
+/* Bank picker: keep the sheet in the visible viewport and the results as the
+   only scrolling region. Search focus must not scroll the underlying page. */
+body.paxi-fintech-upgrade #root .bank-picker-backdrop {
+  position: fixed !important;
+  right: 0 !important;
+  bottom: auto !important;
+  left: 0 !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: flex-end !important;
+  padding: 8px 0 max(8px, env(safe-area-inset-bottom)) !important;
+  overflow: hidden !important;
+  overscroll-behavior: contain !important;
+}
+
+body.paxi-fintech-upgrade #root .bank-picker-panel {
+  display: flex !important;
+  flex: 0 1 auto !important;
+  flex-direction: column !important;
+  width: min(100%, 560px) !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  overscroll-behavior: contain !important;
+}
+
+body.paxi-fintech-upgrade #root .bank-picker-panel > header,
+body.paxi-fintech-upgrade #root .bank-picker-panel .bank-search-field,
+body.paxi-fintech-upgrade #root .bank-picker-panel .bank-result-count {
+  flex: 0 0 auto !important;
+}
+
+body.paxi-fintech-upgrade #root .bank-picker-panel .bank-picker-results {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  overscroll-behavior: contain !important;
+}
+
+body.paxi-fintech-upgrade #root .bank-picker-panel .bank-picker-option {
+  display: flex !important;
+  align-items: center !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 52px !important;
+  box-sizing: border-box !important;
+}
+
+/* Onboarding: use a contained illustration, not the oversized mock-phone preview.
+   Header, copy, progress and actions share a single dynamic-height viewport. */
+html,
+body.frontdoor-body {
+  min-height: 100% !important;
+  overscroll-behavior-y: contain;
+}
+
+body.frontdoor-body:has(.onboarding-screen) {
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+body.frontdoor-body .frontdoor-shell.onboarding-screen {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  max-width: 560px !important;
+  height: 100svh !important;
+  height: 100dvh !important;
+  min-height: 100svh !important;
+  min-height: 100dvh !important;
+  max-height: 100svh !important;
+  max-height: 100dvh !important;
+  margin: 0 auto !important;
+  padding: max(7px, env(safe-area-inset-top)) 16px
+    max(7px, env(safe-area-inset-bottom)) !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+  gap: 0 !important;
+}
+
+body.frontdoor-body .onboarding-screen .frontdoor-header {
+  display: flex !important;
+  flex: 0 0 40px !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  min-height: 40px !important;
+  height: 40px !important;
+  margin: 0 auto !important;
+}
+
+body.frontdoor-body .onboarding-screen .frontdoor-brand {
+  font-size: 15px !important;
+  font-weight: 700 !important;
+}
+
+body.frontdoor-body .onboarding-screen .frontdoor-brand .frontdoor-mark {
+  width: 32px !important;
+  height: 32px !important;
+}
+
+body.frontdoor-body .onboarding-screen .frontdoor-skip {
+  min-height: 36px !important;
+  height: 36px !important;
+  padding: 0 13px !important;
+  font-size: 12px !important;
+}
+
+body.frontdoor-body .onboarding-screen .onboarding-panel {
+  display: flex !important;
+  flex: 1 1 0 !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  width: 100% !important;
+  max-width: 460px !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  margin: 0 auto !important;
+  padding: 7px 0 !important;
+  overflow: visible !important;
+  box-sizing: border-box !important;
+}
+
+body.frontdoor-body .onboarding-screen .onboarding-panel .paxi-hero-art {
+  position: relative !important;
+  display: grid !important;
+  flex: 0 1 auto !important;
+  place-items: center !important;
+  width: min(100%, 310px) !important;
+  height: auto !important;
+  aspect-ratio: 340 / 290 !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-height: min(30dvh, 220px) !important;
+  margin: 0 auto 12px !important;
+  padding: 7px !important;
+  box-sizing: border-box !important;
+  overflow: visible !important;
+  border-radius: 19px !important;
+}
+
+body.frontdoor-body .onboarding-screen .onboarding-panel .paxi-hero-art svg {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 300px !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+}
+
+body.frontdoor-body .onboarding-screen .onboarding-panel > .eyebrow {
+  flex: 0 0 auto !important;
+  margin: 0 0 7px !important;
+  font-size: 9px !important;
+  line-height: 1.2 !important;
+}
+
+body.frontdoor-body .onboarding-screen .onboarding-panel h1 {
+  flex: 0 0 auto !important;
+  max-width: 19ch !important;
+  margin: 0 0 7px !important;
+  font-size: clamp(24px, 6.5vw, 32px) !important;
+  line-height: 1.08 !important;
+  letter-spacing: -.045em !important;
+  font-weight: 730 !important;
+  text-wrap: balance !important;
+}
+
+body.frontdoor-body .onboarding-screen .onboarding-panel p {
+  flex: 0 0 auto !important;
+  max-width: 38ch !important;
+  margin: 0 !important;
+  font-size: clamp(12px, 3.2vw, 14px) !important;
+  line-height: 1.45 !important;
+}
+
+body.frontdoor-body .onboarding-screen .onboarding-footer {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  max-width: 460px !important;
+  margin: 0 auto !important;
+  padding: 7px 0 max(2px, env(safe-area-inset-bottom)) !important;
+  gap: 6px !important;
+  box-sizing: border-box !important;
+}
+
+body.frontdoor-body .onboarding-screen .onboarding-progress {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  margin: 0 0 4px !important;
+}
+
+body.frontdoor-body .onboarding-screen .onboarding-progress button {
+  width: 7px !important;
+  height: 7px !important;
+  min-width: 7px !important;
+  min-height: 7px !important;
+}
+
+body.frontdoor-body .onboarding-screen .onboarding-progress button.active {
+  width: 21px !important;
+}
+
+body.frontdoor-body .onboarding-screen .onboarding-footer > .main-btn {
+  min-height: 44px !important;
+  height: 44px !important;
+  margin: 0 !important;
+  border-radius: 12px !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+}
+
+body.frontdoor-body .onboarding-screen .onboarding-footer > .ghost-btn {
+  min-height: 36px !important;
+  height: 36px !important;
+  font-size: 12px !important;
+}
+
+@media (max-height: 650px) {
+  body.frontdoor-body .onboarding-screen .onboarding-panel .paxi-hero-art {
+    max-height: min(23dvh, 155px) !important;
+    margin-bottom: 8px !important;
+  }
+
+  body.frontdoor-body .onboarding-screen .onboarding-panel h1 {
+    font-size: clamp(22px, 5.8vw, 28px) !important;
+  }
+
+  body.frontdoor-body .onboarding-screen .onboarding-footer {
+    padding-top: 4px !important;
+    gap: 4px !important;
+  }
+
+  body.frontdoor-body .onboarding-screen .onboarding-footer > .main-btn {
+    min-height: 40px !important;
+    height: 40px !important;
+  }
+}
+
+/* If the device is unusually short, allow the content to scroll rather than crop
+   the illustration or hide Skip/Continue/Back. */
+@media (max-height: 540px) {
+  body.frontdoor-body .frontdoor-shell.onboarding-screen {
+    height: auto !important;
+    min-height: 100dvh !important;
+    max-height: none !important;
+    overflow-y: auto !important;
+  }
+
+  body.frontdoor-body .onboarding-screen .onboarding-panel {
+    flex: 0 0 auto !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.frontdoor-body .onboarding-screen *,
+  body.paxi-fintech-upgrade #root .bottom-nav.paxi-primary-nav * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
