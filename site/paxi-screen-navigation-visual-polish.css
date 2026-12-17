@@ -813,17 +813,17 @@ body.paxi-fintech-upgrade #root .me-page .me-safety-note {
   line-height: 1.55;
 }
 body.paxi-fintech-upgrade #root .me-page .me-safety-note i { color: var(--paxi-me-green); margin-top: 1px; }
-body.theme-dark .paxi-fintech-upgrade #root .me-page .me-identity {
+body.theme-dark.paxi-fintech-upgrade #root .me-page .me-identity {
   border-color: var(--paxi-me-line);
   background: linear-gradient(130deg, #183451, #17352f);
 }
-body.theme-dark .paxi-fintech-upgrade #root .me-page .me-avatar {
+body.theme-dark.paxi-fintech-upgrade #root .me-page .me-avatar {
   border-color: #355473;
   background: #1d3a57;
   color: #c2d6ff;
 }
-body.theme-dark .paxi-fintech-upgrade #root .me-page .me-identity .eyebrow { color: #a8c7ff; }
-body.theme-dark .paxi-fintech-upgrade #root .me-page .me-list-row { background: var(--paxi-me-surface); }
+body.theme-dark.paxi-fintech-upgrade #root .me-page .me-identity .eyebrow { color: #a8c7ff; }
+body.theme-dark.paxi-fintech-upgrade #root .me-page .me-list-row { background: var(--paxi-me-surface); }
 body.paxi-fintech-upgrade #root .me-page button:focus-visible,
 body.paxi-fintech-upgrade #root .grow-page button:focus-visible,
 body.paxi-fintech-upgrade #root .notifications-page button:focus-visible {
