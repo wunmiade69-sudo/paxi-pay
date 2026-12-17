@@ -1,0 +1,886 @@
+/* PAXI 1.30.0 — dedicated pages and visual consistency.
+   All colors are tokenized for light/dark mode; business and ledger logic is untouched. */
+
+:root {
+  --paxi-notifications-ink: #172b43;
+  --paxi-notifications-muted: #718198;
+  --paxi-notifications-line: #e3eaf2;
+  --paxi-notifications-surface: #ffffff;
+  --paxi-notifications-soft: #f5f8fc;
+  --paxi-notifications-blue: #245fd5;
+  --paxi-notifications-green: #148568;
+  --paxi-me-ink: #172b43;
+  --paxi-me-muted: #6b7f95;
+  --paxi-me-line: #e1e9f1;
+  --paxi-me-surface: #ffffff;
+  --paxi-me-soft: #f4f8fc;
+  --paxi-me-blue: #2867ef;
+  --paxi-me-green: #168568;
+  --paxi-me-shadow: 0 12px 30px rgba(17, 42, 70, .06);
+}
+body.theme-dark {
+  --paxi-notifications-ink: #eef5ff;
+  --paxi-notifications-muted: #aebed1;
+  --paxi-notifications-line: #30455e;
+  --paxi-notifications-surface: #12243a;
+  --paxi-notifications-soft: #192e48;
+  --paxi-notifications-blue: #9ab9ff;
+  --paxi-notifications-green: #6bd9b8;
+  --paxi-me-ink: #eef5ff;
+  --paxi-me-muted: #adbed1;
+  --paxi-me-line: #30455d;
+  --paxi-me-surface: #12243a;
+  --paxi-me-soft: #1a304a;
+  --paxi-me-blue: #91b3ff;
+  --paxi-me-green: #6bd9b8;
+  --paxi-me-shadow: 0 16px 36px rgba(0, 0, 0, .18);
+}
+
+/* Notifications is a real destination, not a temporary toast popover. */
+body.paxi-fintech-upgrade #root .page-wrap.notifications-page {
+  width: min(100% - 32px, 840px) !important;
+  max-width: 840px !important;
+  margin: 0 auto !important;
+  padding: 16px 0 calc(108px + env(safe-area-inset-bottom)) !important;
+  color: var(--paxi-notifications-ink) !important;
+}
+body.paxi-fintech-upgrade #root .notifications-page .paxi-page-header {
+  min-height: 46px;
+  margin-bottom: 20px;
+}
+body.paxi-fintech-upgrade #root .notifications-page .paxi-page-header h2 {
+  color: var(--paxi-notifications-ink);
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+}
+.notifications-refresh {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--paxi-notifications-line);
+  border-radius: 12px;
+  background: var(--paxi-notifications-surface);
+  color: var(--paxi-notifications-blue);
+  font-size: 11px;
+  font-weight: 750;
+}
+.notifications-refresh:disabled { opacity: .58; }
+.notifications-intro {
+  padding: clamp(20px, 4vw, 28px);
+  border: 1px solid var(--paxi-notifications-line);
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 90% 5%, rgba(54, 112, 226, .10), transparent 36%),
+    linear-gradient(135deg, var(--paxi-notifications-surface), var(--paxi-notifications-soft));
+  box-shadow: var(--paxi-me-shadow);
+}
+.notifications-intro .eyebrow {
+  color: var(--paxi-notifications-blue);
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: .16em;
+}
+.notifications-intro h1 {
+  margin: 8px 0 0;
+  color: var(--paxi-notifications-ink);
+  font-size: clamp(25px, 5vw, 34px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -.035em;
+}
+.notifications-intro p {
+  max-width: 50ch;
+  margin: 8px 0 0;
+  color: var(--paxi-notifications-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.notifications-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 19px;
+}
+.notifications-summary > div {
+  display: grid;
+  gap: 2px;
+  min-width: 92px;
+  padding: 10px 13px;
+  border: 1px solid var(--paxi-notifications-line);
+  border-radius: 13px;
+  background: var(--paxi-notifications-surface);
+}
+.notifications-summary strong {
+  color: var(--paxi-notifications-ink);
+  font-size: 17px;
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+}
+.notifications-summary span {
+  color: var(--paxi-notifications-muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+.notifications-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 19px 0 12px;
+}
+.notifications-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--paxi-notifications-line);
+  border-radius: 13px;
+  background: var(--paxi-notifications-soft);
+}
+.notifications-filter button {
+  min-height: 34px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--paxi-notifications-muted);
+  font-size: 10px;
+  font-weight: 750;
+}
+.notifications-filter button.active {
+  background: var(--paxi-notifications-surface);
+  color: var(--paxi-notifications-blue);
+  box-shadow: 0 2px 7px rgba(18, 43, 72, .08);
+}
+.notifications-mark-all {
+  min-height: 36px;
+  padding: 0 11px;
+  border: 1px solid var(--paxi-notifications-line);
+  border-radius: 11px;
+  background: var(--paxi-notifications-surface);
+  color: var(--paxi-notifications-blue);
+  font-size: 10px;
+  font-weight: 750;
+}
+.notifications-mark-all:disabled { opacity: .55; }
+.notifications-list {
+  display: grid;
+  gap: 9px;
+}
+.notification-row {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 12px;
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid var(--paxi-notifications-line);
+  border-radius: 17px;
+  background: var(--paxi-notifications-surface);
+  box-shadow: 0 5px 16px rgba(18, 43, 72, .035);
+}
+.notification-row.is-unread {
+  border-color: color-mix(in srgb, var(--paxi-notifications-blue) 32%, var(--paxi-notifications-line));
+  background: color-mix(in srgb, var(--paxi-notifications-blue) 3%, var(--paxi-notifications-surface));
+}
+.notification-row-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid color-mix(in srgb, var(--paxi-notifications-blue) 18%, var(--paxi-notifications-line));
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--paxi-notifications-blue) 9%, var(--paxi-notifications-surface));
+  color: var(--paxi-notifications-blue);
+  font-size: 16px;
+}
+.notification-row-copy { min-width: 0; }
+.notification-row-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.notification-row-heading h2 {
+  min-width: 0;
+  margin: 0;
+  color: var(--paxi-notifications-ink);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: -.01em;
+  overflow-wrap: anywhere;
+}
+.notification-unread-label {
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--paxi-notifications-blue) 12%, var(--paxi-notifications-surface));
+  color: var(--paxi-notifications-blue);
+  font-size: 8px;
+  font-weight: 850;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+}
+.notification-row-copy > p {
+  margin: 5px 0 8px;
+  color: var(--paxi-notifications-muted);
+  font-size: 11px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.notification-row-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px 12px;
+  color: var(--paxi-notifications-muted);
+  font-size: 9px;
+}
+.notification-row-meta span { font-weight: 750; }
+.notification-row-meta time { font-variant-numeric: tabular-nums; }
+.notification-read-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 9px;
+  border: 1px solid var(--paxi-notifications-line);
+  border-radius: 10px;
+  background: var(--paxi-notifications-soft);
+  color: var(--paxi-notifications-blue);
+  font-size: 9px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+.notification-read-action:disabled { opacity: .65; }
+.notification-row.is-read .notification-read-action {
+  border-color: transparent;
+  background: transparent;
+  color: var(--paxi-notifications-muted);
+}
+.notifications-loading { display: grid; gap: 9px; }
+.notifications-skeleton {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: 12px;
+  padding: 15px;
+  border: 1px solid var(--paxi-notifications-line);
+  border-radius: 17px;
+  background: var(--paxi-notifications-surface);
+}
+.notifications-skeleton > span,
+.notifications-skeleton i {
+  display: block;
+  border-radius: 9px;
+  background: linear-gradient(90deg, var(--paxi-notifications-soft), color-mix(in srgb, var(--paxi-notifications-line) 65%, var(--paxi-notifications-soft)), var(--paxi-notifications-soft));
+  background-size: 220% 100%;
+  animation: paxi-notification-shimmer 1.3s ease-in-out infinite;
+}
+.notifications-skeleton > span { width: 42px; height: 42px; }
+.notifications-skeleton > div { display: grid; align-content: center; gap: 8px; }
+.notifications-skeleton i:nth-child(1) { width: 48%; height: 11px; }
+.notifications-skeleton i:nth-child(2) { width: 92%; height: 9px; }
+.notifications-skeleton i:nth-child(3) { width: 36%; height: 8px; }
+@keyframes paxi-notification-shimmer { to { background-position: -220% 0; } }
+.notifications-state {
+  display: grid;
+  justify-items: center;
+  gap: 9px;
+  padding: 36px 22px;
+  border: 1px solid var(--paxi-notifications-line);
+  border-radius: 19px;
+  background: var(--paxi-notifications-surface);
+  text-align: center;
+}
+.notifications-state-icon {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  margin-bottom: 3px;
+  border-radius: 18px;
+  background: var(--paxi-notifications-soft);
+  color: var(--paxi-notifications-blue);
+  font-size: 21px;
+}
+.notifications-state h2 {
+  margin: 0;
+  color: var(--paxi-notifications-ink);
+  font-size: 16px;
+  font-weight: 800;
+}
+.notifications-state p {
+  max-width: 42ch;
+  margin: 0;
+  color: var(--paxi-notifications-muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+.notifications-state .main-btn,
+.notifications-state .ghost-btn { min-height: 42px; margin-top: 5px; }
+.notifications-load-more { display: flex; justify-content: center; padding: 15px 0 4px; }
+.notifications-load-more button { min-height: 42px; padding-inline: 20px; }
+body.theme-dark .notifications-intro {
+  border-color: var(--paxi-notifications-line);
+  background: radial-gradient(circle at 90% 5%, rgba(75, 123, 208, .16), transparent 36%), linear-gradient(135deg, var(--paxi-notifications-surface), var(--paxi-notifications-soft));
+}
+body.theme-dark .notification-row.is-unread { background: color-mix(in srgb, var(--paxi-notifications-blue) 7%, var(--paxi-notifications-surface)); }
+body.theme-dark .notifications-skeleton > span,
+body.theme-dark .notifications-skeleton i { background-color: var(--paxi-notifications-soft); }
+@media (max-width: 560px) {
+  body.paxi-fintech-upgrade #root .page-wrap.notifications-page { width: min(100% - 24px, 840px) !important; padding-top: 10px !important; }
+  .notifications-intro { padding: 18px 16px; border-radius: 19px; }
+  .notification-row { grid-template-columns: 36px minmax(0, 1fr); gap: 10px; padding: 12px; border-radius: 15px; }
+  .notification-row-icon { width: 36px; height: 36px; border-radius: 12px; font-size: 14px; }
+  .notification-read-action { grid-column: 2; justify-self: start; min-height: 30px; }
+  .notifications-toolbar { align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .notifications-skeleton > span,
+  .notifications-skeleton i { animation: none; }
+}
+
+/* Grow is a clear hub; saving actions always open their dedicated Savings pages. */
+body.paxi-fintech-upgrade #root .page-wrap.grow-page {
+  width: min(100% - 32px, 960px) !important;
+  max-width: 960px !important;
+  margin: 0 auto !important;
+  padding: 16px 0 calc(108px + env(safe-area-inset-bottom)) !important;
+  color: var(--paxi-me-ink);
+}
+body.paxi-fintech-upgrade #root .grow-page .paxi-page-header { margin-bottom: 16px; }
+body.paxi-fintech-upgrade #root .grow-page .tab-intro {
+  padding: clamp(20px, 4vw, 28px);
+  border: 1px solid var(--paxi-me-line);
+  border-radius: 22px;
+  background: linear-gradient(135deg, var(--paxi-me-surface), var(--paxi-me-soft));
+  box-shadow: var(--paxi-me-shadow);
+}
+body.paxi-fintech-upgrade #root .grow-page .tab-intro .eyebrow {
+  color: var(--paxi-me-green);
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: .15em;
+}
+body.paxi-fintech-upgrade #root .grow-page .tab-intro h1 {
+  margin: 7px 0 0;
+  color: var(--paxi-me-ink);
+  font-size: clamp(25px, 5vw, 34px);
+  line-height: 1.1;
+  letter-spacing: -.04em;
+}
+body.paxi-fintech-upgrade #root .grow-page .tab-intro p {
+  margin: 7px 0 0;
+  color: var(--paxi-me-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+body.paxi-fintech-upgrade #root .grow-page .grow-summary-card {
+  display: grid;
+  gap: 10px;
+  margin-top: 15px;
+  padding: clamp(20px, 4vw, 28px);
+  border: 1px solid rgba(166, 209, 255, .2);
+  border-radius: 23px;
+  background:
+    radial-gradient(circle at 90% 5%, rgba(75, 135, 244, .24), transparent 38%),
+    linear-gradient(135deg, #153c57, #102b43 68%, #10464b);
+  color: #fff;
+  box-shadow: 0 18px 40px rgba(13, 42, 64, .16);
+}
+body.paxi-fintech-upgrade #root .grow-summary-card .eyebrow { color: #b8ded4; }
+body.paxi-fintech-upgrade #root .grow-summary-card .grow-summary-amount {
+  color: #fff;
+  font-size: clamp(31px, 6vw, 43px);
+  font-weight: 850;
+  line-height: 1.05;
+  letter-spacing: -.045em;
+  font-variant-numeric: tabular-nums;
+}
+body.paxi-fintech-upgrade #root .grow-summary-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: #d1e1ed;
+  font-size: 10px;
+}
+body.paxi-fintech-upgrade #root .grow-summary-meta span {
+  padding: 7px 10px;
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 999px;
+  background: rgba(255,255,255,.075);
+}
+.grow-summary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 6px;
+}
+.grow-summary-actions .main-btn,
+.grow-summary-actions .ghost-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 43px;
+  margin: 0;
+  padding: 0 16px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 800;
+}
+.grow-summary-actions .main-btn { background: #fff; color: #173e5b; }
+.grow-summary-actions .ghost-btn { border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.08); color: #fff; }
+body.paxi-fintech-upgrade #root .grow-page .grow-goal-list {
+  display: grid;
+  gap: 0;
+  margin-top: 13px;
+  padding: 7px 16px;
+  border: 1px solid var(--paxi-me-line);
+  border-radius: 19px;
+  background: var(--paxi-me-surface);
+  box-shadow: var(--paxi-me-shadow);
+}
+.grow-page .grow-goal-list > h2 { margin: 8px 0 5px; color: var(--paxi-me-ink); font-size: 14px; font-weight: 800; }
+.grow-page .grow-goal-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  min-height: 66px;
+  padding: 11px 2px;
+  border: 0;
+  border-bottom: 1px solid var(--paxi-me-line);
+  background: transparent;
+  color: var(--paxi-me-ink);
+  text-align: left;
+}
+.grow-page .grow-goal-link:last-child { border-bottom: 0; }
+.grow-page .grow-goal-link > span { display: grid; gap: 4px; min-width: 0; }
+.grow-page .grow-goal-link strong { color: var(--paxi-me-ink); font-size: 12px; overflow-wrap: anywhere; }
+.grow-page .grow-goal-link small { color: var(--paxi-me-muted); font-size: 10px; }
+.grow-page .grow-goal-link > strong { flex: 0 0 auto; font-variant-numeric: tabular-nums; }
+body.paxi-fintech-upgrade #root .grow-page .grow-reward-link {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  margin-top: 13px;
+  padding: 15px;
+  border: 1px solid var(--paxi-me-line);
+  border-radius: 18px;
+  background: var(--paxi-me-surface);
+  color: var(--paxi-me-ink);
+  text-align: left;
+  box-shadow: var(--paxi-me-shadow);
+}
+.grow-page .grow-reward-link > i:first-child {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  background: #f0ecff;
+  color: #6852bf;
+  font-size: 17px;
+}
+.grow-page .grow-reward-link > span:nth-child(2) {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.grow-page .grow-reward-link > span:nth-child(2) strong {
+  color: var(--paxi-me-ink);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: normal;
+  overflow-wrap: anywhere;
+}
+.grow-page .grow-reward-link > span:nth-child(2) small {
+  color: var(--paxi-me-muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+.grow-page .grow-reward-link > span:last-child {
+  color: var(--paxi-me-muted);
+  font-size: 22px;
+  line-height: 1;
+}
+.grow-page .grow-planning { margin-top: 24px; }
+.grow-page .grow-planning > .tab-section-title {
+  margin: 0 0 11px;
+  color: var(--paxi-me-ink);
+  font-size: 16px;
+  font-weight: 800;
+}
+.grow-page .grow-planning .pay-options-grid { gap: 10px; }
+.grow-page .grow-planning .pay-option-card { min-height: 76px; }
+body.paxi-fintech-upgrade #root .grow-page .tab-loading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 92px;
+  margin-top: 14px;
+  padding: 18px;
+  border: 1px solid var(--paxi-me-line);
+  border-radius: 17px;
+  background: var(--paxi-me-surface);
+  color: var(--paxi-me-muted);
+  box-shadow: var(--paxi-me-shadow);
+}
+.grow-page .tab-loading::before {
+  content: "";
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  border: 2px solid var(--paxi-me-line);
+  border-top-color: var(--paxi-me-blue);
+  border-radius: 50%;
+  animation: paxi-grow-spin .8s linear infinite;
+}
+@keyframes paxi-grow-spin { to { transform: rotate(360deg); } }
+body.theme-dark .grow-page .grow-reward-link > i:first-child { background: #2a2b4a; color: #c6baff; }
+
+/* Pay service tiles: isolate artwork and keep text spacing readable on narrow screens. */
+body.paxi-fintech-upgrade #root .pay-page .pay-option-card {
+  grid-template-columns: 42px minmax(0, 1fr) 14px;
+  min-height: 82px;
+}
+body.paxi-fintech-upgrade #root .pay-page .pay-option-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 0 0 42px;
+  min-width: 42px;
+  overflow: hidden;
+}
+body.paxi-fintech-upgrade #root .pay-page .pay-option-icon i,
+body.paxi-fintech-upgrade #root .pay-page .pay-option-icon svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  max-width: 100%;
+  max-height: 100%;
+  margin: 0;
+  line-height: 1;
+  object-fit: contain;
+}
+body.paxi-fintech-upgrade #root .pay-page .pay-option-copy strong {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  overflow: visible;
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: normal;
+  color: var(--paxi-paytab-ink);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -.01em;
+  text-overflow: clip;
+}
+body.paxi-fintech-upgrade #root .pay-page .pay-option-copy small {
+  display: -webkit-box;
+  overflow: hidden;
+  min-width: 0;
+  color: var(--paxi-paytab-muted);
+  font-size: 10px;
+  line-height: 1.5;
+  letter-spacing: normal;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+body.paxi-fintech-upgrade #root .pay-page .pay-option-arrow { flex: 0 0 14px; }
+
+/* Account Centre: restrained surfaces and consistent contrast in both themes. */
+body.paxi-fintech-upgrade #root .page-wrap.me-page {
+  width: min(100% - 32px, 900px) !important;
+  max-width: 900px !important;
+  margin-inline: auto !important;
+  padding: 16px 0 calc(108px + env(safe-area-inset-bottom)) !important;
+  color: var(--paxi-me-ink) !important;
+}
+body.paxi-fintech-upgrade #root .me-page .paxi-page-header h2 { color: var(--paxi-me-ink); }
+body.paxi-fintech-upgrade #root .me-page .me-identity {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-width: 0;
+  margin: 8px 0 14px;
+  padding: 20px;
+  border: 1px solid var(--paxi-me-line);
+  border-radius: 21px;
+  background: linear-gradient(130deg, #f0f5ff, #eef8f4);
+  color: var(--paxi-me-ink);
+  box-shadow: var(--paxi-me-shadow);
+}
+body.paxi-fintech-upgrade #root .me-page .me-avatar {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  flex: 0 0 56px;
+  border: 1px solid rgba(38, 103, 239, .16);
+  border-radius: 18px;
+  background: #ffffff;
+  color: #245fd5;
+  font-size: 22px;
+  font-weight: 850;
+}
+body.paxi-fintech-upgrade #root .me-page .me-identity .eyebrow {
+  color: #2b66c8;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: .14em;
+}
+body.paxi-fintech-upgrade #root .me-page .me-identity h1 {
+  margin: 4px 0;
+  color: var(--paxi-me-ink);
+  font-size: clamp(18px, 4vw, 23px);
+  line-height: 1.2;
+  letter-spacing: -.025em;
+  overflow-wrap: anywhere;
+}
+body.paxi-fintech-upgrade #root .me-page .me-identity p {
+  margin: 0;
+  color: var(--paxi-me-muted);
+  font-size: 11px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+body.paxi-fintech-upgrade #root .me-page .me-tier-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 13px;
+  padding: 12px 15px;
+  border: 1px solid var(--paxi-me-line);
+  border-radius: 15px;
+  background: var(--paxi-me-soft);
+  color: var(--paxi-me-ink);
+}
+body.paxi-fintech-upgrade #root .me-page .me-tier-line > span {
+  color: var(--paxi-me-ink);
+  font-size: 11px;
+  font-weight: 750;
+}
+body.paxi-fintech-upgrade #root .me-page .me-tier-line > span i { color: var(--paxi-me-green); margin-right: 5px; }
+body.paxi-fintech-upgrade #root .me-page .me-tier-line button {
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--paxi-me-line);
+  border-radius: 10px;
+  background: var(--paxi-me-surface);
+  color: var(--paxi-me-blue);
+  font-size: 10px;
+  font-weight: 800;
+}
+body.paxi-fintech-upgrade #root .me-page .me-account-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 0;
+  padding: 17px;
+  border: 1px solid var(--paxi-me-line);
+  border-radius: 18px;
+  background: var(--paxi-me-surface);
+  color: var(--paxi-me-ink);
+  box-shadow: var(--paxi-me-shadow);
+}
+body.paxi-fintech-upgrade #root .me-page .me-account-card > div { min-width: 0; }
+body.paxi-fintech-upgrade #root .me-page .me-account-card .eyebrow {
+  color: var(--paxi-me-muted);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+body.paxi-fintech-upgrade #root .me-page .me-account-card h2 {
+  margin: 5px 0;
+  color: var(--paxi-me-ink);
+  font-size: 19px;
+  font-weight: 850;
+  letter-spacing: .05em;
+  font-variant-numeric: tabular-nums;
+}
+body.paxi-fintech-upgrade #root .me-page .me-account-card p {
+  margin: 0;
+  color: var(--paxi-me-muted);
+  font-size: 10px;
+  line-height: 1.45;
+}
+body.paxi-fintech-upgrade #root .me-page .me-account-card .ghost-btn { flex: 0 0 auto; }
+body.paxi-fintech-upgrade #root .me-page .me-group { margin-top: 21px; }
+body.paxi-fintech-upgrade #root .me-page .me-group-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 9px;
+}
+body.paxi-fintech-upgrade #root .me-page .me-group-heading h2 {
+  margin: 0;
+  color: var(--paxi-me-muted);
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: .13em;
+}
+body.paxi-fintech-upgrade #root .me-page .me-group-heading > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--paxi-me-muted);
+  font-size: 9px;
+  font-weight: 750;
+}
+body.paxi-fintech-upgrade #root .me-page .me-list {
+  overflow: hidden;
+  border: 1px solid var(--paxi-me-line);
+  border-radius: 18px;
+  background: var(--paxi-me-surface);
+  box-shadow: var(--paxi-me-shadow);
+}
+body.paxi-fintech-upgrade #root .me-page .me-list-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  min-height: 68px;
+  padding: 11px 14px;
+  border: 0;
+  border-bottom: 1px solid var(--paxi-me-line);
+  background: var(--paxi-me-surface);
+  color: var(--paxi-me-ink);
+  text-align: left;
+}
+body.paxi-fintech-upgrade #root .me-page .me-list-row:last-child { border-bottom: 0; }
+body.paxi-fintech-upgrade #root .me-page .me-row-icon {
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 39px;
+  flex: 0 0 39px;
+  border: 1px solid var(--paxi-me-line);
+  border-radius: 13px;
+  background: var(--paxi-me-soft);
+  color: var(--paxi-me-blue);
+  font-size: 14px;
+}
+body.paxi-fintech-upgrade #root .me-page .me-row-copy {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+body.paxi-fintech-upgrade #root .me-page .me-row-copy strong {
+  color: var(--paxi-me-ink);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+body.paxi-fintech-upgrade #root .me-page .me-row-copy small {
+  color: var(--paxi-me-muted);
+  font-size: 10px;
+  line-height: 1.45;
+}
+body.paxi-fintech-upgrade #root .me-page .me-row-chevron { color: var(--paxi-me-muted); font-size: 10px; }
+body.paxi-fintech-upgrade #root .me-page .me-list-row:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--paxi-me-blue) 40%, transparent);
+  outline-offset: -3px;
+}
+body.paxi-fintech-upgrade #root .me-page .me-safety-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 18px 2px 0;
+  color: var(--paxi-me-muted);
+  font-size: 10px;
+  line-height: 1.55;
+}
+body.paxi-fintech-upgrade #root .me-page .me-safety-note i { color: var(--paxi-me-green); margin-top: 1px; }
+body.theme-dark .paxi-fintech-upgrade #root .me-page .me-identity {
+  border-color: var(--paxi-me-line);
+  background: linear-gradient(130deg, #183451, #17352f);
+}
+body.theme-dark .paxi-fintech-upgrade #root .me-page .me-avatar {
+  border-color: #355473;
+  background: #1d3a57;
+  color: #c2d6ff;
+}
+body.theme-dark .paxi-fintech-upgrade #root .me-page .me-identity .eyebrow { color: #a8c7ff; }
+body.theme-dark .paxi-fintech-upgrade #root .me-page .me-list-row { background: var(--paxi-me-surface); }
+body.paxi-fintech-upgrade #root .me-page button:focus-visible,
+body.paxi-fintech-upgrade #root .grow-page button:focus-visible,
+body.paxi-fintech-upgrade #root .notifications-page button:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--paxi-me-blue) 42%, transparent);
+  outline-offset: 3px;
+}
+@media (max-width: 420px) {
+  body.paxi-fintech-upgrade #root .page-wrap.grow-page,
+  body.paxi-fintech-upgrade #root .page-wrap.me-page { width: min(100% - 24px, 960px) !important; }
+  .grow-summary-actions { display: grid; grid-template-columns: 1fr 1fr; }
+  .grow-summary-actions > button { width: 100%; }
+  .grow-page .grow-planning .pay-options-grid { grid-template-columns: minmax(0, 1fr); }
+  body.paxi-fintech-upgrade #root .me-page .me-identity { gap: 11px; padding: 16px 14px; }
+  body.paxi-fintech-upgrade #root .me-page .me-avatar { width: 48px; height: 48px; flex-basis: 48px; border-radius: 15px; }
+  body.paxi-fintech-upgrade #root .me-page .me-account-card { align-items: flex-start; }
+  body.paxi-fintech-upgrade #root .me-page .me-account-card h2 { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .grow-page .tab-loading::before { animation: none; }
+}
+
+/* More control: use the app's supported ellipsis glyph, not the unsupported grid icon. */
+body.paxi-fintech-upgrade #root .paxi-more-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 44px;
+  border: 1px solid var(--paxi-upgrade-line);
+  border-radius: 13px;
+  background: var(--paxi-upgrade-surface);
+  color: var(--paxi-upgrade-ink);
+  font-weight: 750;
+}
+body.paxi-fintech-upgrade #root .paxi-more-trigger > i {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  font-size: 17px;
+  line-height: 1;
+}
+body.paxi-fintech-upgrade #root .paxi-more-trigger > span { line-height: 1.2; }
+body.theme-dark .paxi-fintech-upgrade #root .paxi-more-trigger {
+  border-color: var(--paxi-me-line);
+  background: var(--paxi-me-surface);
+  color: var(--paxi-me-ink);
+}
+@media (max-width: 959px) {
+  body.paxi-fintech-upgrade #root .paxi-more-mobile {
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--paxi-me-line);
+    border-radius: 16px;
+    background: var(--paxi-me-surface);
+    box-shadow: 0 8px 24px rgba(12, 34, 58, .14);
+  }
+  body.paxi-fintech-upgrade #root .paxi-more-mobile > i { font-size: 19px; }
+}
