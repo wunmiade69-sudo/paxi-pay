@@ -90,7 +90,7 @@ export default function Notifications(){
     setItems(current=>current.map(item=>successful.has(item.id)?{...item,read_at:new Date().toISOString()}:item));
     const failed=results.length-successful.size;
     if(failed)toast(failed+' notification'+(failed===1?'':'s')+' could not be marked as read.','error');
-    else toast('All notifications marked as read.','success');
+    else toast('Loaded notifications marked as read.','success');
     setBusy('');
   }
 
@@ -112,7 +112,7 @@ export default function Notifications(){
       h('div',{className:'notifications-filter',role:'group','aria-label':'Filter notifications'},
         ...[['all','All'],['unread','Unread'],['read','Read']].map(([value,label])=>h('button',{type:'button',key:value,className:filter===value?'active':'','aria-pressed':filter===value,onClick:()=>setFilter(value)},label))
       ),
-      unreadCount>0&&h('button',{type:'button',className:'notifications-mark-all',disabled:!!busy,onClick:markAllRead},busy==='all'?'Updating…':'Mark all read')
+      unreadCount>0&&h('button',{type:'button',className:'notifications-mark-all',disabled:!!busy,onClick:markAllRead},busy==='all'?'Updating…':'Mark loaded read')
     ),
     loading?h('section',{className:'notifications-loading','aria-live':'polite','aria-busy':'true'},
       ...Array.from({length:4},(_,index)=>h('div',{className:'notifications-skeleton',key:index},
