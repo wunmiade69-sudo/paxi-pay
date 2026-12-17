@@ -46,7 +46,10 @@ export default function Notifications(){
       setPage(nextPage);
       setHasMore(rows.length===PAGE_SIZE);
     }catch(reason){
-      if(alive.current)setError(reason?.message||'Notifications could not be loaded. Please try again.');
+      if(alive.current){
+        if(append)toast(reason?.message||'More notifications could not be loaded. Try again.','error');
+        else setError(reason?.message||'Notifications could not be loaded. Please try again.');
+      }
     }finally{
       if(alive.current){setLoading(false);setRefreshing(false);}
     }
