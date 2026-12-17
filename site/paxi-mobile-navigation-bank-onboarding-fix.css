@@ -42,7 +42,7 @@
   body.paxi-fintech-upgrade #root .bottom-nav-items.paxi-primary-items {
     display: grid !important;
     grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-    grid-auto-flow: column !important;
+    grid-auto-flow: row !important;
     grid-auto-columns: minmax(0, 1fr) !important;
     align-items: stretch !important;
     justify-content: stretch !important;
@@ -117,6 +117,7 @@
 
 /* Bank picker: keep the sheet in the visible viewport and the results as the
    only scrolling region. Search focus must not scroll the underlying page. */
+@media (max-width: 959px) {
 body.paxi-fintech-upgrade #root .bank-picker-backdrop {
   position: fixed !important;
   right: 0 !important;
@@ -166,6 +167,7 @@ body.paxi-fintech-upgrade #root .bank-picker-panel .bank-picker-option {
   min-width: 0 !important;
   min-height: 52px !important;
   box-sizing: border-box !important;
+}
 }
 
 /* Onboarding: use a contained illustration, not the oversized mock-phone preview.
