@@ -1,0 +1,218 @@
+/* PAXI Pay 1.19.0 — dedicated Pay tab polish.
+   This release refines the Pay hub only. Individual transfer and bill forms
+   are intentionally handled in separate screen releases. */
+:root {
+  --paxi-paytab-ink: #14243b;
+  --paxi-paytab-muted: #718096;
+  --paxi-paytab-line: #e6ecf3;
+  --paxi-paytab-surface: #ffffff;
+  --paxi-paytab-soft: #f6f8fc;
+  --paxi-paytab-blue: #1856d8;
+  --paxi-paytab-shadow: 0 10px 28px rgba(17, 40, 73, .055);
+}
+body.theme-dark {
+  --paxi-paytab-ink: #edf4ff;
+  --paxi-paytab-muted: #a9b8ce;
+  --paxi-paytab-line: #2a3d56;
+  --paxi-paytab-surface: #112239;
+  --paxi-paytab-soft: #0d1b2d;
+  --paxi-paytab-blue: #a7c1ff;
+  --paxi-paytab-shadow: 0 12px 30px rgba(0, 0, 0, .18);
+}
+body.paxi-fintech-upgrade #root .page-wrap.pay-page {
+  width: min(100% - 32px, 760px);
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 14px 0 calc(104px + env(safe-area-inset-bottom));
+  color: var(--paxi-paytab-ink);
+}
+body.paxi-fintech-upgrade #root .pay-page .paxi-page-header {
+  min-height: 44px;
+  margin: 0 0 18px;
+}
+body.paxi-fintech-upgrade #root .pay-page .paxi-page-header h2 {
+  margin: 0;
+  color: var(--paxi-paytab-ink);
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -.025em;
+}
+body.paxi-fintech-upgrade #root .pay-page .paxi-page-header .text-link {
+  min-height: 36px;
+  padding: 7px 11px;
+  border: 1px solid var(--paxi-paytab-line);
+  border-radius: 11px;
+  background: var(--paxi-paytab-surface);
+  color: var(--paxi-paytab-blue);
+  font-size: 11px;
+  font-weight: 750;
+}
+body.paxi-fintech-upgrade #root .pay-page .tab-intro {
+  position: relative;
+  overflow: hidden;
+  margin: 0 0 22px;
+  padding: clamp(19px, 4vw, 25px);
+  border: 1px solid rgba(24, 86, 216, .13);
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 92% 10%, rgba(89, 143, 255, .18), transparent 36%),
+    linear-gradient(130deg, #f0f5ff 0%, #f8fbff 58%, #f0f8f6 100%);
+  box-shadow: var(--paxi-paytab-shadow);
+}
+body.paxi-fintech-upgrade #root .pay-page .tab-intro .eyebrow {
+  display: inline-flex;
+  margin-bottom: 8px;
+  color: #3766b5;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: .16em;
+}
+body.paxi-fintech-upgrade #root .pay-page .tab-intro h1 {
+  max-width: 520px;
+  margin: 0;
+  color: #142b4b;
+  font-size: clamp(22px, 5vw, 29px);
+  font-weight: 850;
+  line-height: 1.12;
+  letter-spacing: -.05em;
+}
+body.paxi-fintech-upgrade #root .pay-page .tab-intro p {
+  max-width: 440px;
+  margin: 8px 0 0;
+  color: #647792;
+  font-size: 12px;
+  line-height: 1.55;
+}
+body.theme-dark.paxi-fintech-upgrade #root .pay-page .tab-intro {
+  border-color: rgba(125, 164, 235, .2);
+  background: radial-gradient(circle at 92% 10%, rgba(76, 124, 210, .2), transparent 36%), linear-gradient(130deg, #142b49, #112239 65%, #102b2a);
+}
+body.theme-dark.paxi-fintech-upgrade #root .pay-page .tab-intro h1 { color: #f1f6ff; }
+body.theme-dark.paxi-fintech-upgrade #root .pay-page .tab-intro p,
+body.theme-dark.paxi-fintech-upgrade #root .pay-page .tab-intro .eyebrow { color: #b4c6e0; }
+body.paxi-fintech-upgrade #root .pay-page .pay-section {
+  margin: 0 0 23px;
+}
+body.paxi-fintech-upgrade #root .pay-page .tab-section-title {
+  margin: 0 0 11px;
+  color: var(--paxi-paytab-ink);
+  font-size: 14px;
+  font-weight: 850;
+  letter-spacing: -.02em;
+}
+body.paxi-fintech-upgrade #root .pay-page .pay-options-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+body.paxi-fintech-upgrade #root .pay-page .pay-option-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) 14px;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  min-width: 0;
+  min-height: 78px;
+  padding: 13px 12px;
+  border: 1px solid var(--paxi-paytab-line);
+  border-radius: 17px;
+  background: var(--paxi-paytab-surface);
+  box-shadow: 0 3px 12px rgba(18, 42, 74, .035);
+  color: var(--paxi-paytab-ink);
+  text-align: left;
+  transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+body.paxi-fintech-upgrade #root .pay-page .pay-option-card:active {
+  transform: scale(.985);
+}
+body.paxi-fintech-upgrade #root .pay-page .pay-option-card:focus-visible {
+  outline: 3px solid rgba(24, 86, 216, .25);
+  outline-offset: 3px;
+  border-color: var(--paxi-paytab-blue);
+}
+body.paxi-fintech-upgrade #root .pay-page .pay-option-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid rgba(24, 86, 216, .1);
+  border-radius: 14px;
+  background: #edf3ff;
+  color: #245ac2;
+  font-size: 16px;
+}
+body.paxi-fintech-upgrade #root .pay-page .pay-option-icon.indigo { background: #f0efff; color: #6252bd; border-color: rgba(98, 82, 189, .12); }
+body.paxi-fintech-upgrade #root .pay-page .pay-option-icon.green { background: #eaf7f0; color: #18845c; border-color: rgba(24, 132, 92, .12); }
+body.paxi-fintech-upgrade #root .pay-page .pay-option-icon.teal { background: #e8f7f7; color: #087f83; border-color: rgba(8, 127, 131, .12); }
+body.paxi-fintech-upgrade #root .pay-page .pay-option-copy {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+}
+body.paxi-fintech-upgrade #root .pay-page .pay-option-copy strong {
+  overflow: hidden;
+  color: var(--paxi-paytab-ink);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body.paxi-fintech-upgrade #root .pay-page .pay-option-copy small {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--paxi-paytab-muted);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.4;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+body.paxi-fintech-upgrade #root .pay-page .pay-option-arrow {
+  color: #9aa9bc;
+  font-size: 10px;
+}
+body.theme-dark.paxi-fintech-upgrade #root .pay-page .pay-option-card {
+  background: var(--paxi-paytab-surface);
+  box-shadow: none;
+}
+body.theme-dark.paxi-fintech-upgrade #root .pay-page .pay-option-icon { background: #1c3555; color: #b6ccff; border-color: #2c4668; }
+body.theme-dark.paxi-fintech-upgrade #root .pay-page .pay-option-icon.indigo { background: #29294d; color: #c4bcff; }
+body.theme-dark.paxi-fintech-upgrade #root .pay-page .pay-option-icon.green { background: #173c35; color: #8be0ba; }
+body.theme-dark.paxi-fintech-upgrade #root .pay-page .pay-option-icon.teal { background: #153d43; color: #8de2e3; }
+@media (max-width: 420px) {
+  body.paxi-fintech-upgrade #root .page-wrap.pay-page {
+    width: min(100% - 24px, 760px);
+    padding-top: 10px;
+  }
+  body.paxi-fintech-upgrade #root .pay-page .tab-intro {
+    margin-bottom: 19px;
+    padding: 18px 17px;
+    border-radius: 19px;
+  }
+  body.paxi-fintech-upgrade #root .pay-page .pay-options-grid { gap: 8px; }
+  body.paxi-fintech-upgrade #root .pay-page .pay-option-card {
+    grid-template-columns: 36px minmax(0, 1fr) 10px;
+    gap: 8px;
+    min-height: 72px;
+    padding: 10px 9px;
+    border-radius: 15px;
+  }
+  body.paxi-fintech-upgrade #root .pay-page .pay-option-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    font-size: 14px;
+  }
+  body.paxi-fintech-upgrade #root .pay-page .pay-option-copy strong { font-size: 11px; }
+  body.paxi-fintech-upgrade #root .pay-page .pay-option-copy small { font-size: 9px; }
+}
+@media (max-width: 340px) {
+  body.paxi-fintech-upgrade #root .pay-page .pay-options-grid { grid-template-columns: minmax(0, 1fr); }
+  body.paxi-fintech-upgrade #root .pay-page .pay-option-card { min-height: 68px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.paxi-fintech-upgrade #root .pay-page .pay-option-card { transition: none; }
+}
