@@ -1,0 +1,261 @@
+/* PAXI Pay 1.9.7 — shared visual system.
+   This layer is presentation-only: it does not change payment, account, or API behavior. */
+:root {
+  --paxi-ui-bg: #f3f6fb;
+  --paxi-ui-surface: #ffffff;
+  --paxi-ui-surface-soft: #f7f9fd;
+  --paxi-ui-ink: #14243b;
+  --paxi-ui-muted: #66768d;
+  --paxi-ui-line: #e2e9f2;
+  --paxi-ui-brand: #1652f0;
+  --paxi-ui-brand-dark: #0b1f3b;
+  --paxi-ui-accent: #16845b;
+  --paxi-ui-focus: #7aa3ff;
+  --paxi-ui-radius: 20px;
+  --paxi-ui-radius-sm: 14px;
+  --paxi-ui-shadow: 0 8px 26px rgba(18, 42, 76, .07);
+  --paxi-ui-shadow-raised: 0 16px 38px rgba(18, 42, 76, .12);
+}
+body.theme-dark {
+  --paxi-ui-bg: #091321;
+  --paxi-ui-surface: #111e32;
+  --paxi-ui-surface-soft: #14243b;
+  --paxi-ui-ink: #f0f5fd;
+  --paxi-ui-muted: #a9b8cd;
+  --paxi-ui-line: #293b54;
+  --paxi-ui-brand: #8eafff;
+  --paxi-ui-brand-dark: #0b1f3b;
+  --paxi-ui-accent: #69d5a5;
+  --paxi-ui-focus: #a9c4ff;
+  --paxi-ui-shadow: 0 10px 30px rgba(0, 0, 0, .18);
+  --paxi-ui-shadow-raised: 0 18px 42px rgba(0, 0, 0, .28);
+}
+html { scroll-behavior: smooth; }
+body.paxi-fintech-upgrade {
+  background: var(--paxi-ui-bg);
+  color: var(--paxi-ui-ink);
+  font-family: Inter, Roboto, system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+body.paxi-fintech-upgrade #root { color: var(--paxi-ui-ink); }
+body.paxi-fintech-upgrade #root .page-wrap {
+  width: min(100%, 1120px);
+  min-width: 0;
+  padding-top: clamp(18px, 3vw, 34px);
+  padding-bottom: max(104px, calc(92px + env(safe-area-inset-bottom)));
+}
+body.paxi-fintech-upgrade #root :is(.page-wrap, .home-command-centre, .pay-page, .grow-page, .me-page, .receive-page, .history-page, .transaction-details-page, .support-page, .profile-page, .finance-page, .settings-page, .savings-page) {
+  color: var(--paxi-ui-ink);
+}
+body.paxi-fintech-upgrade #root :is(.section-page-header, .wallet-header, .page-intro, .tab-intro, .pay-section-heading, .grow-section-heading, .home-section-heading) {
+  color: var(--paxi-ui-ink);
+}
+body.paxi-fintech-upgrade #root :is(.section-page-header, .wallet-header, .page-intro, .tab-intro) p {
+  color: var(--paxi-ui-muted);
+  line-height: 1.65;
+}
+body.paxi-fintech-upgrade #root :is(.section-page-header h1, .wallet-header h1, .page-intro h1, .tab-intro h1) {
+  color: var(--paxi-ui-ink);
+  letter-spacing: -.045em;
+  line-height: 1.12;
+}
+body.paxi-fintech-upgrade #root :is(.eyebrow, .tab-intro .eyebrow, .section-page-header .eyebrow) {
+  font-weight: 800;
+  letter-spacing: .15em;
+}
+
+/* Unified surfaces, with branded hero panels left under their page-specific styles. */
+body.paxi-fintech-upgrade #root :is(
+  .card, .paxi-card, .transactions, .settings-card, .settings-action-card,
+  .me-list, .me-account-card, .me-quick-card, .wallet-links-card, .activity-card,
+  .finance-note-card, .finance-tile, .quick-action, .profile-hero-card,
+  .history-tools, .history-summary, .support-card, .support-status-card,
+  .support-chat-card, .support-form, .airtime-form-card, .utility-form-card,
+  .deposit-balance-card, .deposit-method-card, .deposit-status-card,
+  .receive-account-card, .receive-bank-card, .receiving-details,
+  .savings-goal-card, .savings-activity-card, .savings-notification-card,
+  .savings-create-card, .savings-state-card, .rewards-checkin-card,
+  .investment-product-card, .tier-card, .kyc-progress-panel, .paxi-state-card
+) {
+  border: 1px solid var(--paxi-ui-line);
+  border-radius: var(--paxi-ui-radius);
+  background: var(--paxi-ui-surface);
+  box-shadow: var(--paxi-ui-shadow);
+  color: var(--paxi-ui-ink);
+}
+body.paxi-fintech-upgrade #root :is(
+  .home-section, .pay-section, .grow-section, .finance-section, .me-section,
+  .settings-section, .savings-section, .ops-section
+) { margin-top: clamp(22px, 3vw, 32px); }
+body.paxi-fintech-upgrade #root :is(.section-heading-row, .section-heading, .home-section-heading, .pay-section-heading, .grow-section-heading) {
+  gap: 12px;
+}
+body.paxi-fintech-upgrade #root :is(.section-heading-row h2, .home-section-heading h2, .pay-section-heading h2, .grow-section-heading h2) {
+  letter-spacing: -.025em;
+  color: var(--paxi-ui-ink);
+}
+
+/* Buttons and form controls share the same tactile language. */
+body.paxi-fintech-upgrade #root .page-wrap button:not(.icon-btn):not(.eye-btn):not(.paxi-primary-link):not(.nav-item) {
+  border-radius: 13px;
+  transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease, background-color .16s ease;
+  touch-action: manipulation;
+}
+body.paxi-fintech-upgrade #root .page-wrap button:not(:disabled):active {
+  transform: translateY(1px) scale(.985);
+}
+body.paxi-fintech-upgrade #root .page-wrap :is(.main-btn, .primary-btn, .airtime-review-btn, .utility-review-btn, .summary-card-btn) {
+  min-height: 48px;
+  border-radius: 14px;
+  font-weight: 750;
+  letter-spacing: -.01em;
+}
+body.paxi-fintech-upgrade #root .page-wrap :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid var(--paxi-ui-line);
+  border-radius: 13px;
+  background: var(--paxi-ui-surface-soft);
+  color: var(--paxi-ui-ink);
+  box-shadow: none;
+  transition: border-color .16s ease, box-shadow .16s ease, background-color .16s ease;
+}
+body.paxi-fintech-upgrade #root .page-wrap :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea)::placeholder {
+  color: var(--paxi-ui-muted);
+  opacity: .82;
+}
+body.paxi-fintech-upgrade #root .page-wrap :is(label, .input-group, .form-group) { color: var(--paxi-ui-ink); }
+body.paxi-fintech-upgrade #root .page-wrap :is(.field-hint, .input-hint, .muted-caption, .section-caption, .tab-caption, .form-note) {
+  color: var(--paxi-ui-muted);
+  line-height: 1.6;
+}
+body.paxi-fintech-upgrade #root :is(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid var(--paxi-ui-focus);
+  outline-offset: 3px;
+}
+body.paxi-fintech-upgrade #root :is(button, input, select, textarea):disabled {
+  cursor: not-allowed;
+  opacity: .58;
+}
+
+/* Page-specific polish that stays out of payment calculations and transaction state. */
+body.paxi-fintech-upgrade #root .home-command-centre .home-balance-layout {
+  border-radius: 26px;
+  overflow: hidden;
+  box-shadow: var(--paxi-ui-shadow-raised);
+}
+body.paxi-fintech-upgrade #root .home-action-grid .home-action,
+body.paxi-fintech-upgrade #root .home-services-grid button {
+  border: 1px solid var(--paxi-ui-line);
+  border-radius: 17px;
+  background: var(--paxi-ui-surface);
+  box-shadow: var(--paxi-ui-shadow);
+}
+body.paxi-fintech-upgrade #root :is(.pay-option-card, .finance-tile, .grow-planning-card, .grow-reward-link, .more-service-card) {
+  border-radius: 18px;
+}
+body.paxi-fintech-upgrade #root :is(.pay-option-card, .finance-tile, .grow-planning-card, .more-service-card):hover {
+  border-color: #a9c2f4;
+  box-shadow: var(--paxi-ui-shadow-raised);
+}
+body.paxi-fintech-upgrade #root :is(.pay-hero, .grow-hero, .receive-hero, .settings-hero, .savings-command-hero, .deposit-hero, .card-launch-hero) {
+  border-radius: 24px;
+  overflow: hidden;
+}
+body.paxi-fintech-upgrade #root :is(.transaction-item, .home-transaction-row, .paxi-transaction-row, .unified-transaction-row, .savings-activity-row) {
+  border-color: var(--paxi-ui-line);
+}
+body.paxi-fintech-upgrade #root :is(.status-pill, .tx-status, .transaction-status, .me-status, .receiving-state) {
+  border-radius: 999px;
+  font-weight: 750;
+}
+body.paxi-fintech-upgrade #root :is(.paxi-modal, .modal-box, .savings-modal-panel, .savings-modal, .paxi-sheet, .bank-picker-panel) {
+  border: 1px solid var(--paxi-ui-line);
+  border-radius: 24px;
+  box-shadow: var(--paxi-ui-shadow-raised);
+}
+body.paxi-fintech-upgrade #root :is(.paxi-modal, .modal-box, .savings-modal-panel, .savings-modal, .paxi-sheet, .bank-picker-panel) :is(h1,h2,h3,p,label) {
+  color: inherit;
+}
+body.paxi-fintech-upgrade #root :is(.bottom-nav.paxi-primary-nav, .paxi-primary-nav) {
+  border-color: var(--paxi-ui-line);
+  box-shadow: 0 -8px 26px rgba(20, 36, 59, .08);
+}
+body.paxi-fintech-upgrade #root .paxi-primary-link.active {
+  font-weight: 800;
+}
+body.paxi-fintech-upgrade #root :is(.me-list-row, .settings-row, .settings-action-card, .settings-legal-links) {
+  border-color: var(--paxi-ui-line);
+}
+
+/* Dark mode uses the same surfaces and hierarchy instead of light default cards. */
+body.theme-dark.paxi-fintech-upgrade,
+body.theme-dark.paxi-fintech-upgrade #root { background: var(--paxi-ui-bg); color: var(--paxi-ui-ink); }
+body.theme-dark.paxi-fintech-upgrade #root :is(
+  .card, .paxi-card, .transactions, .settings-card, .settings-action-card,
+  .me-list, .me-account-card, .me-quick-card, .wallet-links-card, .activity-card,
+  .finance-note-card, .finance-tile, .quick-action, .profile-hero-card,
+  .history-tools, .history-summary, .support-card, .support-status-card,
+  .support-chat-card, .support-form, .airtime-form-card, .utility-form-card,
+  .deposit-balance-card, .deposit-method-card, .deposit-status-card,
+  .receive-account-card, .receive-bank-card, .receiving-details,
+  .savings-goal-card, .savings-activity-card, .savings-notification-card,
+  .savings-create-card, .savings-state-card, .rewards-checkin-card,
+  .investment-product-card, .tier-card, .kyc-progress-panel, .paxi-state-card,
+  .home-action-grid .home-action, .home-services-grid button
+) {
+  background: var(--paxi-ui-surface);
+  border-color: var(--paxi-ui-line);
+  color: var(--paxi-ui-ink);
+  box-shadow: var(--paxi-ui-shadow);
+}
+body.theme-dark.paxi-fintech-upgrade #root :is(
+  .section-page-header h1, .wallet-header h1, .page-intro h1, .tab-intro h1,
+  .section-heading-row h2, .home-section-heading h2, .pay-section-heading h2,
+  .grow-section-heading h2, .settings-hero h1
+) { color: var(--paxi-ui-ink); }
+body.theme-dark.paxi-fintech-upgrade #root .page-wrap :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+  background: #0d1b2e;
+  border-color: var(--paxi-ui-line);
+  color: var(--paxi-ui-ink);
+}
+body.theme-dark.paxi-fintech-upgrade #root .page-wrap :is(input, select, textarea)::placeholder { color: var(--paxi-ui-muted); }
+body.theme-dark.paxi-fintech-upgrade #root :is(.paxi-primary-nav, .bottom-nav) {
+  background: rgba(17, 30, 50, .96);
+  border-color: var(--paxi-ui-line);
+}
+
+/* Desktop spacing and compact-phone safeguards. */
+@media (min-width: 960px) {
+  body.paxi-fintech-upgrade #root .page-wrap { padding-top: 34px; }
+}
+@media (max-width: 700px) {
+  body.paxi-fintech-upgrade #root .page-wrap { padding-top: 16px; }
+  body.paxi-fintech-upgrade #root :is(.pay-hero, .grow-hero, .receive-hero, .settings-hero, .savings-command-hero) {
+    border-radius: 20px;
+  }
+  body.paxi-fintech-upgrade #root :is(.card, .paxi-card, .transactions, .settings-card, .settings-action-card) {
+    border-radius: 18px;
+  }
+}
+@media (max-width: 380px) {
+  body.paxi-fintech-upgrade #root .page-wrap { padding-inline: 0; }
+  body.paxi-fintech-upgrade #root :is(.pay-hero, .grow-hero, .receive-hero, .settings-hero, .savings-command-hero) {
+    padding-inline: 17px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  body.paxi-fintech-upgrade #root *,
+  body.paxi-fintech-upgrade #root *::before,
+  body.paxi-fintech-upgrade #root *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+@media (prefers-contrast: more) {
+  body.paxi-fintech-upgrade #root :is(.card, .paxi-card, .transactions, .settings-card, .settings-action-card, input, select, textarea, button) {
+    border-color: currentColor;
+  }
+}
