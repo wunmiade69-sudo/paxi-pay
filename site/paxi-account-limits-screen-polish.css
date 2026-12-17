@@ -1,0 +1,199 @@
+/* PAXI 1.41.0 — Account limits & tier experience
+   Presentation-only. Tier values, eligibility, KYC state and navigation remain in the existing app logic. */
+.account-limits-page {
+  width:min(100% - 28px,780px) !important;
+  padding-top:16px !important;
+  padding-bottom:max(116px,env(safe-area-inset-bottom)) !important;
+  color:var(--paxi-ink);
+}
+.account-limits-page > .section-heading-row { margin-bottom:13px; }
+.account-limits-page .account-tier-hero {
+  position:relative;
+  grid-template-columns:54px minmax(0,1fr) auto;
+  gap:14px;
+  min-height:112px;
+  margin:8px 0 14px;
+  padding:19px;
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:22px;
+  background:linear-gradient(132deg,#102947 0%,#124a70 58%,#087d78 100%);
+  box-shadow:0 15px 34px rgba(14,43,73,.16);
+}
+.account-limits-page .account-tier-hero::after {
+  content:"";
+  position:absolute;
+  width:170px;height:170px;right:-65px;top:-105px;
+  border:1px solid rgba(255,255,255,.13);border-radius:50%;
+  box-shadow:0 0 0 22px rgba(255,255,255,.035),0 0 0 46px rgba(255,255,255,.025);
+  pointer-events:none;
+}
+.account-limits-page .account-tier-hero-icon {
+  width:54px;height:54px;border-radius:17px;
+  background:rgba(255,255,255,.13);
+  color:#9af0d9;font-size:20px;
+}
+.account-limits-page .account-tier-hero-copy { position:relative;z-index:1; }
+.account-limits-page .account-tier-hero-copy .eyebrow {
+  color:#a6e9d9;font-size:9px;font-weight:800;letter-spacing:.15em;
+}
+.account-limits-page .account-tier-hero-copy h1 {
+  margin:4px 0 5px;color:#fff;font-size:clamp(22px,5vw,27px);
+  line-height:1.08;letter-spacing:-.045em;font-weight:780;
+}
+.account-limits-page .account-tier-hero-copy p {
+  max-width:38ch;color:rgba(255,255,255,.76);font-size:11px;line-height:1.5;
+}
+.account-limits-page .account-tier-status {
+  position:relative;z-index:1;align-self:start;margin-top:2px;
+  padding:6px 9px;border:1px solid rgba(155,240,218,.32);border-radius:999px;
+  background:rgba(7,33,49,.24);color:#a7f0dc;font-size:8px;font-weight:850;letter-spacing:.1em;
+}
+.account-limits-page .account-info-card {
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  margin:0 0 17px;padding:16px 18px;
+  border:1px solid var(--paxi-border);border-radius:18px;
+  background:var(--paxi-surface);box-shadow:0 8px 22px rgba(15,35,65,.04);
+}
+.account-limits-page .account-info-card > p {
+  margin:0;color:var(--paxi-ink-muted);font-size:10px;font-weight:650;
+}
+.account-limits-page .account-info-number {
+  display:flex;align-items:center;gap:10px;min-width:0;
+}
+.account-limits-page .account-info-number > span {
+  color:var(--paxi-ink);font-size:15px;font-weight:780;
+  font-variant-numeric:tabular-nums;letter-spacing:.035em;
+}
+.account-limits-page .account-info-number .icon-btn {
+  display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;
+  border:1px solid var(--paxi-border);border-radius:11px;
+  background:var(--paxi-surface-soft,var(--paxi-surface));color:var(--paxi-accent,#087f78);
+}
+.account-limits-page > .card {
+  margin:0 0 16px;padding:19px clamp(15px,4vw,21px);
+  border:1px solid var(--paxi-border);border-radius:20px;
+  background:var(--paxi-surface);box-shadow:0 8px 24px rgba(15,35,65,.045);
+}
+.account-limits-page .section-heading-row { align-items:center;gap:12px;margin-bottom:13px; }
+.account-limits-page .section-heading-row .eyebrow {
+  color:var(--paxi-ink-muted);font-size:9px;font-weight:850;letter-spacing:.14em;
+}
+.account-limits-page .section-heading-row h2 {
+  margin:3px 0 0;color:var(--paxi-ink);font-size:17px;line-height:1.2;
+  letter-spacing:-.025em;font-weight:760;
+}
+.account-limits-page .premium-tier-ladder { display:grid;gap:10px; }
+.account-limits-page .premium-tier-card {
+  position:relative;display:grid;gap:12px;margin:0!important;padding:15px!important;
+  border:1px solid var(--paxi-border)!important;border-radius:16px!important;
+  background:var(--paxi-surface)!important;box-shadow:none!important;
+}
+.account-limits-page .premium-tier-card.current {
+  border-color:rgba(8,143,128,.42)!important;
+  background:linear-gradient(120deg,rgba(8,143,128,.075),var(--paxi-surface) 72%)!important;
+  box-shadow:inset 3px 0 #0a9b88!important;
+}
+.account-limits-page .tier-card-top { display:flex;align-items:center;gap:11px;min-width:0; }
+.account-limits-page .tier-card-icon {
+  display:grid;place-items:center;flex:0 0 39px;width:39px;height:39px;
+  border-radius:13px;background:var(--paxi-surface-soft,#f1f5f8);
+  color:var(--paxi-accent,#087f78);font-size:15px;
+}
+.account-limits-page .tier-card-name { color:var(--paxi-ink);font-size:13px;font-weight:780; }
+.account-limits-page .tier-card-subtitle { margin-top:3px;color:var(--paxi-ink-muted);font-size:10px;line-height:1.4; }
+.account-limits-page .tier-card-current-pill,
+.account-limits-page .tier-card-next-pill {
+  flex:0 0 auto;margin-left:auto;padding:6px 8px;border-radius:999px;
+  font-size:8px;font-weight:850;letter-spacing:.08em;
+}
+.account-limits-page .tier-card-current-pill { color:#087b67;background:#e5f6ef; }
+.account-limits-page .tier-card-next-pill { color:#245f9c;background:#eaf2fc; }
+.account-limits-page .tier-eligibility-list { display:grid;gap:8px;padding:1px 0 0 3px; }
+.account-limits-page .tier-eligibility-list > div {
+  display:flex;align-items:flex-start;gap:9px;color:var(--paxi-ink-muted);
+  font-size:10px;line-height:1.45;
+}
+.account-limits-page .tier-eligibility-list i { margin-top:2px;color:#139777;font-size:10px; }
+.account-limits-page .tier-reference {
+  margin:0;padding-top:9px;border-top:1px solid var(--paxi-border);
+  color:var(--paxi-ink-muted);font-size:9px;line-height:1.5;
+}
+.account-limits-page .account-limits-kyc-card .section-heading-row { flex-wrap:wrap; }
+.account-limits-page .kyc-badge {
+  flex:0 0 auto;padding:6px 9px;border-radius:999px;
+  font-size:9px;font-weight:750;letter-spacing:.01em;
+}
+.account-limits-page .account-kyc-row {
+  display:flex;align-items:center;gap:12px;padding:13px 0;
+  border-top:1px solid var(--paxi-border);
+}
+.account-limits-page .account-kyc-row .field-icon {
+  display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;
+  border-radius:13px;background:var(--paxi-surface-soft,#f1f5f8);
+  color:var(--paxi-accent,#087f78);font-size:16px;
+}
+.account-limits-page .account-kyc-row .field-text { min-width:0; }
+.account-limits-page .account-kyc-row .field-value { color:var(--paxi-ink);font-size:12px;font-weight:750; }
+.account-limits-page .account-kyc-row small {
+  display:block;margin-top:4px;color:var(--paxi-ink-muted);font-size:10px;line-height:1.5;
+}
+.account-limits-page .account-limits-kyc-card > .main-btn,
+.account-limits-page > .tier-upgrade-cta {
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  min-height:45px;padding:11px 15px;border-radius:13px;
+  font-size:11px;font-weight:780;letter-spacing:.005em;
+}
+.account-limits-page .account-limits-kyc-card > .main-btn { width:100%;margin-top:9px; }
+.account-limits-page .tier-policy-note {
+  display:flex;align-items:flex-start;gap:12px;
+  border-color:rgba(28,111,164,.16)!important;
+  background:linear-gradient(120deg,rgba(28,111,164,.055),var(--paxi-surface))!important;
+}
+.account-limits-page .tier-policy-note > i {
+  display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;
+  border-radius:12px;background:rgba(28,111,164,.1);color:#367eb2;font-size:14px;
+}
+.account-limits-page .tier-policy-note strong { color:var(--paxi-ink);font-size:11px;font-weight:780; }
+.account-limits-page .tier-policy-note p {
+  margin:4px 0 0;color:var(--paxi-ink-muted);font-size:10px;line-height:1.5;
+}
+.account-limits-page > .tier-upgrade-cta { width:100%;margin:0 0 14px; }
+.account-limits-page button:focus-visible {
+  outline:3px solid rgba(24,128,190,.4);outline-offset:3px;
+}
+body.theme-dark .account-limits-page .account-info-card,
+body.theme-dark .account-limits-page > .card {
+  border-color:#293850;background:#141e31;box-shadow:none;
+}
+body.theme-dark .account-limits-page .premium-tier-card { border-color:#293850!important;background:#141e31!important; }
+body.theme-dark .account-limits-page .premium-tier-card.current {
+  border-color:rgba(63,202,178,.48)!important;
+  background:linear-gradient(120deg,rgba(19,145,128,.16),#141e31 72%)!important;
+}
+body.theme-dark .account-limits-page .tier-card-icon,
+body.theme-dark .account-limits-page .account-kyc-row .field-icon {
+  background:#1d2c42;color:#83dfcc;
+}
+body.theme-dark .account-limits-page .tier-card-current-pill { color:#9ae7d4;background:#173a35; }
+body.theme-dark .account-limits-page .tier-card-next-pill { color:#a9cbf4;background:#1b304a; }
+body.theme-dark .account-limits-page .tier-policy-note {
+  border-color:#2b4560!important;background:linear-gradient(120deg,#172c40,#141e31)!important;
+}
+body.theme-dark .account-limits-page .tier-policy-note > i { background:#203c53;color:#9bc9ed; }
+@media(max-width:560px) {
+  .account-limits-page { width:min(100% - 24px,780px)!important; }
+  .account-limits-page .account-tier-hero {
+    grid-template-columns:46px minmax(0,1fr);gap:11px;min-height:0;padding:16px;
+  }
+  .account-limits-page .account-tier-hero-icon { width:46px;height:46px;border-radius:14px; }
+  .account-limits-page .account-tier-status { grid-column:2;justify-self:start;margin-top:-3px; }
+  .account-limits-page .account-info-card { align-items:flex-start;flex-direction:column;gap:8px;padding:14px 15px; }
+  .account-limits-page .account-info-number { width:100%;justify-content:space-between; }
+  .account-limits-page .account-info-number > span { font-size:14px; }
+  .account-limits-page > .card { padding:16px 14px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .account-limits-page *, .account-limits-page *::before, .account-limits-page *::after {
+    transition:none!important;animation:none!important;scroll-behavior:auto!important;
+  }
+}
