@@ -1,0 +1,64 @@
+/* PAXI 1.34.0 — recurring schedule management */
+body.paxi-fintech-upgrade #root .recurring-page{width:min(100% - 30px,820px);max-width:820px;margin-inline:auto;padding:12px 0 calc(110px + env(safe-area-inset-bottom));color:var(--paxi-me-ink,#172b43)}
+.recurring-intro-card{position:relative;overflow:hidden;margin:10px 0 14px;padding:22px;border:1px solid var(--paxi-me-line,#e1e9f1);border-radius:21px;background:radial-gradient(circle at 94% 4%,rgba(42,105,238,.13),transparent 34%),var(--paxi-me-surface,#fff)}
+.recurring-hero-icon{display:grid;place-items:center;width:42px;height:42px;margin-bottom:13px;border:1px solid rgba(42,105,238,.15);border-radius:14px;background:rgba(42,105,238,.09);color:var(--paxi-me-blue,#2867ef);font-size:23px}
+.recurring-eyebrow{color:var(--paxi-me-blue,#2867ef);font-size:9px;font-weight:700;letter-spacing:.14em}
+.recurring-intro-card h1{max-width:440px;margin:7px 0 8px;font-size:clamp(21px,4vw,28px);font-weight:650;line-height:1.2;letter-spacing:-.035em}
+.recurring-intro-card p{max-width:570px;margin:0;color:var(--paxi-me-muted,#718198);font-size:11px;line-height:1.65}
+.recurring-safety-note{display:flex;align-items:center;gap:8px;width:max-content;max-width:100%;margin-top:15px;padding:8px 11px;border:1px solid rgba(21,135,101,.18);border-radius:10px;background:rgba(21,135,101,.07);color:#168568;font-size:10px;font-weight:600}
+.recurring-safety-dot{width:7px;height:7px;flex:none;border-radius:50%;background:#168568}
+.recurring-transfer-link{display:inline-flex;align-items:center;gap:7px;margin-top:17px;color:var(--paxi-me-blue,#2867ef);font-size:11px;font-weight:650;text-decoration:none}
+.recurring-overview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 22px}
+.recurring-overview-card{display:grid;gap:5px;padding:13px 15px;border:1px solid var(--paxi-me-line,#e1e9f1);border-radius:15px;background:var(--paxi-me-surface,#fff)}
+.recurring-overview-card span{color:var(--paxi-me-muted,#718198);font-size:10px}
+.recurring-overview-card strong{font-size:20px;font-weight:650;font-variant-numeric:tabular-nums}
+.recurring-list-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:11px}
+.recurring-list-heading h2{margin:0;font-size:15px;font-weight:650;letter-spacing:-.02em}
+.recurring-list-heading p{margin:4px 0 0;color:var(--paxi-me-muted,#718198);font-size:10px}
+.recurring-refresh{display:grid;place-items:center;width:37px;height:37px;border:1px solid var(--paxi-me-line,#e1e9f1);border-radius:12px;background:var(--paxi-me-surface,#fff);color:var(--paxi-me-blue,#2867ef);font-size:19px}
+.recurring-refresh:disabled{opacity:.55}
+.recurring-filters{display:flex;gap:5px;max-width:100%;overflow-x:auto;margin:0 0 13px;padding:4px;border:1px solid var(--paxi-me-line,#e1e9f1);border-radius:13px;background:var(--paxi-me-soft,#f4f8fc);scrollbar-width:none}
+.recurring-filters::-webkit-scrollbar{display:none}
+.recurring-filters button{flex:none;min-height:32px;padding:0 12px;border:0;border-radius:9px;background:transparent;color:var(--paxi-me-muted,#718198);font-size:10px;font-weight:600}
+.recurring-filters button.active{background:var(--paxi-me-surface,#fff);color:var(--paxi-me-blue,#2867ef);box-shadow:0 2px 8px rgba(17,42,70,.08)}
+.recurring-schedule-list{display:grid;gap:10px}
+.recurring-schedule-card{padding:16px;border:1px solid var(--paxi-me-line,#e1e9f1);border-radius:17px;background:var(--paxi-me-surface,#fff)}
+.recurring-schedule-top{display:flex;align-items:center;gap:9px}
+.recurring-schedule-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--paxi-me-soft,#f4f8fc);color:var(--paxi-me-blue,#2867ef);font-size:18px}
+.recurring-status{margin-left:auto;padding:6px 9px;border-radius:8px;background:var(--paxi-me-soft,#f4f8fc);color:var(--paxi-me-muted,#718198);font-size:9px;font-weight:600}
+.recurring-status-active{background:rgba(42,105,238,.09);color:var(--paxi-me-blue,#2867ef)}
+.recurring-status-paused{background:rgba(190,128,28,.1);color:#a56a12}
+.recurring-status-cancelled{background:rgba(110,125,145,.12);color:var(--paxi-me-muted,#718198)}
+.recurring-schedule-amount{display:block;margin-top:13px;font-size:20px;font-weight:650;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.recurring-schedule-destination{display:block;margin-top:3px;color:var(--paxi-me-muted,#718198);font-size:10px;overflow-wrap:anywhere}
+.recurring-schedule-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px;padding:12px 0;border-top:1px solid var(--paxi-me-line,#e1e9f1);border-bottom:1px solid var(--paxi-me-line,#e1e9f1)}
+.recurring-schedule-meta div{display:grid;gap:4px;min-width:0}
+.recurring-schedule-meta span{color:var(--paxi-me-muted,#718198);font-size:9px}
+.recurring-schedule-meta strong{font-size:11px;font-weight:600;text-transform:capitalize;overflow-wrap:anywhere}
+.recurring-schedule-actions{display:flex;justify-content:flex-end;margin-top:12px}
+.recurring-cancel-button{min-height:36px;padding:0 12px;border:1px solid rgba(190,68,68,.2);border-radius:10px;background:rgba(190,68,68,.06);color:#b34343;font-size:10px;font-weight:600}
+.recurring-cancel-button:disabled{opacity:.55}
+.recurring-no-action{align-self:center;color:var(--paxi-me-muted,#718198);font-size:9px}
+.recurring-empty{display:grid;justify-items:center;gap:9px;padding:29px 19px;border:1px solid var(--paxi-me-line,#e1e9f1);border-radius:18px;text-align:center;background:var(--paxi-me-surface,#fff)}
+.recurring-empty-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--paxi-me-soft,#f4f8fc);color:var(--paxi-me-blue,#2867ef);font-size:20px}
+.recurring-empty h3{margin:0;font-size:15px;font-weight:650}
+.recurring-empty p{max-width:47ch;margin:0;color:var(--paxi-me-muted,#718198);font-size:10px;line-height:1.65}
+.recurring-primary-button,.recurring-secondary-button{display:inline-flex;align-items:center;justify-content:center;min-height:38px;margin-top:5px;padding:0 14px;border:1px solid var(--paxi-me-line,#e1e9f1);border-radius:11px;background:var(--paxi-me-soft,#f4f8fc);color:var(--paxi-me-blue,#2867ef);font-size:10px;font-weight:650;text-decoration:none}
+.recurring-loading{display:grid;gap:10px}
+.recurring-skeleton{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:16px;border:1px solid var(--paxi-me-line,#e1e9f1);border-radius:16px;background:var(--paxi-me-surface,#fff)}
+.recurring-skeleton i,.recurring-skeleton span,.recurring-skeleton b{display:block;border-radius:8px;background:linear-gradient(100deg,var(--paxi-me-soft,#f4f8fc),var(--paxi-me-line,#e1e9f1),var(--paxi-me-soft,#f4f8fc));background-size:220% 100%;animation:recurring-shimmer 1.3s ease-in-out infinite}
+.recurring-skeleton i{grid-row:span 2;width:34px;height:34px}.recurring-skeleton span{height:11px;width:50%}.recurring-skeleton b{grid-column:2;height:25px;width:100%}
+@keyframes recurring-shimmer{to{background-position:-220% 0}}
+.recurring-confirm-backdrop{position:fixed;z-index:1000;inset:0;display:grid;place-items:center;padding:18px;background:rgba(7,18,34,.55);backdrop-filter:blur(5px)}
+.recurring-confirm-dialog{width:min(100%,390px);padding:22px;border:1px solid var(--paxi-me-line,#e1e9f1);border-radius:20px;background:var(--paxi-me-surface,#fff);box-shadow:0 20px 70px rgba(0,0,0,.2)}
+.recurring-confirm-icon{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:rgba(190,68,68,.09);color:#b34343;font-size:19px}
+.recurring-confirm-dialog h2{margin:13px 0 6px;font-size:17px;font-weight:650}
+.recurring-confirm-dialog p{margin:0;color:var(--paxi-me-muted,#718198);font-size:11px;line-height:1.6}
+.recurring-confirm-actions{display:flex;gap:9px;margin-top:18px}
+.recurring-confirm-actions button{flex:1;min-height:40px;margin:0}
+.recurring-danger-button{border:1px solid rgba(190,68,68,.2);border-radius:11px;background:#b34343;color:#fff;font-size:10px;font-weight:650}
+body.theme-dark.paxi-fintech-upgrade #root .recurring-page :is(.recurring-intro-card,.recurring-overview-card,.recurring-schedule-card,.recurring-empty,.recurring-confirm-dialog,.recurring-refresh,.recurring-skeleton){border-color:var(--paxi-me-line);background-color:var(--paxi-me-surface)}
+body.theme-dark.paxi-fintech-upgrade #root .recurring-page .recurring-filters{border-color:var(--paxi-me-line);background:var(--paxi-me-soft)}
+body.theme-dark.paxi-fintech-upgrade #root .recurring-page .recurring-filters button.active{background:var(--paxi-me-surface)}
+@media(max-width:480px){body.paxi-fintech-upgrade #root .recurring-page{width:min(100% - 24px,820px);padding-top:8px}.recurring-intro-card{padding:18px;border-radius:18px}.recurring-confirm-actions{flex-direction:column-reverse}}
+@media(prefers-reduced-motion:reduce){.recurring-skeleton i,.recurring-skeleton span,.recurring-skeleton b{animation:none}}
