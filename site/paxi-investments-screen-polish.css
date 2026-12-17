@@ -1,0 +1,65 @@
+/* PAXI 1.33.0 — Investments catalogue and watchlist polish. */
+body.paxi-fintech-upgrade #root .investments-page {
+  width:min(100% - 32px,860px); max-width:860px; margin-inline:auto;
+  padding:14px 0 calc(108px + env(safe-area-inset-bottom));
+  color:var(--paxi-me-ink,#172b43);
+}
+.investments-page .investments-hero {
+  margin:10px 0 20px; padding:clamp(19px,4vw,27px);
+  border:1px solid var(--paxi-me-line,#e1e9f1); border-radius:21px;
+  background:radial-gradient(circle at 92% 10%,rgba(38,103,239,.10),transparent 34%),var(--paxi-me-surface,#fff);
+}
+.investments-page .investments-hero .eyebrow { color:var(--paxi-me-blue,#2867ef); font-size:9px; font-weight:700; letter-spacing:.14em; }
+.investments-page .investments-hero h1 { margin:8px 0 7px; font-size:clamp(22px,4.5vw,29px); font-weight:650; line-height:1.2; letter-spacing:-.035em; }
+.investments-page .investments-hero p { max-width:54ch; margin:0; color:var(--paxi-me-muted,#718198); font-size:12px; line-height:1.6; }
+.investment-hero-stats { display:flex; flex-wrap:wrap; gap:9px; margin-top:18px; }
+.investment-hero-stats > div { display:grid; gap:3px; min-width:112px; padding:10px 13px; border:1px solid var(--paxi-me-line,#e1e9f1); border-radius:13px; background:var(--paxi-me-surface,#fff); }
+.investment-hero-stats strong { font-size:17px; font-weight:650; font-variant-numeric:tabular-nums; }
+.investment-hero-stats span { color:var(--paxi-me-muted,#718198); font-size:9px; }
+.investment-section-heading { display:flex; justify-content:space-between; align-items:end; gap:12px; margin:0 1px 11px; }
+.investment-section-heading h2 { margin:0; font-size:15px; font-weight:650; letter-spacing:-.02em; }
+.investment-section-heading p { margin:4px 0 0; color:var(--paxi-me-muted,#718198); font-size:10px; }
+.investment-filter { display:flex; gap:5px; width:max-content; max-width:100%; margin:0 0 13px; padding:4px; border:1px solid var(--paxi-me-line,#e1e9f1); border-radius:13px; background:var(--paxi-me-soft,#f4f8fc); }
+.investment-filter button { min-height:34px; padding:0 13px; border:0; border-radius:9px; background:transparent; color:var(--paxi-me-muted,#718198); font-size:10px; font-weight:600; }
+.investment-filter button.active { background:var(--paxi-me-surface,#fff); color:var(--paxi-me-blue,#2867ef); box-shadow:0 2px 8px rgba(17,42,70,.08); }
+.investment-product-list { display:grid; gap:11px; }
+.investment-product-card { padding:17px; border:1px solid var(--paxi-me-line,#e1e9f1); border-radius:17px; background:var(--paxi-me-surface,#fff); }
+.investment-product-top { display:flex; align-items:center; gap:8px; }
+.investment-product-mark { display:grid; place-items:center; width:34px; height:34px; border-radius:11px; background:var(--paxi-me-soft,#f4f8fc); color:var(--paxi-me-blue,#2867ef); font-size:15px; font-weight:700; }
+.investment-product-label { color:var(--paxi-me-muted,#718198); font-size:8px; font-weight:700; letter-spacing:.12em; }
+.investment-product-card h3 { margin:12px 0 3px; font-size:15px; font-weight:650; line-height:1.35; overflow-wrap:anywhere; }
+.investment-product-provider { margin:0; color:var(--paxi-me-muted,#718198); font-size:10px; }
+.investment-minimum { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:15px; padding:12px 0; border-top:1px solid var(--paxi-me-line,#e1e9f1); border-bottom:1px solid var(--paxi-me-line,#e1e9f1); }
+.investment-minimum span { color:var(--paxi-me-muted,#718198); font-size:10px; }
+.investment-minimum strong { font-size:14px; font-weight:650; font-variant-numeric:tabular-nums; }
+.investment-product-actions { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-top:12px; }
+.investment-save { min-height:38px; padding:0 13px; border:1px solid var(--paxi-me-line,#e1e9f1); border-radius:11px; background:var(--paxi-me-soft,#f4f8fc); color:var(--paxi-me-blue,#2867ef); font-size:10px; font-weight:600; }
+.investment-save.is-saved { border-color:rgba(22,133,104,.2); background:rgba(22,133,104,.08); color:#168568; }
+.investment-save:disabled { opacity:.6; }
+.investment-unavailable { color:var(--paxi-me-muted,#718198); font-size:9px; }
+.investment-state { display:grid; justify-items:center; gap:9px; padding:30px 20px; border:1px solid var(--paxi-me-line,#e1e9f1); border-radius:18px; text-align:center; }
+.investment-state-icon { display:grid; place-items:center; width:44px; height:44px; border-radius:14px; background:var(--paxi-me-soft,#f4f8fc); color:var(--paxi-me-blue,#2867ef); font-size:20px; }
+.investment-state h2 { margin:0; font-size:16px; font-weight:650; }
+.investment-state p { max-width:44ch; margin:0; color:var(--paxi-me-muted,#718198); font-size:11px; line-height:1.6; }
+.investment-state .main-btn,.investment-state .ghost-btn { margin-top:5px; }
+.investment-skeleton-list { display:grid; gap:10px; }
+.investment-skeleton { display:grid; grid-template-columns:34px 1fr; gap:9px 11px; padding:16px; border:1px solid var(--paxi-me-line,#e1e9f1); border-radius:17px; }
+.investment-skeleton i,.investment-skeleton span,.investment-skeleton b { display:block; border-radius:8px; background:linear-gradient(100deg,var(--paxi-me-soft,#f4f8fc),var(--paxi-me-line,#e1e9f1),var(--paxi-me-soft,#f4f8fc)); background-size:220% 100%; animation:investment-shimmer 1.3s ease-in-out infinite; }
+.investment-skeleton i { grid-row:span 3; width:34px; height:34px; }
+.investment-skeleton span { width:55%; height:11px; }
+.investment-skeleton span.short { width:35%; height:9px; }
+.investment-skeleton b { grid-column:2; width:100%; height:34px; }
+@keyframes investment-shimmer { to { background-position:-220% 0; } }
+body.theme-dark.paxi-fintech-upgrade #root .investments-page .investments-hero,
+body.theme-dark.paxi-fintech-upgrade #root .investment-product-card,
+body.theme-dark.paxi-fintech-upgrade #root .investment-state,
+body.theme-dark.paxi-fintech-upgrade #root .investment-skeleton { border-color:var(--paxi-me-line); background-color:var(--paxi-me-surface); }
+body.theme-dark.paxi-fintech-upgrade #root .investment-filter { background:var(--paxi-me-soft); border-color:var(--paxi-me-line); }
+body.theme-dark.paxi-fintech-upgrade #root .investment-filter button.active { background:var(--paxi-me-surface); }
+@media(max-width:480px) {
+ body.paxi-fintech-upgrade #root .investments-page { width:min(100% - 24px,860px); padding-top:9px; }
+ .investments-page .investments-hero { border-radius:18px; }
+ .investment-product-actions { align-items:stretch; }
+ .investment-save { flex:1 1 100%; }
+}
+@media(prefers-reduced-motion:reduce) { .investment-skeleton i,.investment-skeleton span,.investment-skeleton b { animation:none; } }
