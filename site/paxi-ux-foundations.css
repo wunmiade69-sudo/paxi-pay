@@ -1,0 +1,340 @@
+/* PAXI Pay 1.12.0 — cross-screen UX foundations.
+   Presentation-only cascade: no routes, validation rules, payment math, API calls,
+   transaction state, authentication, or KYC behavior is changed. */
+
+:root {
+  --paxi-ux-ink: #14243b;
+  --paxi-ux-muted: #53657c;
+  --paxi-ux-line: #d8e2ee;
+  --paxi-ux-line-strong: #bdcbdc;
+  --paxi-ux-surface: #ffffff;
+  --paxi-ux-surface-soft: #f7f9fc;
+  --paxi-ux-canvas: #f2f5fa;
+  --paxi-ux-brand: #1652f0;
+  --paxi-ux-brand-soft: #edf3ff;
+  --paxi-ux-focus: #245fe9;
+  --paxi-ux-success: #087653;
+  --paxi-ux-danger: #b42318;
+  --paxi-ux-radius: 18px;
+  --paxi-ux-radius-sm: 13px;
+  --paxi-ux-shadow: 0 7px 22px rgba(15, 38, 72, .055);
+  --paxi-ux-shadow-raised: 0 13px 34px rgba(15, 38, 72, .10);
+}
+
+body.theme-dark {
+  --paxi-ux-ink: #f0f5fd;
+  --paxi-ux-muted: #b2c0d4;
+  --paxi-ux-line: #344861;
+  --paxi-ux-line-strong: #526781;
+  --paxi-ux-surface: #111e32;
+  --paxi-ux-surface-soft: #172941;
+  --paxi-ux-canvas: #091321;
+  --paxi-ux-brand: #a8c1ff;
+  --paxi-ux-brand-soft: #1b3151;
+  --paxi-ux-focus: #b8ceff;
+  --paxi-ux-success: #73ddb2;
+  --paxi-ux-danger: #ff9b91;
+  --paxi-ux-shadow: 0 8px 24px rgba(0, 0, 0, .18);
+  --paxi-ux-shadow-raised: 0 15px 38px rgba(0, 0, 0, .28);
+}
+
+body.paxi-fintech-upgrade {
+  color-scheme: light;
+  background: var(--paxi-ux-canvas);
+  color: var(--paxi-ux-ink);
+}
+body.theme-dark.paxi-fintech-upgrade { color-scheme: dark; }
+body.paxi-fintech-upgrade #root,
+body.paxi-fintech-upgrade #root .page-wrap {
+  color: var(--paxi-ux-ink);
+}
+
+/* Reading rhythm: descriptions and supporting copy stay comfortably legible. */
+body.paxi-fintech-upgrade #root .page-wrap :is(p, li, blockquote) {
+  font-size: max(14px, 1em);
+  line-height: 1.58;
+}
+body.paxi-fintech-upgrade #root .page-wrap :is(
+  .page-intro p, .section-page-header p, .wallet-header p, .tab-intro p,
+  .section-caption, .tab-caption, .field-hint, .input-hint, .form-note,
+  .muted-caption, .empty-state-copy, .support-status-copy
+) {
+  color: var(--paxi-ux-muted);
+  font-size: max(13px, 1em);
+  line-height: 1.58;
+}
+body.paxi-fintech-upgrade #root .page-wrap :is(small, .eyebrow, .section-label) {
+  color: var(--paxi-ux-muted);
+  font-size: max(12px, 1em);
+  line-height: 1.45;
+}
+body.paxi-fintech-upgrade #root .page-wrap :is(label, legend, .input-group label, .form-group label) {
+  color: var(--paxi-ux-ink);
+  font-size: max(13px, 1em);
+  font-weight: 700;
+  line-height: 1.4;
+}
+body.paxi-fintech-upgrade #root .page-wrap :is(h1, h2, h3, h4) {
+  color: var(--paxi-ux-ink);
+  text-wrap: pretty;
+}
+body.paxi-fintech-upgrade #root .page-wrap :is(
+  .home-total-balance, .home-balance-secondary strong,
+  .unified-transaction-amount, .home-transaction-row b,
+  .paxi-receipt-rows dd, .receipt-detail-list dd, .card-detail-row strong
+) {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Inputs: consistent height, typography, focus and disabled affordances. */
+body.paxi-fintech-upgrade #root .page-wrap :is(
+  input:not([type="checkbox"]):not([type="radio"]),
+  select, textarea
+) {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid var(--paxi-ux-line-strong);
+  border-radius: 14px;
+  background: var(--paxi-ux-surface);
+  color: var(--paxi-ux-ink);
+  font-size: 16px;
+  line-height: 1.45;
+  box-shadow: inset 0 1px 2px rgba(15, 38, 72, .025);
+  transition: border-color .16s ease, box-shadow .16s ease, background-color .16s ease;
+}
+body.paxi-fintech-upgrade #root .page-wrap :is(
+  input:not([type="checkbox"]):not([type="radio"]), select
+) {
+  min-height: 50px;
+  padding-inline: 14px;
+}
+body.paxi-fintech-upgrade #root .page-wrap textarea {
+  min-height: 108px;
+  padding: 12px 14px;
+}
+body.paxi-fintech-upgrade #root .page-wrap :is(input, select, textarea)::placeholder {
+  color: var(--paxi-ux-muted);
+  opacity: .88;
+}
+body.paxi-fintech-upgrade #root .page-wrap :is(
+  input:not([type="checkbox"]):not([type="radio"]),
+  select, textarea
+):focus {
+  border-color: var(--paxi-ux-focus);
+  outline: 0;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--paxi-ux-focus) 19%, transparent);
+}
+body.paxi-fintech-upgrade #root .page-wrap :is(input, select, textarea):disabled {
+  background: var(--paxi-ux-surface-soft);
+  color: var(--paxi-ux-muted);
+  cursor: not-allowed;
+  opacity: .72;
+}
+body.theme-dark.paxi-fintech-upgrade #root .page-wrap :is(
+  input:not([type="checkbox"]):not([type="radio"]), select, textarea
+) {
+  background: var(--paxi-ux-surface-soft);
+  border-color: var(--paxi-ux-line-strong);
+  color: var(--paxi-ux-ink);
+  box-shadow: none;
+}
+
+/* Controls retain visible touch affordances without changing their actions. */
+body.paxi-fintech-upgrade #root .page-wrap :is(
+  .main-btn, .primary-btn, .airtime-review-btn, .utility-review-btn,
+  .summary-card-btn, .ghost-btn, .outline-btn
+) {
+  min-height: 48px;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 750;
+  line-height: 1.35;
+  touch-action: manipulation;
+}
+body.paxi-fintech-upgrade #root .page-wrap :is(.icon-btn, .eye-btn, .password-toggle, .copy-btn) {
+  min-width: 44px;
+  min-height: 44px;
+  touch-action: manipulation;
+}
+body.paxi-fintech-upgrade #root .page-wrap button:not(:disabled),
+body.paxi-fintech-upgrade #root .page-wrap a {
+  -webkit-tap-highlight-color: transparent;
+}
+body.paxi-fintech-upgrade #root .page-wrap button:disabled,
+body.paxi-fintech-upgrade #root .page-wrap [aria-disabled="true"] {
+  cursor: not-allowed;
+}
+body.paxi-fintech-upgrade #root :is(
+  a, button, input, select, textarea, [tabindex], [role="button"]
+):focus-visible {
+  outline: 3px solid var(--paxi-ux-focus);
+  outline-offset: 3px;
+}
+
+/* Card and section rhythm: less visual noise, clearer grouping. */
+body.paxi-fintech-upgrade #root .page-wrap :is(
+  .card, .paxi-card, .transactions, .settings-card, .settings-action-card,
+  .activity-card, .history-tools, .history-summary, .support-card,
+  .support-form, .support-chat-card, .finance-note-card, .finance-tile,
+  .savings-goal-card, .savings-activity-card, .savings-create-card,
+  .savings-state-card, .rewards-checkin-card, .kyc-progress-panel,
+  .kyc-form-card, .kyc-review-card, .receiving-details, .paxi-state-card
+) {
+  border-color: var(--paxi-ux-line);
+  box-shadow: var(--paxi-ux-shadow);
+}
+body.paxi-fintech-upgrade #root .page-wrap :is(
+  .home-section, .pay-section, .grow-section, .finance-section, .me-section,
+  .settings-section, .savings-section, .ops-section
+) + :is(.home-section, .pay-section, .grow-section, .finance-section, .me-section,
+  .settings-section, .savings-section, .ops-section) {
+  margin-top: 24px;
+}
+body.paxi-fintech-upgrade #root .page-wrap :is(
+  .section-heading-row, .section-heading, .home-section-heading,
+  .pay-section-heading, .grow-section-heading
+) {
+  align-items: center;
+  row-gap: 8px;
+}
+body.paxi-fintech-upgrade #root .page-wrap :is(
+  .section-heading-row h2, .home-section-heading h2,
+  .pay-section-heading h2, .grow-section-heading h2
+) {
+  letter-spacing: -.025em;
+  line-height: 1.25;
+}
+
+/* Transaction rows and state chips are easier to scan at a glance. */
+body.paxi-fintech-upgrade #root .page-wrap :is(
+  .home-transaction-row, .unified-transaction-row, .paxi-transaction-row,
+  .transaction-item, .activity-row
+) {
+  min-width: 0;
+  border-color: var(--paxi-ux-line);
+}
+body.paxi-fintech-upgrade #root .page-wrap :is(
+  .status-pill, .tx-status, .transaction-status, .me-status, .receiving-state
+) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 28px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 750;
+  line-height: 1.25;
+  white-space: normal;
+}
+body.paxi-fintech-upgrade #root .page-wrap :is(
+  .paxi-receipt-rows, .receipt-detail-list, .card-detail-list
+) {
+  min-width: 0;
+}
+body.paxi-fintech-upgrade #root .page-wrap :is(
+  .paxi-receipt-rows > div, .receipt-detail-list > div, .card-detail-row
+) {
+  min-width: 0;
+  border-color: var(--paxi-ux-line);
+}
+body.paxi-fintech-upgrade #root .page-wrap :is(
+  .paxi-receipt-rows dt, .receipt-detail-list dt, .card-detail-row span
+) {
+  color: var(--paxi-ux-muted);
+  font-size: 13px;
+}
+body.paxi-fintech-upgrade #root .page-wrap :is(
+  .paxi-receipt-rows dd, .receipt-detail-list dd
+) {
+  min-width: 0;
+  color: var(--paxi-ux-ink);
+  overflow-wrap: anywhere;
+}
+
+/* Error/helper copy is visually distinct while retaining existing validation. */
+body.paxi-fintech-upgrade #root .page-wrap :is(
+  .field-error, .input-error, .form-error, .error-text, .validation-error
+) {
+  color: var(--paxi-ux-danger);
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.45;
+}
+body.paxi-fintech-upgrade #root .page-wrap :is(.field-success, .input-success, .success-text) {
+  color: var(--paxi-ux-success);
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.45;
+}
+
+/* Primary navigation remains clear in both themes. */
+body.paxi-fintech-upgrade #root :is(.bottom-nav.paxi-primary-nav, .paxi-primary-nav) {
+  border-color: var(--paxi-ux-line);
+}
+body.paxi-fintech-upgrade #root .paxi-primary-link.active {
+  color: var(--paxi-ux-brand);
+  background: var(--paxi-ux-brand-soft);
+}
+body.theme-dark.paxi-fintech-upgrade #root .paxi-primary-link.active {
+  color: var(--paxi-ux-brand);
+  background: var(--paxi-ux-brand-soft);
+}
+
+/* Dense tables and filters scroll within their own region, never the whole page. */
+body.paxi-fintech-upgrade #root .page-wrap :is(
+  .table-responsive, .data-table-wrap, .ops-table-wrap,
+  .tx-filters, .account-method-tabs, .utility-category-tabs,
+  .beneficiary-scroll, .history-export-row, .settings-legal-links
+) {
+  max-width: 100%;
+  overscroll-behavior-inline: contain;
+}
+body.paxi-fintech-upgrade #root .page-wrap :is(
+  .table-responsive, .data-table-wrap, .ops-table-wrap
+) {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Motion preferences, increased contrast and forced-colour environments. */
+@media (prefers-reduced-motion: reduce) {
+  body.paxi-fintech-upgrade #root *,
+  body.paxi-fintech-upgrade #root *::before,
+  body.paxi-fintech-upgrade #root *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+@media (prefers-contrast: more) {
+  body.paxi-fintech-upgrade #root :is(
+    .card, .paxi-card, .transactions, .settings-card,
+    input, select, textarea, button, .status-pill, .tx-status
+  ) {
+    border-color: currentColor !important;
+  }
+}
+@media (forced-colors: active) {
+  body.paxi-fintech-upgrade #root :is(a, button, input, select, textarea, [role="button"]) {
+    forced-color-adjust: auto;
+    outline-color: Highlight;
+  }
+  body.paxi-fintech-upgrade #root .page-wrap :is(.card, .paxi-card, .transactions) {
+    border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+}
+@media (max-width: 640px) {
+  body.paxi-fintech-upgrade #root .page-wrap :is(
+    .card, .paxi-card, .transactions, .settings-card, .settings-action-card,
+    .activity-card, .history-tools, .history-summary, .support-card,
+    .support-form, .finance-note-card, .finance-tile, .savings-goal-card,
+    .savings-activity-card, .savings-create-card, .savings-state-card,
+    .rewards-checkin-card, .kyc-form-card, .kyc-review-card
+  ) {
+    box-shadow: 0 4px 15px rgba(15, 38, 72, .045);
+  }
+}
