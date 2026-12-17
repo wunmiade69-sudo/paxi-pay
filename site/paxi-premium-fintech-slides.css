@@ -1,0 +1,303 @@
+/* PAXI Pay 1.13.0 — premium fintech presentation and onboarding slides.
+   CSS-only. Keeps existing slide content, controls, navigation and app logic intact. */
+
+:root {
+  --paxi-premium-navy: #071a32;
+  --paxi-premium-navy-2: #0c2a4b;
+  --paxi-premium-blue: #2867ef;
+  --paxi-premium-blue-soft: #eaf1ff;
+  --paxi-premium-mint: #18c99a;
+  --paxi-premium-ink: #14253d;
+  --paxi-premium-muted: #63758c;
+  --paxi-premium-line: #dce6f2;
+  --paxi-premium-paper: #f5f8fd;
+  --paxi-premium-card: #ffffff;
+}
+body.theme-dark {
+  --paxi-premium-ink: #eff5ff;
+  --paxi-premium-muted: #b2c2d8;
+  --paxi-premium-line: #30445f;
+  --paxi-premium-paper: #091729;
+  --paxi-premium-card: #11233a;
+  --paxi-premium-blue-soft: #172e51;
+}
+
+/* A confident, editorial composition for the existing onboarding slides. */
+body.frontdoor-body .frontdoor-shell.onboarding-screen {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 860px);
+  min-height: 100svh;
+  padding:
+    max(24px, env(safe-area-inset-top))
+    clamp(20px, 5vw, 54px)
+    calc(28px + env(safe-area-inset-bottom));
+  background:
+    radial-gradient(ellipse at 92% 14%, rgba(40,103,239,.11), transparent 34%),
+    radial-gradient(ellipse at 8% 82%, rgba(24,201,154,.075), transparent 30%),
+    linear-gradient(155deg, #f9fbff 0%, #f1f5fb 100%);
+}
+body.frontdoor-body .onboarding-screen .frontdoor-header {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  min-height: 54px;
+}
+body.frontdoor-body .onboarding-screen .frontdoor-brand {
+  color: var(--paxi-premium-ink);
+  font-size: 19px;
+  font-weight: 850;
+  letter-spacing: -.045em;
+}
+body.frontdoor-body .onboarding-screen .frontdoor-skip {
+  min-height: 44px;
+  padding: 0 15px;
+  border: 1px solid rgba(28,61,105,.13);
+  border-radius: 999px;
+  color: #36516f;
+  background: rgba(255,255,255,.78);
+  font-size: 12px;
+  font-weight: 750;
+}
+body.frontdoor-body .onboarding-screen .onboarding-panel {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: clamp(22px, 4vw, 38px) 0;
+  animation: paxi-slide-enter .42s cubic-bezier(.2,.75,.25,1) both;
+}
+body.frontdoor-body .onboarding-screen .onboarding-panel .paxi-hero-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%, 570px);
+  min-height: clamp(220px, 43vh, 390px);
+  margin: 0 auto clamp(26px, 5vh, 42px);
+  padding: clamp(18px, 4vw, 36px);
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.72);
+  border-radius: clamp(25px, 4vw, 38px);
+  background:
+    radial-gradient(ellipse at 72% 20%, rgba(57,122,255,.2), transparent 38%),
+    radial-gradient(ellipse at 18% 88%, rgba(24,201,154,.15), transparent 38%),
+    linear-gradient(145deg, #102c4e 0%, #0b1f3b 56%, #153d62 100%);
+  box-shadow: 0 28px 70px rgba(7,26,50,.18), inset 0 1px 0 rgba(255,255,255,.16);
+}
+body.frontdoor-body .onboarding-screen .onboarding-panel .paxi-hero-art::before,
+body.frontdoor-body .onboarding-screen .onboarding-panel .paxi-hero-art::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  border: 1px solid rgba(213,234,255,.16);
+  border-radius: 50%;
+}
+body.frontdoor-body .onboarding-screen .onboarding-panel .paxi-hero-art::before {
+  width: min(72vw, 440px);
+  aspect-ratio: 1;
+  right: -18%;
+  top: -48%;
+  box-shadow: 0 0 0 24px rgba(255,255,255,.025), 0 0 0 58px rgba(255,255,255,.018);
+}
+body.frontdoor-body .onboarding-screen .onboarding-panel .paxi-hero-art::after {
+  width: 190px;
+  aspect-ratio: 1;
+  left: -12%;
+  bottom: -44%;
+  border-color: rgba(24,201,154,.22);
+  box-shadow: 0 0 0 24px rgba(24,201,154,.035);
+}
+body.frontdoor-body .onboarding-screen .onboarding-panel .paxi-hero-art svg {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 420px);
+  max-height: 330px;
+  filter: drop-shadow(0 18px 28px rgba(0,0,0,.2));
+}
+body.frontdoor-body .onboarding-screen .onboarding-panel > .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 13px;
+  color: #087f69;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .19em;
+}
+body.frontdoor-body .onboarding-screen .onboarding-panel > .eyebrow::before {
+  content: "";
+  width: 22px;
+  height: 2px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #18c99a, #2867ef);
+}
+body.frontdoor-body .onboarding-screen .onboarding-panel h1 {
+  max-width: 13ch;
+  margin: 0 0 15px;
+  color: #102844;
+  font-size: clamp(37px, 7.5vw, 62px);
+  line-height: 1.015;
+  letter-spacing: -.067em;
+  font-weight: 900;
+  text-wrap: balance;
+}
+body.frontdoor-body .onboarding-screen .onboarding-panel p {
+  max-width: 490px;
+  margin: 0;
+  color: #5d7088;
+  font-size: clamp(14px, 2vw, 17px);
+  line-height: 1.75;
+}
+body.frontdoor-body .onboarding-screen .onboarding-footer {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding-top: 20px;
+  border-top: 1px solid rgba(34,66,109,.1);
+}
+body.frontdoor-body .onboarding-screen .onboarding-progress {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 20px;
+}
+body.frontdoor-body .onboarding-screen .onboarding-progress button {
+  width: 9px;
+  height: 9px;
+  min-width: 9px;
+  min-height: 9px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: #c4d0df;
+  transition: width .25s ease, background-color .25s ease, box-shadow .25s ease;
+}
+body.frontdoor-body .onboarding-screen .onboarding-progress button.active {
+  width: 30px;
+  background: linear-gradient(90deg, #2867ef, #18b994);
+  box-shadow: 0 3px 10px rgba(40,103,239,.22);
+}
+body.frontdoor-body .onboarding-screen .onboarding-footer > .main-btn {
+  width: 100%;
+  min-height: 56px;
+  border: 1px solid #1d5bdf;
+  border-radius: 16px;
+  background: linear-gradient(105deg, #174fc7 0%, #2867ef 62%, #3479f4 100%);
+  box-shadow: 0 12px 26px rgba(31,91,214,.22), inset 0 1px 0 rgba(255,255,255,.2);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 850;
+  letter-spacing: -.01em;
+}
+body.frontdoor-body .onboarding-screen .onboarding-footer > .ghost-btn {
+  min-height: 48px;
+  border: 1px solid rgba(28,61,105,.13);
+  border-radius: 14px;
+  background: rgba(255,255,255,.75);
+  color: #28445f;
+  font-size: 13px;
+  font-weight: 750;
+}
+body.frontdoor-body .onboarding-screen :is(button,a):focus-visible {
+  outline: 3px solid #2867ef;
+  outline-offset: 4px;
+}
+body.theme-dark.frontdoor-body .frontdoor-shell.onboarding-screen {
+  background:
+    radial-gradient(ellipse at 92% 14%, rgba(40,103,239,.19), transparent 34%),
+    radial-gradient(ellipse at 8% 82%, rgba(24,201,154,.09), transparent 30%),
+    linear-gradient(155deg, #081729 0%, #0c1d32 100%);
+}
+body.theme-dark.frontdoor-body .onboarding-screen .onboarding-panel h1 { color: #f1f6ff; }
+body.theme-dark.frontdoor-body .onboarding-screen .onboarding-panel p { color: #b2c2d8; }
+body.theme-dark.frontdoor-body .onboarding-screen .onboarding-panel > .eyebrow { color: #6ce1c0; }
+body.theme-dark.frontdoor-body .onboarding-screen .frontdoor-skip,
+body.theme-dark.frontdoor-body .onboarding-screen .onboarding-footer > .ghost-btn {
+  border-color: rgba(191,215,245,.16);
+  background: rgba(255,255,255,.06);
+  color: #d6e5f7;
+}
+body.theme-dark.frontdoor-body .onboarding-screen .onboarding-footer { border-color: rgba(191,215,245,.14); }
+body.theme-dark.frontdoor-body .onboarding-screen .onboarding-progress button { background: #40536d; }
+body.theme-dark.frontdoor-body .onboarding-screen .onboarding-progress button.active { background: linear-gradient(90deg,#6c9aff,#4cdbb3); }
+
+@keyframes paxi-slide-enter {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Shared premium touch: measured depth, calm hover, clear active feedback. */
+body.paxi-fintech-upgrade #root .page-wrap :is(
+  .home-balance-layout, .pay-hero, .grow-hero, .receive-hero,
+  .savings-command-hero, .deposit-hero, .card-launch-hero
+) {
+  box-shadow: 0 18px 42px rgba(8,31,62,.13), inset 0 1px 0 rgba(255,255,255,.12);
+}
+body.paxi-fintech-upgrade #root .page-wrap :is(
+  .home-action, .quick-action, .pay-option-card, .finance-tile,
+  .grow-planning-card, .more-service-card
+) {
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+@media (hover:hover) and (pointer:fine) {
+  body.paxi-fintech-upgrade #root .page-wrap :is(
+    .home-action, .quick-action, .pay-option-card, .finance-tile,
+    .grow-planning-card, .more-service-card
+  ):hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(12,39,76,.10);
+  }
+}
+body.theme-dark.paxi-fintech-upgrade #root .page-wrap :is(
+  .home-action, .quick-action, .pay-option-card, .finance-tile,
+  .grow-planning-card, .more-service-card
+) { box-shadow: 0 10px 24px rgba(0,0,0,.18); }
+
+@media (max-width: 600px) {
+  body.frontdoor-body .frontdoor-shell.onboarding-screen {
+    padding-inline: 20px;
+  }
+  body.frontdoor-body .onboarding-screen .onboarding-panel {
+    justify-content: center;
+    padding-block: 22px;
+  }
+  body.frontdoor-body .onboarding-screen .onboarding-panel .paxi-hero-art {
+    min-height: clamp(190px, 31vh, 270px);
+    margin-bottom: 25px;
+    border-radius: 26px;
+  }
+  body.frontdoor-body .onboarding-screen .onboarding-panel .paxi-hero-art svg {
+    max-height: 230px;
+  }
+  body.frontdoor-body .onboarding-screen .onboarding-panel h1 {
+    font-size: clamp(36px, 10vw, 48px);
+  }
+  body.frontdoor-body .onboarding-screen .onboarding-footer {
+    padding-top: 17px;
+  }
+}
+@media (max-height: 720px) and (min-width: 601px) {
+  body.frontdoor-body .onboarding-screen .onboarding-panel .paxi-hero-art {
+    min-height: 210px;
+    max-height: 245px;
+    margin-bottom: 20px;
+  }
+  body.frontdoor-body .onboarding-screen .onboarding-panel .paxi-hero-art svg { max-height: 205px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.frontdoor-body .onboarding-screen .onboarding-panel,
+  body.frontdoor-body .onboarding-screen .onboarding-progress button {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media (prefers-contrast: more) {
+  body.frontdoor-body .onboarding-screen .onboarding-panel h1,
+  body.frontdoor-body .onboarding-screen .onboarding-panel p { text-shadow: none; }
+}
