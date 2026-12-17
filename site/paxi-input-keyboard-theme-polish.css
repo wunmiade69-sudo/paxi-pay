@@ -1,0 +1,269 @@
+/* PAXI 1.28.0 — input ergonomics and theme parity.
+   Scoped to bank transfer, airtime, data and bill-payment screens. */
+
+/* Shared mobile field treatment: comfortable tap targets, no browser number spinners,
+   stable text contrast, and a visible focus ring in either theme. */
+body.paxi-fintech-upgrade #root .page-wrap:has(.bank-picker-trigger),
+body.paxi-fintech-upgrade #root .page-wrap:has(.airtime-form-card),
+body.paxi-fintech-upgrade #root .page-wrap:has(.data-hero),
+body.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero){
+  -webkit-tap-highlight-color:transparent;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.airtime-form-card) input,
+body.paxi-fintech-upgrade #root .page-wrap:has(.data-hero) input,
+body.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) input,
+body.paxi-fintech-upgrade #root .page-wrap:has(.bank-picker-trigger) input{
+  font-size:16px!important;
+  line-height:1.35!important;
+  caret-color:var(--paxi-ux-brand,#245bd2);
+  -webkit-text-size-adjust:100%;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.airtime-form-card) input::placeholder,
+body.paxi-fintech-upgrade #root .page-wrap:has(.data-hero) input::placeholder,
+body.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) input::placeholder,
+body.paxi-fintech-upgrade #root .page-wrap:has(.bank-picker-trigger) input::placeholder{
+  color:var(--paxi-ux-muted,#718198)!important;
+  opacity:.78!important;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.airtime-form-card) :is(input,button),
+body.paxi-fintech-upgrade #root .page-wrap:has(.data-hero) :is(input,button),
+body.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) :is(input,button),
+body.paxi-fintech-upgrade #root .page-wrap:has(.bank-picker-trigger) :is(input,button){
+  touch-action:manipulation;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.airtime-form-card) input:focus-visible,
+body.paxi-fintech-upgrade #root .page-wrap:has(.data-hero) input:focus-visible,
+body.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) input:focus-visible,
+body.paxi-fintech-upgrade #root .page-wrap:has(.bank-picker-trigger) input:focus-visible{
+  outline:2px solid var(--paxi-ux-focus,#245bd2)!important;
+  outline-offset:2px;
+}
+
+/* Bank picker: the visual viewport shrinks when Android's keyboard opens.
+   The companion script keeps the sheet above that keyboard and the results scrollable. */
+body.paxi-fintech-upgrade #root .bank-picker-backdrop{
+  box-sizing:border-box!important;
+  height:var(--paxi-visual-viewport-height,100dvh)!important;
+  top:var(--paxi-visual-viewport-top,0px)!important;
+  bottom:auto!important;
+  align-items:flex-end!important;
+  padding:8px 0 max(8px,env(safe-area-inset-bottom))!important;
+  overflow:hidden!important;
+}
+body.paxi-fintech-upgrade #root .bank-picker-panel{
+  box-sizing:border-box!important;
+  width:min(100%,560px)!important;
+  max-height:min(var(--paxi-visual-viewport-height,100dvh) - 12px,780px)!important;
+  min-height:0!important;
+  flex:0 1 auto!important;
+  padding:14px 16px max(10px,env(safe-area-inset-bottom))!important;
+  border-radius:23px 23px 0 0!important;
+  overscroll-behavior:contain!important;
+}
+body.paxi-fintech-upgrade #root .bank-picker-panel>header{flex:0 0 auto!important;padding:0 1px 10px!important}
+body.paxi-fintech-upgrade #root .bank-picker-panel>header h2{font-size:18px!important;font-weight:750!important}
+body.paxi-fintech-upgrade #root .bank-picker-panel .bank-search-field{
+  flex:0 0 auto!important;
+  min-height:50px!important;
+  border-radius:14px!important;
+}
+body.paxi-fintech-upgrade #root .bank-picker-panel .bank-search-field input{
+  min-height:48px!important;
+  padding:0!important;
+  font-size:16px!important;
+  border:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+body.paxi-fintech-upgrade #root .bank-picker-panel .bank-result-count{
+  flex:0 0 auto!important;
+  margin:10px 2px 7px!important;
+}
+body.paxi-fintech-upgrade #root .bank-picker-panel .bank-picker-results{
+  flex:1 1 auto!important;
+  min-height:72px!important;
+  max-height:none!important;
+  padding-bottom:6px!important;
+  overflow-y:auto!important;
+  -webkit-overflow-scrolling:touch!important;
+  overscroll-behavior:contain!important;
+}
+body.paxi-fintech-upgrade #root .bank-picker-panel .bank-picker-option{
+  min-height:54px!important;
+  padding:7px 10px!important;
+  border-radius:13px!important;
+  font-weight:650!important;
+}
+body.paxi-fintech-upgrade #root .bank-picker-panel .bank-logo{
+  flex-basis:38px!important;width:38px!important;height:38px!important;border-radius:11px!important;
+}
+body.paxi-fintech-upgrade #root .bank-picker-panel .bank-logo img{width:31px!important;height:31px!important}
+body.paxi-fintech-upgrade #root .bank-picker-panel button:focus-visible{
+  outline:2px solid var(--paxi-ux-focus,#245bd2)!important;outline-offset:2px;
+}
+@media(min-width:700px){
+  body.paxi-fintech-upgrade #root .bank-picker-backdrop{
+    align-items:center!important;padding:20px!important;
+  }
+  body.paxi-fintech-upgrade #root .bank-picker-panel{
+    max-height:min(82vh,760px)!important;
+    padding:17px!important;
+    border-radius:22px!important;
+  }
+}
+@media(max-height:560px){
+  body.paxi-fintech-upgrade #root .bank-picker-panel{padding-top:8px!important}
+  body.paxi-fintech-upgrade #root .bank-picker-panel>header{padding-bottom:6px!important}
+  body.paxi-fintech-upgrade #root .bank-picker-panel .bank-picker-option{min-height:46px!important}
+}
+
+/* Amount entry: keep the currency marker, typed value and caret visually aligned. */
+body.paxi-fintech-upgrade #root .page-wrap:has(.airtime-form-card) .airtime-amount-field .amount-input-shell,
+body.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) .amount-input-shell{
+  min-height:56px!important;
+  gap:8px!important;
+  border-radius:14px!important;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.airtime-form-card) .airtime-amount-field .amount-input-shell input,
+body.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) .amount-input-shell input{
+  min-height:52px!important;
+  width:100%!important;
+  padding:0 4px!important;
+  border:0!important;
+  outline:0!important;
+  background:transparent!important;
+  font-size:19px!important;
+  font-weight:700!important;
+  font-variant-numeric:tabular-nums;
+  box-shadow:none!important;
+  appearance:textfield!important;
+  -moz-appearance:textfield!important;
+}
+body.paxi-fintech-upgrade #root .page-wrap:has(.airtime-form-card) input::-webkit-inner-spin-button,
+body.paxi-fintech-upgrade #root .page-wrap:has(.airtime-form-card) input::-webkit-outer-spin-button,
+body.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) input::-webkit-inner-spin-button,
+body.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) input::-webkit-outer-spin-button{
+  -webkit-appearance:none!important;margin:0!important;
+}
+
+/* Explicit light palette prevents dark-mode rules leaking into light screens. */
+body:not(.theme-dark).paxi-fintech-upgrade #root .page-wrap:has(.airtime-form-card),
+body:not(.theme-dark).paxi-fintech-upgrade #root .page-wrap:has(.data-hero){
+  --paxi-topup-ink:#152944;
+  --paxi-topup-muted:#718198;
+  --paxi-topup-line:#e1e9f3;
+  --paxi-topup-surface:#fff;
+  --paxi-topup-soft:#f5f8fc;
+  --paxi-topup-blue:#245bd2;
+  --paxi-topup-green:#16845b;
+  color-scheme:light;
+}
+body:not(.theme-dark).paxi-fintech-upgrade #root .page-wrap:has(.bills-hero){
+  --paxi-bill-ink:#172b45;
+  --paxi-bill-muted:#72839a;
+  --paxi-bill-line:#e2eaf3;
+  --paxi-bill-surface:#fff;
+  --paxi-bill-soft:#f5f8fc;
+  --paxi-bill-blue:#245bd2;
+  --paxi-bill-green:#16845b;
+  color-scheme:light;
+}
+body:not(.theme-dark).paxi-fintech-upgrade #root .bank-picker-panel{
+  --paxi-bank-ink:#172840;
+  --paxi-bank-muted:#718198;
+  --paxi-bank-line:#e3eaf3;
+  --paxi-bank-surface:#fff;
+  --paxi-bank-soft:#f5f8fc;
+  --paxi-bank-brand:#245bd2;
+  --paxi-bank-green:#16845b;
+  color-scheme:light;
+}
+body:not(.theme-dark).paxi-fintech-upgrade #root .bank-picker-panel .bank-picker-option{background:#f5f8fc!important;color:#172840!important}
+body:not(.theme-dark).paxi-fintech-upgrade #root .bank-picker-panel .bank-picker-option[aria-pressed="true"]{background:#edf3ff!important;color:#172840!important;border-color:#245bd2!important}
+
+/* Explicit dark palette: all text, fields, surfaces and selected states stay coherent. */
+body.theme-dark.paxi-fintech-upgrade #root .page-wrap:has(.airtime-form-card),
+body.theme-dark.paxi-fintech-upgrade #root .page-wrap:has(.data-hero){
+  --paxi-topup-ink:#edf4ff;
+  --paxi-topup-muted:#a8b8ce;
+  --paxi-topup-line:#2b405c;
+  --paxi-topup-surface:#12243b;
+  --paxi-topup-soft:#0d1c30;
+  --paxi-topup-blue:#a7c1ff;
+  --paxi-topup-green:#76d9b0;
+  color-scheme:dark;
+}
+body.theme-dark.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero){
+  --paxi-bill-ink:#edf4ff;
+  --paxi-bill-muted:#a8b8ce;
+  --paxi-bill-line:#2b405c;
+  --paxi-bill-surface:#12243b;
+  --paxi-bill-soft:#0d1c30;
+  --paxi-bill-blue:#a7c1ff;
+  --paxi-bill-green:#76d9b0;
+  color-scheme:dark;
+}
+body.theme-dark.paxi-fintech-upgrade #root .bank-picker-panel{
+  --paxi-bank-ink:#edf4ff;
+  --paxi-bank-muted:#a8b8ce;
+  --paxi-bank-line:#2b405c;
+  --paxi-bank-surface:#12243b;
+  --paxi-bank-soft:#0d1c30;
+  --paxi-bank-brand:#a7c1ff;
+  --paxi-bank-green:#76d9b0;
+  color-scheme:dark;
+}
+body.theme-dark.paxi-fintech-upgrade #root .bank-picker-panel .bank-picker-option{
+  background:#172c47!important;color:#edf4ff!important;
+}
+body.theme-dark.paxi-fintech-upgrade #root .bank-picker-panel .bank-picker-option[aria-pressed="true"]{
+  background:#203b60!important;border-color:#a7c1ff!important;
+}
+body.theme-dark.paxi-fintech-upgrade #root .page-wrap:has(.airtime-form-card) .airtime-amount-field .amount-input-shell,
+body.theme-dark.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) .amount-input-shell{
+  background:#0d1c30!important;border-color:#2b405c!important;color:#edf4ff!important;
+}
+body.theme-dark.paxi-fintech-upgrade #root .page-wrap:has(.airtime-form-card) .airtime-amount-field .amount-input-shell input,
+body.theme-dark.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) .amount-input-shell input{
+  color:#edf4ff!important;background:transparent!important;
+}
+body.theme-dark.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) .utility-verified-card{
+  border-color:#285d4b!important;background:#12372f!important;color:#b9f1d2!important;
+}
+body.theme-dark.paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) .utility-verified-card :is(strong,span){color:#b9f1d2!important}
+body:not(.theme-dark).paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) .utility-verified-card{
+  border-color:#b9e4cc!important;background:#effaf3!important;color:#246b48!important;
+}
+body:not(.theme-dark).paxi-fintech-upgrade #root .page-wrap:has(.bills-hero) .utility-verified-card :is(strong,span){color:#246b48!important}
+
+/* Existing custom amount keypad also follows the same light/dark design tokens. */
+body.paxi-fintech-upgrade{
+  --paxi-keypad-ink:#152944;
+  --paxi-keypad-muted:#8b9ab0;
+  --paxi-keypad-line:#e1e9f3;
+  --paxi-keypad-surface:#fff;
+  --paxi-keypad-pressed:#edf3ff;
+}
+body.theme-dark.paxi-fintech-upgrade{
+  --paxi-keypad-ink:#edf4ff;
+  --paxi-keypad-muted:#91a5bf;
+  --paxi-keypad-line:#2b405c;
+  --paxi-keypad-surface:#12243b;
+  --paxi-keypad-pressed:#203b60;
+}
+body.paxi-fintech-upgrade #root .amount-display{color:var(--paxi-keypad-ink)!important}
+body.paxi-fintech-upgrade #root .amount-display.empty{color:var(--paxi-keypad-muted)!important}
+body.paxi-fintech-upgrade #root .keypad-btn{
+  border:1px solid var(--paxi-keypad-line)!important;
+  background:var(--paxi-keypad-surface)!important;
+  color:var(--paxi-keypad-ink)!important;
+  box-shadow:0 3px 10px rgba(16,39,72,.045);
+}
+body.paxi-fintech-upgrade #root .keypad-btn:active{background:var(--paxi-keypad-pressed)!important}
+body.paxi-fintech-upgrade #root .keypad-btn:focus-visible{
+  outline:2px solid var(--paxi-ux-focus,#245bd2)!important;outline-offset:2px;
+}
+@media(prefers-reduced-motion:reduce){
+  body.paxi-fintech-upgrade #root .bank-picker-panel,
+  body.paxi-fintech-upgrade #root .bank-picker-panel *{animation:none!important;transition:none!important}
+}
