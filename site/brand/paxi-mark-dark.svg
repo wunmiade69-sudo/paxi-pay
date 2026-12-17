@@ -1,12 +1,17 @@
 <svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="g" x1="22" y1="103" x2="100" y2="20" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#00A896"/>
-      <stop offset=".52" stop-color="#00D084"/>
-      <stop offset="1" stop-color="#12E39A"/>
+    <linearGradient id="paxiMark" x1="18" y1="112" x2="105" y2="12" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#078F82"/>
+      <stop offset=".5" stop-color="#00C78B"/>
+      <stop offset="1" stop-color="#62F0B7"/>
+    </linearGradient>
+    <linearGradient id="paxiHighlight" x1="32" y1="18" x2="93" y2="83" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
     </linearGradient>
   </defs>
   <rect width="128" height="128" rx="30" fill="#0B1F3B"/>
-  <path d="M22 30.5C22 21.94 28.94 15 37.5 15H84.1C98.2 15 109.3 26.1 109.3 40.2C109.3 53.3 99.25 64.2 86.2 65.35L57.2 67.9C50.9 68.45 46.2 73.73 46.2 80.05V96.5C46.2 105.61 38.81 113 29.7 113C25.45 113 22 109.55 22 105.3V30.5Z" fill="url(#g)"/>
-  <path d="M22 45.4C22 36.84 28.94 29.9 37.5 29.9H83.6C89.5 29.9 94.3 34.7 94.3 40.6C94.3 46.18 90.02 50.83 84.46 51.29L56.35 53.62C37.02 55.22 22 71.55 22 90.95V45.4Z" fill="#0B1F3B" fill-opacity=".34"/>
+  <path d="M31 24C31 16.82 36.82 11 44 11H77C100.2 11 117 27.7 117 49.5C117 70.7 100.4 86.1 78.7 87.9L58 89.6V108C58 115.18 52.18 121 45 121H44C36.82 121 31 115.18 31 108V24Z" fill="url(#paxiMark)"/>
+  <path d="M31 24C31 16.82 36.82 11 44 11H77C100.2 11 117 27.7 117 49.5C117 70.7 100.4 86.1 78.7 87.9L58 89.6V108C58 115.18 52.18 121 45 121H44C36.82 121 31 115.18 31 108V24Z" fill="url(#paxiHighlight)"/>
+  <path d="M58 35H76.2C87.6 35 95 41.1 95 51C95 60.8 87.6 67 76.2 67H58V35Z" fill="#0B1F3B" fill-opacity=".28"/>
 </svg>

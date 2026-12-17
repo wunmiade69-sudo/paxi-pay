@@ -1,6 +1,14 @@
-<svg width="360" height="96" viewBox="0 0 360 96" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <defs><linearGradient id="g" x1="20" y1="76" x2="78" y2="20" gradientUnits="userSpaceOnUse"><stop stop-color="#00A896"/><stop offset=".55" stop-color="#00D084"/><stop offset="1" stop-color="#12E39A"/></linearGradient></defs>
-  <path d="M10 25C10 18.37 15.37 13 22 13H59C70.05 13 79 21.95 79 33C79 43.3 71.15 51.45 60.9 52.35L38.1 54.35C33.35 54.77 29.8 58.75 29.8 63.55V76C29.8 83.73 23.53 90 15.8 90C12.6 90 10 87.4 10 84.2V25Z" fill="url(#g)"/>
-  <path d="M10 36.6C10 29.97 15.37 24.6 22 24.6H59C63.65 24.6 67.4 28.35 67.4 33C67.4 37.37 64.05 41.03 59.69 41.39L37.85 43.18C22.45 44.44 10 57.4 10 72.85V36.6Z" fill="#0B1F3B" fill-opacity=".14"/>
-  <text x="96" y="61" font-family="Arial, Helvetica, sans-serif" font-size="48" font-weight="800" letter-spacing="2" fill="#0B1F3B">PAXI</text>
+<svg width="390" height="100" viewBox="0 0 390 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="paxiWordMark" x1="8" y1="84" x2="82" y2="10" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#078F82"/>
+      <stop offset=".5" stop-color="#00C78B"/>
+      <stop offset="1" stop-color="#62F0B7"/>
+    </linearGradient>
+  </defs>
+  <path d="M24 17C24 10.92 28.92 6 35 6H59C80 6 94 20.1 94 40.5C94 60 79.3 73.4 59.7 75L48 76V88C48 93.52 43.52 98 38 98H37C31.48 98 27 93.52 27 88V17Z" fill="url(#paxiWordMark)"/>
+  <path d="M48 27H59C69 27 75 32.3 75 41C75 49.5 69 55 59 55H48V27Z" fill="#0B1F3B" fill-opacity=".22"/>
+  <text x="116" y="65" font-family="Inter, Arial, Helvetica, sans-serif" font-size="52" font-weight="850" letter-spacing="1.4" fill="#0B1F3B">PAXI</text>
+  <rect x="307" y="37" width="68" height="30" rx="15" fill="#E7F7F0"/>
+  <text x="341" y="57" text-anchor="middle" font-family="Inter, Arial, Helvetica, sans-serif" font-size="13" font-weight="800" letter-spacing="2.2" fill="#087D5C">PAY</text>
 </svg>
